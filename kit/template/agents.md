@@ -24,5 +24,5 @@ tealgokit test                                       # one test: tealgokit test 
 jq -r '.routes[] | [.signature, .resources.cost, .uncheckedCaller] | @json' artifacts/testdata/savings/manifest.json
 ```
 
-If there is no node for the tests, `tealgokit project bootstrap all` gets one.
+A build for AVM 14 needs `--out-dir "$(mktemp -d)"`, so that `artifacts/` keeps the one for AVM 13. If there is no node for the tests, `tealgokit project bootstrap all` gets one.
 

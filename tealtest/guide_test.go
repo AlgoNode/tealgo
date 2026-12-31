@@ -132,6 +132,22 @@ func TestGuideSignature(t *testing.T) {
 	}
 }
 
+// example joins blocks of a page, counted from a heading on, to a contract.
+func example(t *testing.T, page, part string, blocks ...int) string {
+	t.Helper()
+	_, text, _ := strings.Cut(string(must[[]byte](t)(os.ReadFile(guide+page))), "\n"+part+"\n")
+	all := regexp.MustCompile("(?ms)^```go\n(.*?)^```$").FindAllStringSubmatch(text, -1)
+	source := "//tealgo:clear\nfunc Clear() bool { return true }\n"
+	for _, i := range blocks {
+		if rest, ok := strings.CutPrefix(all[i][1], "import \"tealgo/guard\"\n"); ok {
+			source = "import \"tealgo/guard\"\n\n" + source + rest
+		} else {
+			source += all[i][1]
+		}
+	}
+	return "//tealgo:app\npackage example\n\n" + source
+}
+
 // TestGuideContracts calls the examples of two pages. The tests of the compiler
 // only build them.
 func TestGuideContracts(t *testing.T) {
@@ -139,12 +155,7 @@ func TestGuideContracts(t *testing.T) {
 	admin, ann := node.Account(t, 100_000_000), node.Account(t, 100_000_000)
 	create := func(page, part string, blocks ...int) *tealtest.App {
 		t.Helper()
-		_, text, _ := strings.Cut(string(must[[]byte](t)(os.ReadFile(guide+page))), "\n## "+part+"\n")
-		all := regexp.MustCompile("(?ms)^```go\n(.*?)^```$").FindAllStringSubmatch(text, -1)
-		source := "//tealgo:app\npackage example\n\n//tealgo:clear\nfunc Clear() bool { return true }\n"
-		for _, i := range blocks {
-			source += all[i][1]
-		}
+		source := example(t, page, "## "+part, blocks...)
 		if !strings.Contains(source, "//tealgo:method") {
 			source = strings.ReplaceAll(source, "\nfunc join(", "\n//tealgo:method\nfunc Join(")
 			source = strings.ReplaceAll(source, "\nfunc push(", "\n//tealgo:method\nfunc Push(")
@@ -229,7 +240,7 @@ func TestGuideContracts(t *testing.T) {
 	got, err = shop.Do(admin, 1, "setPrice", 7)
 	bad("only the owner", got, err)
 
-	money := create("payments.md", "Receive", 1, 2)
+	money := create("payments.md", "Receive", 1, 3)
 	gold := node.Asset(t, admin, 1000)
 	got, err = money.Do(admin, 2, "accept", gold, node.Payment(t, admin, money.Address(), 100_000))
 	good(nil, got, err)
@@ -243,6 +254,101 @@ func TestGuideContracts(t *testing.T) {
 	}
 	got, err = money.Do(admin, 2, "mint")
 	bad("once, by the creator", got, err)
+}
+
+// TestGuidePayments has what payments.md says about payments that fail and about
+// those that bring more than their amount.
+func TestGuidePayments(t *testing.T) {
+	node := tealtest.StartAVM(t, 13)
+	admin, eve := node.Account(t, 100_000_000), node.Account(t, 5_000_000)
+	create := func(source string) *tealtest.App {
+		t.Helper()
+		file := filepath.Join(t.TempDir(), "example.go")
+		if err := os.WriteFile(file, []byte(source), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		app := must[*tealtest.App](t)(node.Create(tealtest.BuildWith(t, file, compiler.Options{AVM: 13}), admin, "create"))
+		node.Pay(t, app.Address(), 10_000_000)
+		return app
+	}
+	fails := func(want string, _ any, err error) {
+		t.Helper()
+		if err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("want %q, got %v", want, err)
+		}
+	}
+	// closing sends 0 and gives the receiver all the rest. It pays the fee of the
+	// next call too, for which its account has nothing left.
+	closing := func(from crypto.Account, to types.Address) transaction.TransactionWithSigner {
+		tx := must[types.Transaction](t)(transaction.MakePaymentTxn(from.Address.String(), to.String(), 0, nil, to.String(), params(t, node)))
+		tx.Fee = 2_000
+		return transaction.TransactionWithSigner{Txn: tx, Signer: transaction.BasicAccountTransactionSigner{Account: from}}
+	}
+
+	refunds := create(example(t, "payments.md", "### Pay somebody who does not call", 0) + `
+//tealgo:create
+func Create() {}
+
+//tealgo:method
+func Force(who address, amount uint64) {
+	itxn.Submit(itxn.Payment{Receiver: who, Amount: amount, Fee: 0})
+}
+
+//tealgo:method
+func ForceAsset(id uint64, who address, amount uint64) {
+	itxn.Submit(itxn.AssetTransfer{Asset: id, Receiver: who, Amount: amount, Fee: 0})
+}
+
+//tealgo:method
+func Owe(who address, amount uint64) { owe(who, amount) }
+`)
+	must[any](t)(refunds.Do(admin, 2, "force", eve.Address, 99_999))
+	node.Execute(t, closing(eve, admin.Address)) // on purpose
+	got, err := refunds.Do(admin, 2, "force", eve.Address, 99_999)
+	fails("balance 99999 below min 100000", got, err)
+	before := node.Balance(t, refunds.Address())
+	must[any](t)(refunds.Do(admin, 1, "owe", eve.Address, 99_999)) // the way around it
+	must[any](t)(refunds.Do(admin, 2, "force", eve.Address, 100_000))
+	node.Pay(t, eve.Address, 1_000_000)
+	if got, err = refunds.Do(eve, 2, "collect"); err != nil || got != uint64(99_999) {
+		t.Error(got, err)
+	}
+	if now := node.Balance(t, refunds.Address()); now != before-199_999 {
+		t.Error(before, now)
+	}
+	got, err = refunds.Do(eve, 2, "collect")
+	fails("assert failed", got, err)
+	gold := node.Asset(t, admin, 1000)
+	node.Execute(t, node.Transfer(t, eve, eve.Address, gold, 0))
+	must[any](t)(refunds.Do(admin, 2, "forceAsset", gold, refunds.Address(), 0)) // the application opts in
+	node.Execute(t, node.Transfer(t, admin, refunds.Address(), gold, 5))
+	must[any](t)(refunds.Do(admin, 2, "forceAsset", gold, eve.Address, 1))
+	leave := must[types.Transaction](t)(transaction.MakeAssetTransferTxn(eve.Address.String(), admin.Address.String(), 0, nil, params(t, node), admin.Address.String(), gold))
+	node.Execute(t, transaction.TransactionWithSigner{Txn: leave, Signer: transaction.BasicAccountTransactionSigner{Account: eve}})
+	got, err = refunds.Do(admin, 2, "forceAsset", gold, eve.Address, 1)
+	fails("missing from", got, err)
+
+	// The amount is 0, and 2 Algos less the fees arrive.
+	bob := node.Account(t, 2_000_000)
+	shop := create(example(t, "storage.md", "### Price of a new box", 0) + `
+//tealgo:create
+func Create() {}
+
+//tealgo:method
+func Loose(payment pay) uint64 {
+	Assert(payment.Receiver == app.Address, "payment to another account")
+	return payment.Amount
+}
+`)
+	got, err = shop.Do(bob, 0, "save", closing(bob, shop.Address()), []byte("x"))
+	fails("closes the account or holding", got, err)
+	before = node.Balance(t, shop.Address())
+	if got, err = shop.Do(bob, 0, "loose", closing(bob, shop.Address())); err != nil || got != uint64(0) {
+		t.Error(got, err)
+	}
+	if now := node.Balance(t, shop.Address()); now != before+1_998_000 {
+		t.Error(before, now)
+	}
 }
 
 func params(t *testing.T, node *tealtest.Node) types.SuggestedParams {

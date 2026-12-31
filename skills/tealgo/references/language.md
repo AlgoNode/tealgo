@@ -56,7 +56,7 @@ func Destroy() {
 }
 ```
 
-Parameters are ordinary types, or a transaction directly before the call: `pay`, `axfer`, `appl`, `acfg`, `afrz`, `keyreg`, `txn`. Use `address` for an account and `uint64` for the ID of an asset or application. The names of these types cannot be names of parameters, so an asset is `id` or `token`. A method can return several values.
+Parameters are ordinary types, or a transaction directly before the call: `pay`, `axfer`, `appl`, `acfg`, `afrz`, `keyreg`, `txn`. Use `address` for an account and `uint64` for the ID of an asset or application. The words `account`, `asset` and `application` are types and no names, so write `who`, `id`, `token` or `appID`. A method can return several values.
 
 A private function takes a transaction too: `func check(tokens axfer, amount uint64)`, called as `check(tokens, n)`. `txn` takes each type and `Group(i)`. No function returns one, and no variable or record holds one.
 

@@ -144,4 +144,4 @@ For opt-in, delete and so on take the parameters, change the action and send the
 	}
 ```
 
-This is what the call would use now, with all calls that it makes. The highest cost for any arguments is in the manifest: `jq '.routes[] | .signature, .resources' out/manifest.json`. It is a proven bound, or it says why there is none.
+This is what the call would use now on the AVM version of the node, with all calls that it makes. The highest cost for any arguments is in the manifest: `jq '.routes[] | .signature, .resources' out/manifest.json`. It is a proven bound, or it says why there is none.

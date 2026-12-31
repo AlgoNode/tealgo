@@ -13,7 +13,7 @@ The names in quotes below are the keys on the chain.
 | `BoxMap[K, V]("p")` | Each key | No limit on the number | The application account |
 
 - **Data of users belongs into a `BoxMap`.** An account can always clear its local state, so never keep a debt there.
-- `Global` and `Local` hold `uint64`, `bytes`, `address` and number types. Key and value together have at most 128 bytes. For a record use a box, or `Encode` it into `bytes`.
+- `Global` and `Local` hold `uint64`, `bytes`, `address` and number types, but no `bool`: use a `uint64` with 0 and 1, or a box. Key and value together have at most 128 bytes. For a record use a box, or `Encode` it into `bytes`.
 - The build counts `Global` and `Local`. The two state maps need a reservation: `//tealgo:app global=10,2` reserves ten numbers and two byte values in all, the plain `Global` values included. It cannot grow after the creation.
 
 ## Read and write
@@ -103,6 +103,8 @@ var entries = BoxMap[uint64, Entry]("e")
 If the size of the box is not known before, read the minimum balance before and after it is written. The difference is the price:
 
 ```go
+import "tealgo/guard"
+
 type Note struct {
 	Paid uint64 // what Remove gives back
 	Text bytes
@@ -112,7 +114,7 @@ var notes = BoxMap[address, Note]("n")
 
 //tealgo:method
 func Save(payment pay, text bytes) {
-	Assert(payment.Sender == txn.Sender && payment.Receiver == app.Address, "not paid to the contract")
+	guard.Payment(payment, txn.Sender, app.Address, payment.Amount)
 	Assert(!notes.Exists(txn.Sender), "one note for each account")
 	before := MinBalance(app.Address)
 	notes[txn.Sender] = Note{Paid: payment.Amount, Text: text}
@@ -165,6 +167,8 @@ func join(who address) {
 	members = append(list, who)
 }
 ```
+
+**A yes or no for each number** is one bit in `Box[[N]bool]`. With `var used = Box[[2048]bool]("used")` and a box from `used.Create()`, `used.Part()[i] = true` sets one. Write no code for bits.
 
 A table with a fixed number of rows can fill a box of up to 32,768 bytes. It is created once and then used [in parts](../../../docs/TealGo.md#large-boxes-and-parts):
 

@@ -36,6 +36,7 @@ func Deposit(payment pay) uint64 {
 	Assert(global.LatestTimestamp >= paused, "deposits are paused")
 	Assert(payment.Sender == txn.Sender, "payment from another account")
 	Assert(payment.Receiver == app.Address, "payment to another account")
+	// guard.Payment would also refuse a close or rekey. Here only the payer loses by them.
 	amount := payment.Amount
 	held, known := balances[payment.Sender]
 	if !known {

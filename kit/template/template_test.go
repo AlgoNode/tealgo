@@ -67,7 +67,7 @@ func copies(t *testing.T) map[string]string {
 
 	// The rules for coding agents, with links that lead into the clone.
 	page := read(t, "release/public/tree/AGENTS.md", "AGENTS.md")
-	loop := strings.ReplaceAll(cut(t, page, "1. **Build.**", "\n## A complete contract"), "`-avm 13`", "`--target-avm-version 13`")
+	loop := strings.ReplaceAll(cut(t, page, "1. **Build.**", "\n## A complete contract"), "`-avm ", "`--target-avm-version ")
 	rules := loop + cut(t, page, "\n## Not as in Go", "")
 	// Code comes first, so that Narrow[uint8](x) is no link.
 	rules = regexp.MustCompile("`[^`]*`"+`|\[([^\]]+)\]\(([^)#][^)]*)\)`).ReplaceAllStringFunc(rules, func(m string) string {

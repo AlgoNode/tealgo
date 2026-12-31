@@ -73,13 +73,15 @@ One call has room for 32 logs and 1,024 bytes, with the result of the method. A 
 
 ## Budget
 
-One application call has 700 units. All calls of a group share the sum. `resources.cost` in `out/manifest.json` is the highest cost of each method, and `calls` how many calls supply that. If a method needs more:
+One application call has 700 units. All calls of a group share the sum. `resources.cost` in `out/manifest.json` is the highest cost of each method, and `calls` how many calls supply that.
+
+**The AVM versions have different prices.** A `sha256` of 64 bytes costs 35 units on AVM 13, which MainNet runs today, and 9 on AVM 14. Boxes cost more on AVM 14. So build with `-avm 13` and with `-avm 14`, and compare the cost of each method in both manifests with 700. If a method needs more:
 
 ```go
 //tealgo:method
 func Many(list []uint64) (sum uint64) {
 	Assert(len(list) <= 100, "at most 100")
-	EnsureBudget(700+60*len(list), GroupCredit) // the caller pays for the calls that this makes
+	EnsureBudget(700+60*len(list), GroupCredit) // the caller pays for the calls that this makes, not in a readonly method
 	for _, v := range list {
 		sum += v
 	}

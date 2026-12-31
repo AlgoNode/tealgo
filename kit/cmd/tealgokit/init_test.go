@@ -82,7 +82,7 @@ func (b *bench) works(dir string) {
 		{"	Assert(txn.Sender == owner, \"only the owner\")\n", "", "test", "only the owner"},
 		{"	Assert(payment.Receiver == app.Address, \"payment to another account\")\n", "", "vet", "payment"},
 		{"amount <= held", "amount < held", "test", "FAIL"},
-		{"paused = until", "paused = later", "build", "savings.go:75:11: E_NAME"},
+		{"paused = until", "paused = later", "build", "savings.go:76:11: E_NAME"},
 	} {
 		if n := strings.Count(string(good), m.old); n != 1 {
 			b.Fatalf("%q is %d times in the contract", m.old, n)

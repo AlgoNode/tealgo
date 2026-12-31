@@ -15,7 +15,7 @@ tealgo vet -avm 13 testdata/savings.go
 
 | If a method | then | Rules |
 |---|---|---|
-| takes a payment or a transfer as argument | test its `Receiver`, or `AssetReceiver`, against `app.Address`, and `XferAsset` against the asset that you expect | `group-receiver`, `group-asset` |
+| takes a payment or a transfer as argument | test its `Receiver`, or `AssetReceiver`, against `app.Address`, and `XferAsset` against the asset that you expect. [`guard`](payments.md#receive) does it in one line | `group-receiver`, `group-asset` |
 | pays an address from an argument, or an amount from an argument | test the caller, or pay `txn.Sender` what storage says that he has | `payout-address`, `open-payout` |
 | sends an inner transaction | write `Fee: 0`. Never take a fee from an argument | `inner-fee`, `fee-choice` |
 | updates or deletes the application, closes or rekeys an account | test the caller | `open-update`, `open-delete`, `close-address` |

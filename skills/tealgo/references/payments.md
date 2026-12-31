@@ -6,11 +6,11 @@ Amounts are in microAlgos, or in the smallest unit of the asset.
 
 ### Check a payment
 
-To check a payment, verify the sender, recipient and amount. Check close and rekey fields as well. [guard.Payment](../../../docs/STDLIB.md#guard) checks all of these fields for an exact amount: `guard.Payment(payment, txn.Sender, app.Address, 5_000_000)`.
-
-A method takes a payment or transfer as a parameter. It is the transaction directly before the call in the same group.
+A method takes a payment or transfer as a parameter. It is the transaction directly before the call in the same group. [guard](../../../docs/STDLIB.md#guard) checks the sender, the receiver, the asset, the exact amount, and that it closes and rekeys nothing:
 
 ```go
+import "tealgo/guard"
+
 var (
 	token    = Global[uint64]("token") // the asset that this contract accepts
 	paid     = BoxMap[address, uint64]("p")
@@ -19,25 +19,22 @@ var (
 
 //tealgo:method
 func Buy(payment pay) {
-	Assert(payment.Receiver == app.Address, "payment to another account")
-	Assert(payment.Amount == 5_000_000, "price")
-	paid[payment.Sender] = paid.GetOr(payment.Sender, 0) + payment.Amount
+	guard.Payment(payment, txn.Sender, app.Address, 5_000_000)
+	paid[txn.Sender] = paid.GetOr(txn.Sender, 0) + 5_000_000
 }
 
 //tealgo:method
 func Deposit(transfer axfer) {
-	Assert(transfer.XferAsset == token, "another asset")
-	Assert(transfer.AssetReceiver == app.Address, "transfer to another account")
-	Assert(transfer.AssetAmount > 0, "nothing")
-	who := transfer.Sender
-	deposits[who] = deposits.GetOr(who, 0) + transfer.AssetAmount
+	amount := transfer.AssetAmount // any amount, so it is compared with itself
+	Assert(amount > 0, "nothing")
+	guard.AssetTransfer(transfer, txn.Sender, app.Address, token, amount)
+	deposits[txn.Sender] = deposits.GetOr(txn.Sender, 0) + amount
 }
 ```
 
-- **Test the receiver always, and the asset too for a transfer.** Without these tests a payment to oneself counts.
-- Credit the `Sender` of the payment, or test that it is `txn.Sender`.
+- **Without `guard` test the receiver always, and the asset too for a transfer.** Otherwise a payment to oneself counts. Credit the `Sender` of the payment, or test that it is `txn.Sender`.
+- **A payment with `CloseRemainderTo: app.Address` brings all that the payer has.** `Amount` does not show the rest, so nobody gets credit for it. A transfer has `AssetCloseTo` for that. `guard` refuses both.
 - The compiler makes sure that each transaction serves one parameter. Do not read the group with a fixed index.
-- Several methods with the same checks: put them into `func check(payment pay, price uint64)` and call `check(payment, 5)`.
 - Money that arrives without a call is not seen. The balance of the account is no record of deposits.
 
 ## Send
@@ -54,7 +51,32 @@ func Refund(id uint64, amount uint64) {
 }
 ```
 
-Several literals in one `itxn.Submit(a, b)` are one inner group. The receiver of an asset must have opted in, or the call fails. So let people **collect** what they are owed in a call of their own. One transfer that fails would block a loop over many receivers.
+Several literals in one `itxn.Submit(a, b)` are one inner group.
+
+### Pay somebody who does not call
+
+Such a payment can fail, and the whole call with it:
+
+- The receiver of an asset has not opted in, or has left the asset.
+- The receiver of Algos would have less than its minimum balance. An empty account cannot get less than 100,000 microAlgos.
+
+**The receiver can bring this about on purpose**, by closing the account or leaving the asset. So a refund to the last bidder inside of the next bid can block the auction for everybody. Write down what you owe, and let each one collect it:
+
+```go
+var owed = BoxMap[address, uint64]("o") // a new box needs 18,900 microAlgos, take them from the caller
+
+func owe(who address, amount uint64) { owed[who] = owed.GetOr(who, 0) + amount }
+
+//tealgo:method
+func Collect() uint64 {
+	amount := owed[txn.Sender] // fails if nothing is owed
+	delete(owed, txn.Sender)
+	itxn.Submit(itxn.Payment{Receiver: txn.Sender, Amount: amount, Fee: 0})
+	return amount
+}
+```
+
+The package `tealgo.dev/x/claims` of [tealgo-x](https://github.com/AlgoNode/tealgo-x) does this for Algos and assets. If the task wants the refund in the same call, say in the comment of the contract how the others get out when it fails.
 
 ## Fees
 
@@ -68,12 +90,14 @@ Every inner transaction names its `Fee`.
 An application account must opt in before it can receive an asset. That raises its minimum balance by 100,000 microAlgos.
 
 ```go
+import "tealgo/guard"
+
 var gold = Global[uint64]("gold")
 
 //tealgo:method
 func Accept(id uint64, payment pay) {
 	Assert(txn.Sender == app.Creator, "only the creator")
-	Assert(payment.Receiver == app.Address && payment.Amount >= 100_000, "balance for the asset")
+	guard.Payment(payment, txn.Sender, app.Address, 100_000) // balance for the asset
 	itxn.Submit(itxn.AssetTransfer{Asset: id, Receiver: app.Address, Amount: 0, Fee: 0}) // opt-in
 }
 
@@ -87,6 +111,8 @@ func Mint() uint64 {
 ```
 
 A later `AssetConfig` with `Asset` must name all four addresses, because one that is left out is removed for ever. Without any address it destroys the asset. An ID of zero fails the call.
+
+**Whoever has the clawback or freeze role of an asset can empty or block any account that holds it**, also that of your application. Look at `AssetParam(id, AssetClawback)` and `AssetFreeze` before you accept an asset, or say so in the contract.
 
 What does the contract hold? `units, ok := Holding(app.Address, id, AssetBalance)`. Is an account opted in? The `ok` of the same call.
 

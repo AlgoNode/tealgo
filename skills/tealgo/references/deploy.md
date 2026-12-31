@@ -32,7 +32,7 @@ tealgo build -avm 13 -o out testdata/savings.go
 | `manifest.json` | Digests, highest costs, methods that anybody can use |
 | `approval.teal`, `approval.map.json` | For reviews, and to find the line of a failure |
 
-- **Check the network protocol.** Use `-avm 13` for consensus v43. A network refuses a program for an AVM version that its protocol does not have yet, and the default is AVM 14.
+- **MainNet and TestNet take only AVM 13 today**, so use `-avm 13`. The default is AVM 14.
 - The same source and the same compiler always give the same bytes. Keep the version of the compiler with the release, so that others can check the program on the chain.
 
 ## A client that creates the application
@@ -51,7 +51,7 @@ const { appClient: savings } = await factory.send.create.create({ args: {} })
 
 ## Steps of a release
 
-1. All tests pass with the version that you deploy: `tealtest.StartAVM(t, 13)` and `compiler.Options{AVM: 13}`.
+1. All tests pass with the version that you deploy: `tealtest.StartAVM(t, 13)` and `compiler.Options{AVM: 13}`. No method costs more than its [budget](calls.md#budget) there.
 2. Somebody else reads the contract. For more than small amounts have it audited. The compiler has no audit either.
 3. Create it on TestNet and call each method with the client.
 4. Pay 100,000 microAlgos to the application account, and what the first boxes need, before the first call that needs them.
