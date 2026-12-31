@@ -232,7 +232,6 @@ go test ./...
 Or let Go fetch a fixed version, for example where others and a CI build the project. Both modules need the same one:
 
 ```sh
-export GOPRIVATE='github.com/AlgoNode/*'    # as long as you need a login for the repository
 go mod edit -dropreplace github.com/AlgoNode/tealgo -dropreplace github.com/AlgoNode/tealgo/tealtest
 go mod edit -require github.com/AlgoNode/tealgo@v0.9.0 -require github.com/AlgoNode/tealgo/tealtest@v0.9.0
 go mod tidy
