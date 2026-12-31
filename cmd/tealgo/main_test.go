@@ -392,6 +392,13 @@ func TestVet(t *testing.T) {
 	if code, text, diag := call("vet", wrong, "-avm", "13", "-json"); code != 1 || text != out || diag != "" {
 		t.Error("other order:", code, text, diag)
 	}
+	// Every option of build but -o, also those that change nothing here.
+	if code, text, diag := call("vet", "-debug", wrong, "--strict", "-O", "0", "-lookup", "match", "-avm", "13", "-json"); code != 1 || text != out || diag != "" {
+		t.Error("vet with all options", code, text, diag)
+	}
+	if code, out, diag := call("vet", "-debug", "--strict", asks); code != 0 || diag != "" || !strings.HasPrefix(out, "asks.go:9:20: hint: open-write: ") {
+		t.Error("vet with the options of a strict build", code, out, diag)
+	}
 	if code, out, _ := call("vet", "-json", right); code != 0 || out != "[]\n" {
 		t.Fatal(code, out)
 	}

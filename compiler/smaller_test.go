@@ -186,3 +186,43 @@ func TestBoundsOfMinAndMax(t *testing.T) {
 		}
 	}
 }
+
+// A loop keeps its bound if the optimizer puts the function that gives its limit
+// in place of the call. It never takes the test of another loop or of the
+// function for its own.
+func TestInlinedLimit(t *testing.T) {
+	const top = "func most(n uint8) uint64 { return uint64(n) + 1 }\nfunc deeper(n uint8) uint64 { return most(n) * 2 }\nfunc sure(n uint8) uint64 { Assert(n < 9); return uint64(n) }\n" +
+		"func either(x uint64, n uint8) uint64 {\nif x < 3 { return uint64(n) }\nreturn 1000000 }\nfunc rows(n uint8) uint64 { return uint64(n) }\n"
+	bound := func(body string, plain bool) int {
+		a, err := BuildWith("p.go", []byte(contest(top, body)), Options{Plain: plain})
+		if err != nil {
+			t.Fatalf("%v\n%s", err, body)
+		}
+		return units(t, a)
+	}
+	for limit, written := range map[string]string{
+		"most(small)": "uint64(small) + 1", "deeper(small)": "(uint64(small) + 1) * 2", "most(small) + deeper(small)": "uint64(small) + 1 + (uint64(small) + 1) * 2",
+		"rows(small)": "uint64(small)",
+	} {
+		loop := "s := 0\nfor i := x & 1; i < LIMIT; i += 2 { s += i }\nLog(Itob(s))"
+		a, b := bound(strings.Replace(loop, "LIMIT", limit, 1), false), bound(strings.Replace(loop, "LIMIT", written, 1), false)
+		if a != b || a < 1000 {
+			t.Errorf("%s: %d units, written out %d", limit, a, b)
+		}
+	}
+	const short = "s := 0\nfor i := 0; i < sure(small); i++ { s += i }\nLog(Itob(s))"
+	if a, b := bound(short, false), bound(short, true); a < 100 || a > b {
+		t.Errorf("%d units, without the optimizer %d", a, b)
+	}
+	for _, body := range []string{
+		"s := 0\nfor i := 0; i < either(x, small); i++ { s += i }\nLog(Itob(s))", // 1000000 turns are possible
+		"s := 0\nfor i := 0; i < most(small) * either(x, small); i++ { s += i }\nLog(Itob(s))",
+		"s := 0\nfor i := 0; i < either(s, small) + either(i, small); i++ { s += i }\nLog(Itob(s))",
+		"s := 0\nouter:\nfor {\nfor i := 0; i < most(small); i++ {\ns += i\nif on { continue outer }\nbreak outer\n}\nbreak\n}\nLog(Itob(s))",
+		"s := 0\nfor s < x {\nfor i := 0; i < most(small); i++ {\ns += i\nif on { break }\n}\n}\nLog(Itob(s))",
+	} {
+		if n := bound(body, false); n >= 0 && n < 5000000 {
+			t.Errorf("%d units are too few for\n%s", n, body)
+		}
+	}
+}

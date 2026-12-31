@@ -3,6 +3,7 @@ package compiler
 import (
 	"bytes"
 	"crypto/sha512"
+	"encoding/json"
 	"fmt"
 	"go/ast"
 	"go/build/constraint"
@@ -347,5 +348,29 @@ func TestHostileInterface(t *testing.T) {
 	}
 	if made < 200 {
 		t.Error("only", made, "files")
+	}
+}
+
+// A struct can have any name, also that of a built-in operation or of what the
+// trial of a method declares.
+func TestInterfaceStructNames(t *testing.T) {
+	for _, name := range []string{"Run", "Clear", "Probe", "Probe__", "Probe_Run", "Probe_Clear", "Approve", "Contract", "Shop", "Selector", "Assert", "Global", "Program", "Itob",
+		"avm", "Avm", "txn", "Txn", "bytes", "Bool", "struct", "x", "_", "9"} {
+		file, err := json.Marshal(map[string]any{
+			"name":    "Shop",
+			"structs": map[string]any{name: []any{map[string]string{"name": "a", "type": "uint64"}, map[string]string{"name": "b", "type": "address"}}},
+			"methods": []any{map[string]any{"name": "pay", "args": []any{map[string]string{"name": "x", "type": "(uint64,address)", "struct": name}}, "returns": map[string]string{"type": "void"}}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r, err := Interface(file, InterfaceOptions{})
+		if err != nil || len(r.Omitted) > 0 || !slices.Equal(r.Methods, []string{"pay((uint64,address))void"}) {
+			t.Errorf("%s: %v %v", name, err, r)
+			continue
+		}
+		if (name == "Run" || name == "Clear") && !strings.Contains(string(r.Source), "type "+name+" struct") {
+			t.Errorf("%s has another name\n%s", name, r.Source)
+		}
 	}
 }

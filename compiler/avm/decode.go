@@ -27,19 +27,21 @@ func (r *reader) take(n int) []byte {
 	return r.b[r.at-n : r.at]
 }
 
-// word reads seven bits at a time, lowest first, in the shortest form only.
+// word reads seven bits at a time, lowest first. Like the node it takes a number
+// with zeros behind it, and none of more than 64 bits or ten bytes.
 func (r *reader) word() uint64 {
-	var n uint64
-	for shift := 0; ; shift += 7 {
-		b := r.take(1)[0]
-		if r.err == nil && (shift == 63 && b > 1 || shift > 0 && b == 0) {
+	if r.err != nil {
+		return 0
+	}
+	n, size := binary.Uvarint(r.b[r.at:])
+	if size <= 0 {
+		if r.err = fmt.Errorf("truncated"); size < 0 {
 			r.err = fmt.Errorf("bad varint")
 		}
-		n |= uint64(b&0x7f) << shift
-		if b < 0x80 || r.err != nil {
-			return n
-		}
+		return 0
 	}
+	r.at += size
+	return n
 }
 
 // count reads a length that cannot exceed the remaining bytes.
@@ -58,11 +60,11 @@ func (r *reader) bytes() string { return fmt.Sprintf("0x%x", r.take(r.count())) 
 
 // Decode reads a program back into instructions, with a label Ln before each
 // branch target n. It returns the program counter of every entry and the
-// program length. It rejects truncated input, unknown codes, overlong numbers
-// and jumps that do not land on an instruction.
+// program length. It rejects truncated input, unknown codes, numbers of more than
+// 64 bits and jumps that do not land on an instruction.
 func (t *Target) Decode(program []byte) ([]Ins, []int, error) {
 	r := &reader{b: program, ops: t.byCode}
-	if v := r.take(1)[0]; r.err == nil && int(v) != t.Version {
+	if v := r.word(); r.err == nil && v != uint64(t.Version) {
 		return nil, nil, fmt.Errorf("program version %d", v)
 	}
 	var code []Ins

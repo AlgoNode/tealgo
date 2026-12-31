@@ -104,8 +104,12 @@ func TestDecodeRejects(t *testing.T) {
 		{"0e361a", "truncated"},
 		{"0e81", "truncated"},
 		{"0e8180", "truncated"},
-		{"0e818000", "bad varint"},
 		{"0e81ffffffffffffffffff02", "bad varint"},
+		{"0e8180808080808080808080", "truncated"},
+		{"0e818080808080808080808000", "bad varint"},
+		{"0e818180808080808080808001", "bad varint"},
+		{"0e8081808080808080808080010043", "bad varint"},
+		{"0e4284808080808080808080808080808000", "bad varint"},
 		{"0e800201", "truncated"},
 		{"0e80ffffffffffffffffff01", "truncated"},
 		{"0e830201", "truncated"},
@@ -125,6 +129,28 @@ func TestDecodeRejects(t *testing.T) {
 		}
 		if code, _, err := V14.Decode(b); err == nil || !strings.Contains(err.Error(), tc.err) {
 			t.Errorf("%s: %v %v, want %q", tc.program, code, err, tc.err)
+		}
+	}
+}
+
+// The node takes a number with zeros behind it, up to ten bytes.
+func TestDecodeLongNumbers(t *testing.T) {
+	for program, want := range map[string]string{
+		"0e818000":                 "pushint 0",
+		"0e81ff8000":               "pushint 127",
+		"0e8181808080808080808000": "pushint 1",
+		"0e81ffffffffffffffffff01": "pushint 18446744073709551615",
+		"0e808200beef":             "pushbytes 0xbeef",
+		"8e00 8101":                "pushint 1",
+		"0e42800000":               "b L4; L4:; err",
+	} {
+		b, err := hex.DecodeString(strings.ReplaceAll(program, " ", ""))
+		if err != nil {
+			t.Fatal(err)
+		}
+		code, _, err := V14.Decode(b)
+		if err != nil || V14.Text(code) != V14.Text(parse(want)) {
+			t.Errorf("%s: %v %v, want %s", program, err, code, want)
 		}
 	}
 }

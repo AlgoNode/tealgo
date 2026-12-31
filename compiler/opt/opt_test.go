@@ -38,6 +38,22 @@ func TestTurns(t *testing.T) {
 	}
 }
 
+// A test that is certain is gone, so the next one is not that of the loop.
+func TestCertainTurns(t *testing.T) {
+	for _, exit := range []ir.Exit{ir.Branch, ir.Match} {
+		b := ir.NewBuilder(&ir.Func{Name: "approval", Entry: true, Results: []ir.Type{ir.Bool}})
+		head := b.Fn.Blocks[0]
+		head.Turns, head.Counts, head.Falls = avm.Unbounded, 1, true
+		head.Exit, head.Args, head.To = exit, []*ir.Value{b.Word(ir.Bool, 1)}, []*ir.Block{{Exit: ir.Trap}, {Exit: ir.Trap}}
+		if exit == ir.Match {
+			head.Cases = []ir.Const{{Type: ir.Bool, Word: 1}}
+		}
+		if reduce(b.Fn, false); head.Exit != ir.Jump || head.Counts != 0 || head.Falls {
+			t.Errorf("%+v", head)
+		}
+	}
+}
+
 // A block that moved into the one before it is gone. A later pass that still
 // saw it would take its values for others with the same number.
 func TestJoinBlocks(t *testing.T) {

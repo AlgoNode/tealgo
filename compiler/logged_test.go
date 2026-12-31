@@ -3,6 +3,7 @@ package compiler
 import (
 	"encoding/json"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"slices"
 	"strings"
@@ -311,6 +312,79 @@ func TestLoggedDocument(t *testing.T) {
 	for _, line := range strings.Split(part, "\n") {
 		if _, log, ok := strings.Cut(line, "// logs ERR:"); ok && !strings.Contains(errors, `"log":"ERR:`+log+`"`) {
 			t.Errorf("%s is not in %s", log, errors)
+		}
+	}
+}
+
+// Every place of a logged error is in the map, however the jumps to it are
+// saved: the block can stand right behind an assertion or behind another panic.
+func TestLoggedPlaces(t *testing.T) {
+	bodies := []string{
+		"if x == 1 { panic(ErrB) }\nif x > 5 { Log(Itob(x)); return }\nAssert(x == 2, ErrA)\npanic(ErrB)",
+		"if x > 5 { Log(Itob(x)); return }\nif y > 9 { Log(Itob(y)); return }\nAssert(x == 2, ErrA)\npanic(ErrB)",
+		"panic(ErrA)",
+		"if on { panic(ErrA) }\npanic(ErrA)",
+		"if on { panic(ErrA) } else { panic(ErrB) }",
+		"switch y { case 1: panic(ErrA); case 2: panic(ErrA); default: panic(ErrB) }",
+		"Assert(on, ErrA)\npanic(ErrA)",
+	}
+	r := rand.New(rand.NewPCG(26, 12))
+	for range 60 {
+		var block func(depth int) string
+		block = func(depth int) (s string) {
+			for range 1 + r.IntN(3) {
+				err := "Err" + string(rune('A'+r.IntN(3)))
+				switch k := r.IntN(8); {
+				case k < 3:
+					s += fmt.Sprintf("Assert(x != %d, %s)\n", r.IntN(1000), err)
+				case k == 3:
+					s += fmt.Sprintf("Log(Itob(x + %d))\n", r.IntN(1000))
+				case depth == 0:
+					s += fmt.Sprintf("if y == %d { panic(%s) }\n", r.IntN(1000), err)
+				case k == 4:
+					return s + fmt.Sprintf("panic(%s)\n", err)
+				case k == 5:
+					return s + "return\n"
+				case k == 6:
+					s += fmt.Sprintf("if x > %d {\n%s}\n", r.IntN(1000), block(depth-1))
+				default:
+					s += fmt.Sprintf("switch y {\ncase %d:\n%scase 2000:\n%s}\n", r.IntN(1000), block(depth-1), block(depth-1))
+				}
+			}
+			return s
+		}
+		bodies = append(bodies, block(3))
+	}
+	const helper = "func deep(x uint64, y uint64, on bool) {\n"
+	for i := range bodies { // also in a function of its own, which stands last
+		bodies = append(bodies, helper+bodies[i]+"\n}")
+	}
+	for _, body := range bodies {
+		src := contest(named(true), body)
+		if strings.HasPrefix(body, helper) {
+			src = contest(named(true)+body+"\n", "deep(x, y, on)\ndeep(y, x, on)\ndeep(x + y, x, !on)\ndeep(x, x, on)")
+		}
+		for _, o := range levels {
+			a, err := BuildWith("p.go", []byte(src), o)
+			if err != nil {
+				t.Fatalf("%v\n%s", err, src)
+			}
+			got := map[string]bool{}
+			for _, r := range mapped(t, a) {
+				if strings.HasPrefix(r.Message, "text of ") && r.End == 0 {
+					t.Errorf("%s has no place\n%s\n%s", r.Instruction, body, a.Files["approval.teal"])
+				}
+				if places := append(r.Places, [2]int{r.Start, r.End}); strings.HasPrefix(r.Message, "text of ") {
+					for _, p := range places {
+						got[src[p[0]:p[1]]] = true
+					}
+				}
+			}
+			for _, line := range strings.FieldsFunc(body, func(r rune) bool { return strings.ContainsRune("\n{};", r) }) {
+				if line = strings.TrimSpace(line); (strings.HasPrefix(line, "Assert(") || strings.HasPrefix(line, "panic(")) && !got[line] {
+					t.Errorf("%s is not in the map\n%s\n%s", line, body, a.Files["approval.teal"])
+				}
+			}
 		}
 	}
 }

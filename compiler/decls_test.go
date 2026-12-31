@@ -257,6 +257,19 @@ func TestDeclaredNamesWin(t *testing.T) {
 	}
 }
 
+// A declared cell is the same one as with :=, and it can change.
+func TestCellVariables(t *testing.T) {
+	const from = "c0, found := GRaw(data)\nAssert(found)\n"
+	for short, long := range map[string]string{
+		"c := c0\nLog(CellBytes(c))":                               "var c cell = c0\nLog(CellBytes(c))",
+		"a, c := c0, c0\nLog(CellBytes(a) + CellBytes(c))":         "var a, c cell = c0, c0\nLog(CellBytes(a) + CellBytes(c))",
+		"c := c0\nif on { c, _ = GRaw(\"k\") }\nLog(CellBytes(c))": "var c cell = c0\nif on { c, _ = GRaw(\"k\") }\nLog(CellBytes(c))",
+		"_ = c0": "var _ cell = c0",
+	} {
+		same(t, long, declared("", from+short), declared("", from+long))
+	}
+}
+
 func TestAcceptedDeclarations(t *testing.T) {
 	for _, tc := range [][2]string{
 		{"const (\nA = iota\nB\n)\nconst C uint8 = B", "x = A + B"},
@@ -346,7 +359,13 @@ func TestRejectDeclarations(t *testing.T) {
 		{"E_NAME", "iota bool", "", "var iota bool", "conflicts"},
 		{"E_TYPE", "a, b uint64", "", "var a, b uint64 = 1", "2 names for 1 values"},
 		{"E_TYPE", "data", "", "var a uint64 = data", "a is uint64, not bytes"},
-		{"E_ABI", "cell", "", "var a cell", "only a local value"},
+		{"E_TYPE", "cell", "", "var a cell", "a cell has no zero value: give a the one that it keeps"},
+		{"E_TYPE", "cell", "", "var a, b cell", "a cell has no zero value"},
+		{"E_TYPE", "x", "", "var a cell = x", "a is cell, not uint64"},
+		{"E_TYPE", "5", "", "var a cell = 5", "a is cell, not uint64"},
+		{"E_TYPE", "found cell", "", "var a, found cell = GRaw(data)", "found is cell, not bool"},
+		{"E_ABI", "cell", "", "var a []cell", "only a local value"},
+		{"E_ABI", "cell", "func f(c cell) {}", "", ""},
 		{"E_ABI", "txn", "", "var a txn", ""},
 		{"E_SYNTAX", "type T", "", "type T struct { A uint64 }", "outside of it"},
 

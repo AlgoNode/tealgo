@@ -85,8 +85,9 @@ func jumps(code []avm.Ins) ([]avm.Ins, bool) {
 		switch {
 		case in.Fail != nil && in.Op == "b":
 			// place finds a better one for the block.
-		case (in.Op == "bz" || in.Op == "bnz") && is(i+1, "b") && code[i+1].Fail != nil && falls(i+1, in.Imm[0]):
-			// The jump over a logged failure goes there instead.
+		case (in.Op == "bz" || in.Op == "bnz") && in.Fail == nil && is(i+1, "b") && code[i+1].Fail != nil && falls(i+1, in.Imm[0]):
+			// The jump over a logged failure goes there instead. If it leaves for
+			// another failure itself, both stay: that one comes first in the source.
 			in.Op, in.Imm, in.Fail = map[string]string{"bz": "bnz", "bnz": "bz"}[in.Op], code[i+1].Imm, code[i+1].Fail
 			i, changed = i+1, true
 		case in.Op == "b" && falls(i, in.Imm[0]):

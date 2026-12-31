@@ -215,10 +215,11 @@ func keysOf(m map[string]bool) func(func(string) bool) {
 	}
 }
 
-// probe compiles the method alone and looks for its selector.
+// probe compiles the method alone and looks for its selector. Names with _ cannot
+// be those of a record, see exported.
 func probe(m abiMethod, signature, text, records string) error {
 	source := "//tealgo:app\npackage probe\n" + records + "\ntype Probe__ interface {\n" + text +
-		"}\n\n//tealgo:method\nfunc Run() bytes { return Selector(Probe__." + m.name + ") }\n\n//tealgo:clear\nfunc Clear() bool { return true }\n"
+		"}\n\n//tealgo:method\nfunc Probe_Run() bytes { return Selector(Probe__." + m.name + ") }\n\n//tealgo:clear\nfunc Probe_Clear() bool { return true }\n"
 	a, err := Build("probe.go", []byte(source))
 	if err != nil {
 		var list front.Errors

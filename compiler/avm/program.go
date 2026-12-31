@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -252,7 +253,7 @@ func (c *checker) walk(start int, stack []Kind, sig *Signature) (int, error) {
 					return 0, fail("depth %d", n)
 				}
 				st[len(st)-n] = k
-			case "dig", "uncover":
+			case "dig", "uncover", "cover":
 				n, err := number(0)
 				if err != nil {
 					return 0, err
@@ -262,10 +263,36 @@ func (c *checker) walk(start int, stack []Kind, sig *Signature) (int, error) {
 				}
 				at := len(st) - 1 - n
 				k := st[at]
-				if in.Op == "uncover" {
-					st = append(st[:at], st[at+1:]...)
+				switch in.Op {
+				case "uncover":
+					st = append(slices.Delete(st, at, at+1), k)
+				case "cover":
+					k, st = st[len(st)-1], st[:len(st)-1]
+					st = slices.Insert(st, at, k)
+				default:
+					st = append(st, k)
 				}
-				st = append(st, k)
+			case "dupn", "popn":
+				n, err := number(0)
+				if err != nil {
+					return 0, err
+				}
+				if in.Op == "popn" {
+					if n > len(st) {
+						return 0, fail("depth %d", n)
+					}
+					st = st[:len(st)-n]
+					break
+				}
+				k, err := pop(Any)
+				if err != nil {
+					return 0, err
+				}
+				st = append(st, slices.Repeat([]Kind{k}, n+1)...)
+			case "proto", "frame_dig", "frame_bury":
+				// The compiler emits none of these, and the table does not say what
+				// they do to the stack.
+				return 0, fail("not checked")
 			case "pushints", "pushbytess":
 				k := Word
 				if in.Op == "pushbytess" {

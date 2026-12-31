@@ -171,6 +171,18 @@ loads
 === 2:1: bury 0 always fails
 #pragma version 14
 bury 0
+=== 4:1: itob wants a number as operand 1, got 1 bytes
+#pragma version 14
+callsub f
+byte "a"; int 1; bury 3 // replaces a value below the known ones
+itob
+f: proto 0 0
+=== 4:1: len wants bytes as operand 1, got the number 1
+#pragma version 14
+callsub f
+int 1; int 2; bury 3
+len
+f: proto 0 0
 === 2:8: proto must follow a label that only callsub reaches
 #pragma version 14
 int 1; proto 0 0

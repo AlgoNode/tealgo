@@ -64,12 +64,10 @@ func (u *unit) attach(d *ast.FuncDecl) {
 	case d.Name.Name == "_":
 		u.fail(d.Name.Pos(), "E_NAME", "a method needs a name")
 	}
-	if st, ok := spec.Type.(*ast.StructType); ok {
-		for _, f := range st.Fields.List {
-			for _, id := range f.Names {
-				if id.Name == d.Name.Name {
-					u.fail(d.Name.Pos(), "E_NAME", "%s has a field %s", of.Name, id.Name)
-				}
+	for _, f := range u.fieldsBehind(spec) {
+		for _, id := range f.Names {
+			if id.Name == d.Name.Name {
+				u.fail(d.Name.Pos(), "E_NAME", "%s has a field %s", of.Name, id.Name)
 			}
 		}
 	}
@@ -81,6 +79,23 @@ func (u *unit) attach(d *ast.FuncDecl) {
 	first := &ast.Field{Names: []*ast.Ident{receiverName(d)}, Type: of}
 	d.Type.Params.List = append([]*ast.Field{first}, d.Type.Params.List...)
 	u.funcs[name] = &function{decl: d, fn: &ir.Func{Name: name}, method: true, pointer: pointer}
+}
+
+// fieldsBehind returns the fields of a record, also through types that are
+// declared over it. The types are not resolved yet, so one can be over itself.
+func (u *unit) fieldsBehind(spec *ast.TypeSpec) []*ast.Field {
+	for seen := map[*ast.TypeSpec]bool{}; spec != nil && !seen[spec]; {
+		seen[spec] = true
+		switch t := spec.Type.(type) {
+		case *ast.StructType:
+			return t.Fields.List
+		case *ast.Ident:
+			spec = u.types[u.sym(t)]
+		default:
+			return nil
+		}
+	}
+	return nil
 }
 
 // methodOf finds a method of a type, or returns nil.

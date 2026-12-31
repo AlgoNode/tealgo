@@ -843,7 +843,12 @@ func (b *body) variable(s *ast.ValueSpec) {
 	}
 	types := make([]ir.Type, len(s.Names))
 	if s.Type != nil {
-		t := b.typeOf(s.Type)
+		t := ir.Cell // only the type of a variable
+		if id, ok := s.Type.(*ast.Ident); !ok || id.Name != string(ir.Cell) {
+			t = b.typeOf(s.Type)
+		} else if len(s.Values) == 0 {
+			b.fail(id.Pos(), "E_TYPE", "a cell has no zero value: give %s the one that it keeps, as in var c cell = x", s.Names[0].Name)
+		}
 		for i := range types {
 			types[i] = t
 		}

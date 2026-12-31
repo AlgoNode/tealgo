@@ -1,7 +1,10 @@
 package backend
 
 import (
+	"fmt"
+	"maps"
 	"math/rand"
+	"slices"
 	"testing"
 
 	"github.com/AlgoNode/tealgo/compiler/avm"
@@ -193,6 +196,53 @@ func TestTurns(t *testing.T) {
 			}
 			if !found {
 				t.Fatal("the inner loop is gone")
+			}
+		}
+	}
+}
+
+// A jump to a logged failure that is saved leaves its place in the source with
+// the failure: right in front of it, behind an assertion, and where one of two
+// failures stands behind a jump to the other.
+func TestLoggedPlaces(t *testing.T) {
+	fail := func(op, code string, at int) avm.Ins {
+		return avm.Ins{Op: op, Imm: []string{"err_" + code}, Fail: &avm.Fail{Span: avm.Span{Start: at, End: at + 1}, Message: code, Log: prefix + code}}
+	}
+	word, yes := avm.Ins{Op: "txn", Imm: []string{"Fee"}}, []avm.Ins{{Op: "pushint", Imm: []string{"1"}}, {Op: "return"}}
+	to := func(op, label string) avm.Ins { return avm.Ins{Op: op, Imm: []string{label}} }
+	for i, code := range [][]avm.Ins{
+		{fail("b", "X", 1)},
+		{word, fail("bz", "X", 1), fail("b", "X", 2)},
+		{word, fail("bz", "X", 1), fail("b", "Y", 2)},
+		{word, to("bz", "a"), fail("b", "Y", 1), {Label: "a"}, word, fail("bz", "X", 2), fail("b", "Y", 3)},
+		{word, to("bz", "a"), fail("b", "Y", 1), {Label: "a"}, word, fail("bnz", "X", 2), fail("b", "Y", 3)},
+		{word, to("bnz", "a"), fail("b", "X", 1), {Label: "a"}, word, fail("bz", "X", 2), yes[0], yes[1]},
+		{word, to("bnz", "a"), word, to("bz", "b"), yes[0], yes[1], {Label: "a"}, fail("b", "X", 1), {Label: "b"}, fail("b", "X", 2)},
+		{word, to("bnz", "a"), word, to("bz", "a"), yes[0], yes[1], {Label: "a"}, fail("b", "Y", 1)},
+	} {
+		for _, split := range []bool{false, true} {
+			want, got := map[string]bool{}, map[string]bool{}
+			for _, in := range code {
+				if in.Fail != nil {
+					want[fmt.Sprint(in.Fail.Message, in.Fail.Span.Start)] = true
+				}
+			}
+			out, err := tails(slices.Clone(code), split)
+			if err != nil {
+				t.Fatal(err)
+			}
+			out = tidy(pool(tidy(place(tidy(dropUnusedLabels(out))))))
+			describe(out)
+			for _, in := range out {
+				if in.Op != "err" {
+					continue
+				}
+				for _, at := range append(in.Places, in.Span) {
+					got[fmt.Sprint(in.Message, at.Start)] = true
+				}
+			}
+			if !maps.Equal(got, want) {
+				t.Errorf("%d, split %t: places %v, want %v\n%s", i, split, got, want, avm.V14.Text(out))
 			}
 		}
 	}

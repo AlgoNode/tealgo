@@ -168,7 +168,8 @@ func vet(args []string, out, stderr io.Writer) int {
 
 // split takes the one source file, the directory after -o and the pairs of
 // other options and their values from arguments in any order. The command vet
-// has -json, which goes to list, and build has -o and those of mode.
+// has -json, which goes to list, and build has -o. Those of mode change nothing
+// for vet, but a line of a script works for both.
 func split(args []string, list *bool, mode *cli.Mode) (source, dir string, pairs []string, err error) {
 	set := flag.NewFlagSet("build", flag.ContinueOnError)
 	set.SetOutput(io.Discard)
@@ -178,11 +179,14 @@ func split(args []string, list *bool, mode *cli.Mode) (source, dir string, pairs
 			return nil
 		})
 	}
+	if mode == nil {
+		mode = new(cli.Mode)
+	}
+	set.BoolVar(&mode.Strict, "strict", false, "")
+	set.BoolVar(&mode.Debug, "debug", false, "")
 	if list != nil {
 		set.BoolVar(list, "json", false, "")
 	} else {
-		set.BoolVar(&mode.Strict, "strict", false, "")
-		set.BoolVar(&mode.Debug, "debug", false, "")
 		set.Func("o", "", func(value string) error {
 			if dir != "" || value == "" {
 				return errors.New("expected one directory")

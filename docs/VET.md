@@ -196,7 +196,8 @@ caller or the address, so anybody can take the payout. Repair: pay txn.Sender or
 or check the caller before
 ```
 
-Each result is one line. `tealgo vet` takes the options of `tealgo build` but `-o`, in any order. The exit
+Each result is one line. `tealgo vet` takes the options of `tealgo build` but `-o`, in any order.
+`-debug` and `--strict` change nothing here. The exit
 code is 0 without findings, 1 with findings and 2 if the source does not build. `-json`
 prints one list instead. Each entry has `file`, `line`, `column`, `rule`, `level`, `message`,
 `repair` and, where they are known, the `methods` that lead there. A hint on style has a `group` as well.

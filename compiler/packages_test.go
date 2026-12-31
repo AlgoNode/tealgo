@@ -246,6 +246,8 @@ func TestImportErrors(t *testing.T) {
 		{"private name of the contract", `a/a.go:3:26: E_NAME: secret is not declared`, app + "import \"" + a + "\"\nconst secret uint64 = 1" + fmt.Sprintf(ending, "a.F()"), []string{"a/a.go", lib + "a\nfunc F() uint64 { return secret }\n"}},
 		{"import of another file", `a/b.go:3:26: E_TYPE: b is not a value`, use(a, "a.F() + a.G()"), []string{"a/a.go", lib + "a\nimport \"example.com/m/b\"\nfunc G() uint64 { return b.B }", "a/b.go", lib + "a\nfunc F() uint64 { return b }\n", "b/b.go", lib + "b\nconst B uint64 = 1\n"}},
 
+		{"method over a field", `c.go:5:16: E_NAME: Chair has a field N`, app + "import \"" + a + "\"\ntype Chair a.Seat\nfunc (c Chair) N() uint64 { return 1 }" + fmt.Sprintf(ending, "Chair{N: 1}.N"), []string{"a/a.go", lib + "a\ntype Seat Leg\ntype Leg struct { N uint64 }"}},
+
 		{"import cycle", `b/b.go:3:8: E_CYCLE: package example.com/m/a imports itself`, use(a, "a.A"), []string{"a/a.go", lib + "a\nimport \"example.com/m/b\"\nconst A uint64 = 1\nfunc F() uint64 { return b.B }", "b/b.go", lib + "b\nimport \"example.com/m/a\"\nconst B uint64 = 1\nfunc F() uint64 { return a.A }"}},
 		{"own import", `a/a.go:3:8: E_CYCLE: package example.com/m/a imports itself`, use(a, "a.A"), []string{"a/a.go", lib + "a\nimport \"example.com/m/a\"\nconst A uint64 = 1\nfunc F() uint64 { return a.A }"}},
 		{"call cycle", `a/a.go:3:6: E_CYCLE: a.F calls itself`, use(a, "a.F()"), []string{"a/a.go", lib + "a\nfunc F() uint64 { return F() }"}},

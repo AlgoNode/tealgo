@@ -513,7 +513,7 @@ func sum(d Digest) uint64 {
 
 ### Zero values
 
-The zero values are 0, false, empty bytes, an empty string, the zero address, `Big(0)`, `Legacy(0)`, an empty `[]T`, and arrays and records of them. Types without a value of their own, such as a transaction, have none.
+The zero values are 0, false, empty bytes, an empty string, the zero address, `Big(0)`, `Legacy(0)`, an empty `[]T`, and arrays and records of them. A `cell` and a transaction have none.
 
 A record literal can leave out fields, and `[N]T{…}` can have fewer than N values. The rest is zero. The fields have to stand in the order of the declaration, other than in Go: `Pair{B: 1, A: 2}` is E_TYPE. Literals of inner transactions have [their own rules](#inner-transactions), where a field that is left out has the meaning given there.
 
@@ -1024,7 +1024,7 @@ func bids(amount uint64) Bid {
 }
 ```
 
-- The zero values are 0, false, empty bytes, an empty string, the zero address, `Big(0)`, `Legacy(0)`, an empty `[]T`, and arrays and records of them. Types without a value of their own, such as a transaction, need one.
+- The zero values are 0, false, empty bytes, an empty string, the zero address, `Big(0)`, `Legacy(0)`, an empty `[]T`, and arrays and records of them. A [`cell`](#built-in-types) has none, so it needs a value: `var c cell = x`. A [transaction](#transactions-in-private-functions) is no variable, and `h := Group(i)` only gives it a name.
 - `var a, b uint64` makes the program of `a, b := 0, 0`. Two declarations, one for each name, can put the variables into other scratch slots.
 - `var x T = v` gives the literal `v` the type T. It does not convert a value of another type.
 - Outside of functions `var` declares storage and [errors](#named-errors) only. A group can hold both, one name to a line. The comment above a line belongs to its name and reaches clients. The comment above the group does not.
@@ -1253,7 +1253,7 @@ for at := 0; at < len(data); at += 40 { // the start of each row
 - **Start.** It is evaluated once. The index has its type, uint64 or a type over it, and the bound and the step need the same one. A literal is a uint64: write `State(1)` for a type over it.
 - **Bound.** It is evaluated before each turn. There is no turn if it is not above the start.
 - **Step.** `i++`, or `i += k` with a constant k of 1 or more. It can be a constant expression such as `4 * 8` or `SizeOf[Row]()`. A step of zero or one that is known only at run time is E_TYPE.
-- **A variable from before the loop** can count too: `for i = 0; i < n; i++`. It keeps its last value, so after a `break` it says where the loop ended. It is a variable, a parameter or a named result of type uint64 or a type over it, not a field and no storage.
+- **A variable from before the loop** can count too: `for i = 0; i < n; i++`. It keeps its last value, so after a `break` it says where the loop ended. It is a variable, a parameter or a named result of type uint64 or a type over it, not a field and no storage. The index of a loop around it is none either: only its own loop changes it. Go allows that.
 - The index cannot be assigned in the body, nor can such a variable. `continue` makes the step, `break` does not, and both can name the loop by its label.
 - **Differs from Go:** a step beyond 64 bits fails the call. Go starts again at a small number. This can only happen with a bound close to the highest number.
 - **Up only.** `i--`, `i -= k`, `i > b` and `i >= b` are E_SYNTAX. Use `for j := range n` and `n - 1 - j`, which cannot fail below zero. So are `i <= b`, for which `i < b + 1` stands, and every condition with more than the comparison. Test the rest in the body and leave with `break`.
@@ -2813,7 +2813,7 @@ If your program is safe for a reason that is not in the first table, use `allow=
 
 **The sender chooses the way through the program.** If one way reads `terms[0:4]` as the limit and another one `terms[0:8]`, the source has written both, and the sender can take either. The same holds for `if first { limit = 1000 } else { limit = 2000 }` and for a loop of up to 64 turns, as in `for i := range 10 { if i == tier { break }; limit *= 10 }`. A limit from a longer loop is a choice of the sender.
 
-**Your own place in the group.** `Group(i).F` is the field `F` of the signed transaction if `i` is exactly the value of `txn.GroupIndex`, also in a variable or a slot with one assignment, a parameter, or the result of a helper with one `return`. If one of several values may arrive, the read does not count, even if each of them is the own place. This includes `min` and `max`. A read of the own place is no read of another member and no check of `txn.GroupIndex`. A read of an array field, such as `Group(i).ApplicationArgs[0]`, always counts as one of another member.
+**Your own place in the group.** `Group(i).F` is the field `F` of the signed transaction if `i` is exactly the value of `txn.GroupIndex`, also in a variable or a slot with one assignment, a parameter, or the result of a helper with one `return`. If one of several values may arrive, the read is one of another member, even if each of them is the own place. This includes `min` and `max`. So it does not count, and the program needs a check of `txn.GroupIndex`. A read of the own place is no read of another member and no check of `txn.GroupIndex`. A read of an array field, such as `Group(i).ApplicationArgs[0]`, always counts as one of another member.
 
 **What it does not tell.** The check does not judge which values the program lets through: `Assert(txn.Fee > 0)` passes, and so do tests that are always true, such as `Assert(min(txn.Fee, 1000) <= 1000)` or `Assert(txn.Fee / 2 <= 9223372036854775807)`, or a rejection behind two conditions that exclude each other. This list is not complete. Where it cannot follow the program, for example after more than 64 different states at one place, it may ask for a check that is there. Put the test into an `Assert` of its own or allow the risk.
 

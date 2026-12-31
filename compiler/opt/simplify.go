@@ -99,7 +99,6 @@ func joinBlocks(f *ir.Func) bool {
 			}
 			b.Code = append(b.Code, to.Code...)
 			b.Exit, b.Args, b.Cases, b.To, b.Span, b.Note, b.Text, b.Log = to.Exit, to.Args, to.Cases, to.To, to.Span, to.Note, to.Text, to.Log
-			b.Counts, b.Falls = 0, false // another test comes first now
 			changed = true
 		}
 	}
@@ -408,6 +407,7 @@ func reduce(f *ir.Func, last bool) bool {
 					}
 				}
 				b.Exit, b.Args, b.Cases, b.To, changed = ir.Jump, nil, nil, []*ir.Block{to}, true
+				b.Counts, b.Falls = 0, false // another test comes first now
 			}
 		}
 		if len(b.Cases) == 1 {
@@ -424,6 +424,7 @@ func reduce(f *ir.Func, last bool) bool {
 					to = b.To[0]
 				}
 				b.Exit, b.Args, b.To, changed = ir.Jump, nil, []*ir.Block{to}, true
+				b.Counts, b.Falls = 0, false // as above
 			}
 		}
 		var out []*ir.Instr

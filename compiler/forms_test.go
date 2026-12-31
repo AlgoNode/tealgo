@@ -281,6 +281,8 @@ func TestRejectForms(t *testing.T) {
 		{"E_TYPE", "18446744073709551616", "for i := 1; i < y; i += 18446744073709551616 {}", ""},
 		{"E_TYPE", "i = 4", "for i := x; i < y; i += 2 { i = 4 }", "loop binding i cannot be assigned"},
 		{"E_TYPE", "i++ }", "for i := x; i < y; i += 2 { i++ }", "loop binding i cannot be assigned"},
+		{"E_TYPE", "i = 0", "for i := range x { for i = 0; i < 3; i++ { Log(Itob(i)) } }", "loop binding i cannot be assigned"},
+		{"E_TYPE", "i = 0", "for i := 1; i < y; i++ { for i = 0; i < 3; i++ { Log(Itob(i)) } }", "loop binding i cannot be assigned"},
 	} {
 		src := contest(top, tc.body)
 		want(t, tc.id, tc.at, src, strings.Index(src, tc.body))

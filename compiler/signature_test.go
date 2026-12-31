@@ -428,6 +428,12 @@ func pick(on bool, a uint64, b uint64) uint64 {
 		{"return at(pick(true, txn.GroupIndex, 0)) < 9 && txn.GroupIndex == 1", "Fee"},
 		{"return moved(txn.GroupIndex) < 9 && txn.GroupIndex == 1", "Fee"},
 		{"ScratchPut(1, 0)\nif x == 1 {\n\tScratchPut(1, txn.GroupIndex)\n} else {\n\tScratchPut(1, here())\n}\nreturn at(ScratchGet[uint64](1)) < 9 && txn.GroupIndex == 1", "Fee"},
+		// Such a read is one of another member, so it calls for the place too.
+		{"i := txn.GroupIndex\nif txn.Amount > 5 {\n\ti = 3\n}\nreturn Group(i).Amount < 10 && txn.Fee < 9", "GroupIndex"},
+		{"if Group(0).Amount > 7 {\n\treturn false\n}\ni := txn.GroupIndex\nif txn.Amount > 5 {\n\ti = 3\n}\nreturn Group(i).Amount < 10 && txn.Fee < 9", "GroupIndex"},
+		{"i := txn.GroupIndex\nif x == 1 {\n\ti = here()\n}\nreturn Group(i).Amount < 10 && txn.Fee < 9", "GroupIndex"},
+		{"return Group(min(txn.GroupIndex, 15)).Amount < 10 && txn.Fee < 9", "GroupIndex"},
+		{"i := txn.GroupIndex\nif txn.Amount > 5 {\n\ti = 3\n}\nreturn Group(i).Amount < 10 && txn.Fee < 9 && txn.GroupIndex == 1", ""},
 		// An argument, also one that has to be the own place.
 		{"return Group(x).Fee < 9 && txn.GroupIndex == 1", "Fee"},
 		{"Assert(x == txn.GroupIndex)\nreturn Group(x).Fee < 9", "Fee, txn.GroupIndex"},
