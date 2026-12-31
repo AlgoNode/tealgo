@@ -97,7 +97,7 @@ vault: 603 groups, 469 + 4 bytes, peak cost 127
 widths0: 2626 groups, 2745 + 4 bytes, peak cost 98
 values: 210 groups, 1251 + 4 bytes, peak cost 115
 49705 groups behave the same, total cost 8645689 without the optimizer and 7031982 with it
-457418 runs within their bounds, 727 of 906 named routes and programs reach them, 803 by 90 percent
+457418 runs within their bounds, 727 of 906 named routes and programs reach them, 802 by 90 percent
 AVM 13: falcon512.go:12:49: E_TARGET: falcon_verify FalconDet512 is not in AVM 13
 AVM 13: fixedkey.go:13:9: E_TARGET: bmodexp is not in AVM 13
 AVM 13: m1/testdata/timestamp.go:13:9: E_TARGET: bmodexp is not in AVM 13
@@ -110,5 +110,5 @@ AVM 13: 2072 programs, 664971 bytes equal to the pinned assembler
 AVM 13: 696 programs, 197 instructions with 555 fields, 1811590 bytes equal to the pinned assembler
 AVM 13: 4438 prices of 197 instructions, 4438 of them exact, the others at most 1.00 times too high
 AVM 13: 48947 groups behave the same, total cost 5007574 under AVM 13 and 6422275 under AVM 14
-AVM 13: 453609 runs within their bounds, 744 of 875 named routes and programs reach them, 800 by 90 percent
+AVM 13: 453609 runs within their bounds, 744 of 875 named routes and programs reach them, 799 by 90 percent
 3 faults noticed

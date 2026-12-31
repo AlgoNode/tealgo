@@ -266,6 +266,9 @@ var runners = map[string][]string{"typescript": {"bun", "pnpm", "npm"}, "python"
 
 // command starts the generator: that of the project, or one from the network.
 func (g Generator) command(what generator) ([]string, error) {
+	here := func(name string) bool { _, err := exec.LookPath(name); return err == nil }
+	// The first line of the generator for TypeScript names node. With --bun it runs in Bun.
+	alone := g.Language == "typescript" && !here("node")
 	if g.Version == "" {
 		places := []string{"node_modules/.bin/" + what.program, ".venv/bin/" + what.program}
 		if runtime.GOOS == "windows" {
@@ -274,11 +277,13 @@ func (g Generator) command(what generator) ([]string, error) {
 		}
 		for _, place := range places {
 			if path := filepath.Join(g.Dir, filepath.FromSlash(place)); isFile(path) {
+				if bun, err := exec.LookPath("bun"); alone && err == nil && runtime.GOOS != "windows" { // where .bin has programs, not scripts
+					return []string{bun, "--bun", path}, nil
+				}
 				return []string{path}, nil
 			}
 		}
 	}
-	here := func(name string) bool { _, err := exec.LookPath(name); return err == nil }
 	runner, all := g.Manager, runners[g.Language]
 	if !slices.Contains(all, runner) || !here(runner) { // nothing is installed, so another one does
 		i := slices.IndexFunc(all, here)
@@ -290,7 +295,11 @@ func (g Generator) command(what generator) ([]string, error) {
 	version := cmp.Or(g.Version, what.version)
 	switch runner {
 	case "bun":
-		return []string{"bun", "x", "--package", what.pkg + "@" + version, what.program}, nil
+		step := []string{"bun", "x", "--package", what.pkg + "@" + version, what.program}
+		if alone {
+			step = slices.Insert(step, 1, "--bun")
+		}
+		return step, nil
 	case "pnpm":
 		return []string{"pnpm", "--package=" + what.pkg + "@" + version, "dlx", what.program}, nil
 	case "npm":

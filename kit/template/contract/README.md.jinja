@@ -20,7 +20,7 @@ tealgokit project run vet          # prints nothing if it finds nothing
 tealgokit project run test
 ```
 
-You need Go 1.27 and [TealGo](https://github.com/AlgoNode/tealgo#install). There is no release of it yet, so `go.mod` has the path of your clone in its last lines. Another developer changes it with `go mod edit -replace`, as the workflow in `.github` does.
+You need Go 1.27 and [TealGo](https://github.com/AlgoNode/tealgo#install). `go.mod` has the path of your clone in its last lines. Another developer changes it with `go mod edit -replace`, as the workflow in `.github` does, or the project takes a fixed version, see "The module" in `docs/CLIENTS.md` of the clone.
 
 In VS Code install the two recommended extensions, and the language server `tealgo-lsp` from the clone.
 

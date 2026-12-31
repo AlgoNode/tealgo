@@ -39,7 +39,7 @@ func init() {
 	} {
 		faketest.Programs[name] = run
 	}
-	for _, name := range []string{"bash", "bun", "npm", "pipx", "pnpm", "poetry", "uv"} {
+	for _, name := range []string{"bash", "bun", "node", "npm", "pipx", "pnpm", "poetry", "uv"} {
 		faketest.Programs[name] = generator(name + " ")
 	}
 }

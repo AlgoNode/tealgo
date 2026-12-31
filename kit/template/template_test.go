@@ -63,7 +63,7 @@ func copies(t *testing.T) map[string]string {
 		}
 		replaced = line.ReplaceAllString(replaced, "$1 => {{ "+dir+" | tojson }}")
 	}
-	made["contract/go.mod.jinja"] = module + "// Until there is a release of TealGo: your clone of its repository.\n" + replaced
+	made["contract/go.mod.jinja"] = module + "// Your clone of TealGo. For a fixed version see \"The module\" in its docs/CLIENTS.md.\n" + replaced
 
 	// The rules for coding agents, with links that lead into the clone.
 	page := read(t, "release/public/tree/AGENTS.md", "AGENTS.md")

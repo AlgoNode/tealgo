@@ -221,12 +221,21 @@ export TEALGO_LOCALNET=http://localhost:4001
 - A test that asks for the other AVM version still starts a node of its own.
 - `Start` takes about 0.3 seconds with a node of its own, so packages share none by default. With a running network it takes 0.01 seconds, after about 1.3 seconds once in each package. The network itself takes 6 to 10 seconds to make and about 4 to start again.
 
-**The module.** Copy the [starter project](../starter) and name your clone of this repository. There is no release yet that Go could fetch.
+**The module.** Copy the [starter project](../starter) and name your clone of this repository:
 
 ```sh
 cp -r /path/to/tealgo/starter savings && cd savings
 go mod edit -replace github.com/AlgoNode/tealgo=/path/to/tealgo -replace github.com/AlgoNode/tealgo/tealtest=/path/to/tealgo/tealtest
 go test ./...
+```
+
+Or let Go fetch a fixed version, for example where others and a CI build the project. Both modules need the same one:
+
+```sh
+export GOPRIVATE='github.com/AlgoNode/*'    # as long as you need a login for the repository
+go mod edit -dropreplace github.com/AlgoNode/tealgo -dropreplace github.com/AlgoNode/tealgo/tealtest
+go mod edit -require github.com/AlgoNode/tealgo@v0.9.0 -require github.com/AlgoNode/tealgo/tealtest@v0.9.0
+go mod tidy
 ```
 
 Keep contracts below `testdata/`, where Go does not try to compile them.

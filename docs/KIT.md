@@ -4,10 +4,10 @@
 
 [tealgokit and AlgoKit compared](ALGOKIT.md) has every command and option of both, what is missing and what is worse.
 
-There is no release yet. From a checkout:
+There are no binaries yet. In a clone of the repository:
 
 ```sh
-go -C kit build -o ~/bin/tealgokit ./cmd/tealgokit
+go -C kit build -o ~/.local/bin/tealgokit ./cmd/tealgokit
 ```
 
 ## New project
@@ -29,7 +29,7 @@ The options are those of `algokit init`: `--name`, `--template`, `--template-url
 
 **Contracts before clients.** `init` writes the names of all contract projects into `build` under `[project.run]` in the file of the workspace. So `project run build` builds them first, and `algokit project run build` does too. If `algokit init` adds a contract, add its name yourself.
 
-**Your clone of TealGo.** There is no release yet, so `go.mod` of a new project names a clone. `init` takes the one that `tealgokit` was built in, or `TEALGO_REPO`, or `-a tealgo_path DIR`.
+**Your clone of TealGo.** `go.mod` of a new project names a clone, where coding agents also read the documents. `init` takes the one that `tealgokit` was built in, or `TEALGO_REPO`, or `-a tealgo_path DIR`. A project can also take [a fixed version without a clone](CLIENTS.md#contract-tests-in-go).
 
 **Other templates.** `--template-url` takes a directory or a Git repository with a [Copier](https://copier.readthedocs.io) template. `init` warns first, because the files of a template are programs that you will run. It runs no command of a template itself, and it installs nothing for such a project unless you say `--bootstrap` or yes. Read the files first. Templates with `_tasks`, `_migrations` or `_jinja_extensions` are refused.
 

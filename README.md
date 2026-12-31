@@ -2,7 +2,7 @@
 
 Write an Algorand smart contract in Go syntax. The browser playground compiles it to TEAL and shows how much each method costs. You can try it without a wallet or a running node.
 
-[Open Counter in the playground](examples/golden/testdata/beginner/counter.go) · [Install locally](#install)
+[Open Counter in the playground](https://tealgo.dev/playground/) · [Install locally](#install)
 
 ## Try Counter
 
@@ -40,9 +40,10 @@ The client calls `increment` with the value it last read. A stale value rejects 
 
 ## Install
 
-You need Go 1.27 and a clone of this repository.
+You need Go 1.27, git and a clone of this repository.
 
 ```sh
+git clone https://github.com/AlgoNode/tealgo && cd tealgo
 go -C kit build -o ~/.local/bin/tealgokit ./cmd/tealgokit
 go build -o ~/.local/bin/tealgo ./cmd/tealgo
 go -C cmd/tealgo-lsp build -o ~/.local/bin/tealgo-lsp .    # for editors and Claude Code
@@ -106,7 +107,7 @@ A package lives in one of four places. Today a contract gets one from outside of
 | Place | What is there | Promise |
 |---|---|---|
 | `tealgo/<package>` | The [standard library](docs/STDLIB.md), inside the compiler | Each change is in the changelog of TealGo |
-| `tealgo.dev/x/<package>` | Curated packages: rewards, beacon, upgrade, claims and ratelimit. We tested them, nobody audited them. Their repository `tealgo-x` is not public yet | None of TealGo |
+| `tealgo.dev/x/<package>` | Curated packages: rewards, beacon, upgrade, claims and ratelimit. We tested them, nobody audited them | None of TealGo |
 | `tealgo.dev/x/exp/<package>` | Experiments that are no cryptography, in the folder `exp` of the same repository | None, unaudited |
 | [CryptoLab](https://github.com/AlgoNode/tealgo-cryptolab) | Cryptography, the wallet and its app | None, unaudited |
 

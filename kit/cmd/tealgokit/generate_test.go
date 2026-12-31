@@ -255,7 +255,8 @@ func TestGenerateRunner(t *testing.T) {
 	env := b.env
 	for _, c := range []struct{ programs, args, want string }{
 		{"bun pnpm npm", "-l typescript", "npm exec --yes --package=@algorandfoundation/algokit-client-generator@6.0.2 -- algokitgen generate -a "},
-		{"bun pnpm", "-l typescript", "bun x --package @algorandfoundation/algokit-client-generator@6.0.2 algokitgen generate -a "},
+		{"bun node", "-l typescript", "bun x --package @algorandfoundation/algokit-client-generator@6.0.2 algokitgen generate -a "},
+		{"bun pnpm", "-l typescript", "bun --bun x --package @algorandfoundation/algokit-client-generator@6.0.2 algokitgen generate -a "}, // without Node.js
 		{"pnpm", "-l typescript -v 5.0.0", "pnpm --package=@algorandfoundation/algokit-client-generator@5.0.0 dlx algokitgen generate -a "},
 		{"uv pipx", "-l python", "uv tool run --from algokit-client-generator==2.2.0 algokitgen-py -a "},
 		{"pipx", "-l python --version 2.1.0", "pipx run --spec algokit-client-generator==2.1.0 algokitgen-py -a "},
@@ -281,6 +282,30 @@ func TestGenerateRunner(t *testing.T) {
 		at := b.tree("../home")["where"]
 		if _, err := os.Stat(at); !strings.HasPrefix(filepath.Base(at), "tealgokit-generator-") || !strings.HasPrefix(at, filepath.Dir(b.dir)) || strings.HasPrefix(at, b.dir) || err == nil {
 			t.Errorf("%s: it ran in %s, %v", c.programs, at, err)
+		}
+	}
+}
+
+// TestGenerateBunAlone starts the generator of the project in Bun if there is no
+// Node.js, which its first line names.
+func TestGenerateBunAlone(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("there it is a program")
+	}
+	b := generating(t)
+	env := b.env
+	for _, c := range []struct{ programs, want string }{
+		{"bun", "bun --bun " + filepath.Join(b.dir, "node_modules/.bin/algokitgen") + " generate -a "},
+		{"bun node", "generate -a "},
+		{"node", "generate -a "},
+	} {
+		for name := range strings.FieldsSeq(c.programs) {
+			b.put(c.programs + "/" + name)
+		}
+		b.env = append(slices.Clone(env), "PATH="+filepath.Join(b.dir, c.programs))
+		b.want(0, nil, nil, "generate", "client", "contracts/counter.go", "-l", "typescript")
+		if got := b.told(); !strings.HasPrefix(got, c.want) {
+			t.Errorf("%s: %s", c.programs, got)
 		}
 	}
 }

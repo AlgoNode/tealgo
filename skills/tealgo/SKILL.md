@@ -196,7 +196,7 @@ The core of its test, `starter/savings_test.go`:
 ## Not as in Go
 
 - **Fields** have no parentheses: `txn.Sender`, `global.LatestTimestamp`, `app.Address`.
-- **Numbers** are `uint64` unless you say otherwise. Overflow, a result below zero and division by zero fail the call, for every width. Use `MulDiv(a, b, c)` for `a*b/c`. No conversion cuts off: `Narrow[uint8](../../x)` fails if x does not fit.
+- **Numbers** are `uint64` unless you say otherwise. Overflow, a result below zero and division by zero fail the call, for every width. Use `MulDiv(a, b, c)` for `a*b/c`. No conversion cuts off: `Narrow[uint8](x)` fails if x does not fit.
 - **Failures** undo the whole group. There are no error values: `Assert(ok, "text")` or `panic("text")`.
 - **Storage** is declared outside of functions: `Global`, `Local`, `Box`, `BoxMap`, `GlobalMap`, `LocalMap`. Reading what does not exist **fails**. Use `v, ok := m[k]` or `m.GetOr(k, 0)`. `m[k] += x` needs an entry.
 - **A map in storage** has no `len` and no `range`. `rows[k].Field = x` is an error: copy the record, change it, write it back, or use `rows.Part(k).Field = x` for a box.
