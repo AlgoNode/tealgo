@@ -1,0 +1,71 @@
+{
+ "node": "the ledger checks its transaction",
+ "manifest": {
+  "allow": [
+   "rekey"
+  ],
+  "allowance": 1000,
+  "arguments": [],
+  "format": 1,
+  "kind": "signature",
+  "signs": "acfg",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "sign",
+   "fields": {
+    "ConfigAssetManager": "$account0",
+    "ConfigAssetTotal": "7",
+    "TypeEnum": "3"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "ConfigAssetManager": "$account0",
+    "ConfigAssetTotal": "8",
+    "TypeEnum": "3"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "ConfigAssetManager": "$user",
+    "ConfigAssetTotal": "7",
+    "TypeEnum": "3"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "ConfigAssetManager": "$account0",
+    "ConfigAssetTotal": "7",
+    "Fee": "20000",
+    "TypeEnum": "3"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "ConfigAssetManager": "$account0",
+    "ConfigAssetTotal": "7",
+    "RekeyTo": "$user",
+    "TypeEnum": "3"
+   },
+   "outcome": "approve"
+  }
+ ]
+}

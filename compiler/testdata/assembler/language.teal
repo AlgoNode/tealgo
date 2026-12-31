@@ -1,0 +1,29 @@
+// Every form of a constant and every pseudo-instruction. The test has the bytes.
+#pragma version 14
+#pragma typetrack true
+#define two int 2
+#define twice two ; two ; *
+  int 1; int 0x10; int 0b11; int 0o17; int 017; int 1_000 // numbers
+int pay; int appl; int DeleteApplication; int Payment
+int 1; int 70000; int 70000
+byte "a\n\r\t\\\"\x00;//"; byte 0xC0ff; byte 0x
+byte base64 //8=; byte b64(//8=); byte base32 MFRGG===; byte b32(MFRGG)
+addr 7777777777777777777777777777777777777777777777777774MSJUVU
+method "add(uint64,uint64)uint64"
+twice
+loop:: txn Fee; txn ApplicationArgs 0; gtxn 0 Fee; gtxn 0 Accounts 1
+int 0; gtxns Fee; int 0; gtxns Accounts 1
+itxn Fee; itxn Logs 0; gitxn 0 Fee; gitxn 0 Logs 1
+byte "abcdef"; extract 1 2; int 0; int 1; extract; byte "z"; int 0; byte "x"; replace; byte "y"; replace 0
+pushint 7; pushbytes "seven"; pushints 1 2 3; pushbytess "a" 0x62 b64(Yw==)
+int 1; switch loop: end
+int 1; bz end
+byte 0x01; byte 0x02; byte 0x01; match end end
+callsub routine
+b end
+routine:
+proto 0 0
+int 9; frame_dig 0; frame_bury -0
+retsub
+err
+end: int 1; return

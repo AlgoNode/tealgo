@@ -1,0 +1,694 @@
+{
+ "node": "it needs groups with payments and transfers",
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [
+    "OptIn"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package passed hands transactions of the group to private functions. The\nlengths of its texts and the names of its storage are constant expressions.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "p",
+      "type": "pay"
+     }
+    ],
+    "name": "buy",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "p",
+      "type": "pay"
+     },
+     {
+      "name": "tokens",
+      "type": "axfer"
+     }
+    ],
+    "name": "swap",
+    "returns": {
+     "type": "(bool,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "desc": "sum calls one function for each transaction before this one.",
+    "name": "sum",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "p",
+      "type": "pay"
+     },
+     {
+      "name": "any",
+      "type": "txn"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "price",
+    "returns": {
+     "type": "(bool,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "sizes",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint8,bool,(byte[5],uint64),uint64)"
+    }
+   }
+  ],
+  "name": "passed",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "last": {
+      "key": "AP9s",
+      "keyType": "AVMBytes",
+      "valueType": "AVMBytes"
+     },
+     "total": {
+      "key": "c2hvcDp0",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {
+     "seen": {
+      "key": "c2Vlbg==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    }
+   },
+   "maps": {
+    "box": {
+     "paid": {
+      "keyType": "address",
+      "prefix": "c2hvcDo=",
+      "valueType": "uint64"
+     }
+    },
+    "global": {
+     "kinds": {
+      "keyType": "uint8",
+      "prefix": "c2hvcDprLw==",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 1,
+     "ints": 3
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 1
+    }
+   }
+  },
+  "structs": {
+   "Row": [
+    {
+     "name": "Name",
+     "type": "byte[5]"
+    },
+    {
+     "name": "N",
+     "type": "uint64"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "3e65b34c",
+    "signature": "buy(pay)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "14e4cf9d",
+    "signature": "swap(pay,axfer)(bool,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "53030b41",
+    "signature": "sum()uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "c793d6dc",
+    "signature": "price(pay,txn,uint64)(bool,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "95225103",
+    "signature": "sizes(uint64)(uint64,uint8,bool,(byte[5],uint64),uint64)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 1,
+     "uint": 2
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 3
+    }
+   },
+   "local": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 1
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 1
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "73686f703a74",
+    "name": "total",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "00ff6c",
+    "name": "last",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "73686f703a6b2f",
+    "keyType": "uint8",
+    "name": "kinds",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "7365656e",
+    "name": "seen",
+    "scope": "local",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "73686f703a",
+    "keyType": "address",
+    "name": "paid",
+    "scope": "box",
+    "type": "uint64"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "Amount": "1000000",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "ConfigAssetClawback": "$account0",
+     "ConfigAssetDecimals": "2",
+     "ConfigAssetDefaultFrozen": "1",
+     "ConfigAssetFreeze": "$user",
+     "ConfigAssetManager": "$user",
+     "ConfigAssetMetadataHash": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "ConfigAssetName": "0x4e616d65",
+     "ConfigAssetReserve": "$other",
+     "ConfigAssetTotal": "1000",
+     "ConfigAssetURL": "0x68747470",
+     "ConfigAssetUnitName": "0x554e",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x7365656e": "13"
+     }
+    }
+   }
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "Amount": "6",
+     "Note": "0x6869",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    }
+   ],
+   "refs": [
+    "box 177799168 name=0x73686f703a1111111111111111111111111111111111111111111111111111111111111111",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000007"
+   ],
+   "state": {
+    "global": {
+     "0x00ff6c": "0x6869",
+     "0x73686f703a74": "7"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x7365656e": "13"
+     }
+    },
+    "boxes": {
+     "0x73686f703a1111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000007"
+    }
+   }
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "Amount": "4",
+     "Note": "0x6e00",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "Amount": "6",
+     "Note": "0x6e00",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "Amount": "6",
+     "Note": "0x6e00",
+     "Receiver": "$account0",
+     "RekeyTo": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "AssetAmount": "6",
+     "AssetReceiver": "$user",
+     "Note": "0x6e00",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "buy(pay)uint64",
+   "outcome": "fail"
+  },
+  {
+   "method": "buy(pay)uint64",
+   "group": [
+    {
+     "Amount": "7",
+     "Note": "0x6e00",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "Amount": "8",
+     "Note": "0x6e01",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    }
+   ],
+   "refs": [
+    "box 177799168 name=0x73686f703a1111111111111111111111111111111111111111111111111111111111111111",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000010"
+   ],
+   "state": {
+    "global": {
+     "0x00ff6c": "0x6e01",
+     "0x73686f703a74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x7365656e": "13"
+     }
+    },
+    "boxes": {
+     "0x73686f703a1111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "swap(pay,axfer)(bool,uint64)",
+   "group": [
+    {
+     "Amount": "6",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75800000000000000029"
+   ],
+   "state": {
+    "global": {
+     "0x00ff6c": "0x6e01",
+     "0x73686f703a6b2f04": "41",
+     "0x73686f703a74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x7365656e": "13"
+     }
+    },
+    "boxes": {
+     "0x73686f703a1111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "swap(pay,axfer)(bool,uint64)",
+   "group": [
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    },
+    {
+     "Amount": "6",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "sum()uint64",
+   "group": [
+    {
+     "Amount": "6",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    },
+    {
+     "Amount": "1",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000008d"
+   ]
+  },
+  {
+   "method": "sum()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "sum()uint64",
+   "group": [
+    {
+     "Amount": "6",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "RekeyTo": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "price(pay,txn,uint64)(bool,uint64,uint64)",
+   "args": [
+    "0"
+   ],
+   "group": [
+    {
+     "Amount": "7",
+     "Fee": "1000",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "Fee": "2000",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75800000000000000fa600000000000036c0"
+   ]
+  },
+  {
+   "method": "price(pay,txn,uint64)(bool,uint64,uint64)",
+   "args": [
+    "1"
+   ],
+   "group": [
+    {
+     "Amount": "8",
+     "Fee": "1001",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "Fee": "2000",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000001776000000000000427d"
+   ]
+  },
+  {
+   "method": "price(pay,txn,uint64)(bool,uint64,uint64)",
+   "args": [
+    "20"
+   ],
+   "group": [
+    {
+     "Amount": "7",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "sizes(uint64)(uint64,uint8,bool,(byte[5],uint64),uint64)",
+   "args": [
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000d07800000000009000000000000000a0000000000000001"
+   ]
+  },
+  {
+   "method": "sizes(uint64)(uint64,uint8,bool,(byte[5],uint64),uint64)",
+   "args": [
+    "20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000d07800000000009000000000000000a0000000000000002"
+   ]
+  },
+  {
+   "method": "sizes(uint64)(uint64,uint8,bool,(byte[5],uint64),uint64)",
+   "args": [
+    "7"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000d07800000000009000000000000000a0000000000000007"
+   ]
+  }
+ ]
+}

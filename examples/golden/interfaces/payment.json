@@ -1,0 +1,96 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "amount",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "receipt",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "payment",
+  "slots": [
+    {
+      "keyHex": "7072696365",
+      "name": "price",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "73657269616c",
+      "name": "serial",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "8b395a90738c09ab373eb4a545385240dde77fa00a8e8ab14c1af0938fadf7bc",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "price": {
+          "key": "cHJpY2U=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "serial": {
+          "key": "c2VyaWFs",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 2
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

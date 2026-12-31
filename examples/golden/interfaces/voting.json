@@ -1,0 +1,107 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "other",
+          "type": "address"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "support",
+          "type": "bool"
+        }
+      ],
+      "name": "vote",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "voting",
+  "slots": [
+    {
+      "keyHex": "7365636f6e64",
+      "name": "second",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "766f746564",
+      "name": "voted",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "796573",
+      "name": "yes",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "90bcd9609d47b6546acee9f692a64f4672d07829389db61720549952f22b9dad",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "second": {
+          "key": "c2Vjb25k",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "voted": {
+          "key": "dm90ZWQ=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "yes": {
+          "key": "eWVz",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 1,
+        "ints": 2
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

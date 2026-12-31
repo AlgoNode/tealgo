@@ -1,0 +1,164 @@
+{
+  "name": "tealgo",
+  "displayName": "TealGo",
+  "description": "Algorand smart contracts in Go syntax: errors while you type, builds and the way into the AVM debugger.",
+  "version": "0.1.0",
+  "publisher": "algonode",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AlgoNode/tealgo.git",
+    "directory": "editor/vscode"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers"
+  ],
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:go",
+    "onLanguage:tealgo"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "It runs the programs that the settings name."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "tealgo",
+        "aliases": [
+          "TealGo"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tealgo",
+        "scopeName": "source.tealgo",
+        "path": "./syntaxes/tealgo.tmLanguage.json"
+      },
+      {
+        "scopeName": "tealgo.directives",
+        "path": "./syntaxes/directives.tmLanguage.json",
+        "injectTo": [
+          "source.go",
+          "source.tealgo"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "tealgo"
+      }
+    ],
+    "configurationDefaults": {
+      "[tealgo]": {
+        "editor.insertSpaces": false,
+        "editor.formatOnSave": true
+      }
+    },
+    "commands": [
+      {
+        "command": "tealgo.build",
+        "title": "Build Contract",
+        "category": "TealGo",
+        "icon": "$(package)"
+      },
+      {
+        "command": "tealgo.debug",
+        "title": "Debug Last Trace",
+        "category": "TealGo",
+        "icon": "$(debug-alt)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "tealgo.build",
+          "when": "editorLangId == tealgo",
+          "group": "1_run@1"
+        },
+        {
+          "command": "tealgo.debug",
+          "when": "editorLangId == tealgo && !inDebugMode",
+          "group": "1_run@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tealgo.build",
+          "when": "editorLangId == tealgo"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TealGo",
+      "properties": {
+        "tealgo.path": {
+          "type": "string",
+          "default": "tealgo",
+          "scope": "machine-overridable",
+          "description": "The compiler, by name or by path."
+        },
+        "tealgo.server.path": {
+          "type": "string",
+          "default": "tealgo-lsp",
+          "scope": "machine-overridable",
+          "description": "The language server, by name or by path."
+        },
+        "tealgo.avm": {
+          "type": "integer",
+          "enum": [
+            14,
+            13
+          ],
+          "default": 14,
+          "description": "Program version for errors and builds. MainNet and TestNet take 13."
+        },
+        "tealgo.templates": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "markdownDescription": "Values of templates by file name or by the end of its path, such as `{\"tariff.go\": {\"FEE\": \"5\"}}`."
+        },
+        "tealgo.output": {
+          "type": "string",
+          "default": "out",
+          "description": "Directory for builds in the workspace folder. Each contract gets its own below it."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build.ts",
+    "check": "biome check . && tsgo --noEmit",
+    "package": "bun build.ts && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "vscode-languageclient": "12.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/bun": "1.5.0",
+    "@types/vscode": "1.92.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  }
+}

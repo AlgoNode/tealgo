@@ -1,0 +1,821 @@
+{
+ "node": "it needs a ledger with assets and other applications",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [
+    "OptIn"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package facts reads what the ledger knows about accounts, assets,\napplications, the network and its blocks. What nobody can foretell is only\ncompared.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "asset",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,bool,byte[],byte[],byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "roles",
+    "readonly": true,
+    "returns": {
+     "type": "(address,address,address,address,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "holds",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "other",
+      "type": "uint64"
+     }
+    ],
+    "desc": "cells has the same reads without a type.",
+    "name": "cells",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,byte[],byte[],bool[4])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "app",
+    "readonly": true,
+    "returns": {
+     "type": "(address,address,uint64,uint64,uint64,uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "programs",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,address,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "account",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[11],address,bool,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "empty",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "desc": "votes asks for the account's part in the consensus long ago.",
+    "name": "votes",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "network",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[13],address,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "self",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,address,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "desc": "last reads the block before the one that this transaction can first be in.",
+    "name": "last",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,bool,uint64,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "back",
+      "type": "uint64"
+     }
+    ],
+    "name": "proposer",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   }
+  ],
+  "name": "facts",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 1,
+     "ints": 2
+    },
+    "local": {
+     "bytes": 1,
+     "ints": 1
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a098a55f",
+    "signature": "asset(uint64)(uint64,uint64,bool,byte[],byte[],byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5a153d79",
+    "signature": "roles(uint64)(address,address,address,address,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "00327f5a",
+    "signature": "holds(address,uint64)(uint64,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "cbcf42a2",
+    "signature": "cells(address,uint64,uint64)(uint64,byte[],byte[],bool[4])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "1cf673fc",
+    "signature": "app(uint64)(address,address,uint64,uint64,uint64,uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "800c9b99",
+    "signature": "programs(uint64)(bool,bool,address,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "60f76263",
+    "signature": "account(address)(uint64[11],address,bool,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "1ab31b03",
+    "signature": "empty(address)(uint64,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a0b75a5c",
+    "signature": "votes(address)(uint64,bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a887a2ec",
+    "signature": "network()(uint64[13],address,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "b3b08c0b",
+    "signature": "self()(bool,address,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "f70e0629",
+    "signature": "last()(uint64,uint64,bool,uint64,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "ff9b020b",
+    "signature": "proposer(uint64)bool",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 2
+    }
+   },
+   "local": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 1
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetClawback": "$account0",
+     "ConfigAssetDecimals": "2",
+     "ConfigAssetDefaultFrozen": "1",
+     "ConfigAssetFreeze": "$user",
+     "ConfigAssetManager": "$user",
+     "ConfigAssetMetadataHash": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "ConfigAssetName": "0x4e616d65",
+     "ConfigAssetReserve": "$other",
+     "ConfigAssetTotal": "1000",
+     "ConfigAssetURL": "0x68747470",
+     "ConfigAssetUnitName": "0x554e",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "asset(uint64)(uint64,uint64,bool,byte[],byte[],byte[],byte[])",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e80000000000000002800019001d002300290002554e00044e616d6500046874747000200505050505050505050505050505050505050505050505050505050505050505"
+   ]
+  },
+  {
+   "method": "roles(uint64)(address,address,address,address,address)",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7511111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111"
+   ]
+  },
+  {
+   "method": "asset(uint64)(uint64,uint64,bool,byte[],byte[],byte[],byte[])",
+   "args": [
+    "999999999"
+   ],
+   "refs": [
+    "asset 999999999"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "asset(uint64)(uint64,uint64,bool,byte[],byte[],byte[],byte[])",
+   "args": [
+    "$app1"
+   ],
+   "refs": [
+    "asset 177799169"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "holds(address,uint64)(uint64,bool,bool)",
+   "args": [
+    "\"$user\"",
+    "$asset1"
+   ],
+   "refs": [
+    "asset 173401857",
+    "holding 173401857 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e840"
+   ]
+  },
+  {
+   "method": "holds(address,uint64)(uint64,bool,bool)",
+   "args": [
+    "\"$other\"",
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "holds(address,uint64)(uint64,bool,bool)",
+   "args": [
+    "\"$other\"",
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000c0"
+   ]
+  },
+  {
+   "method": "cells(address,uint64,uint64)(uint64,byte[],byte[],bool[4])",
+   "args": [
+    "\"$user\"",
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e8000d0013f000044e616d650020a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ]
+  },
+  {
+   "method": "cells(address,uint64,uint64)(uint64,byte[],byte[],bool[4])",
+   "args": [
+    "\"$other\"",
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000d0013f000044e616d650020a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ]
+  },
+  {
+   "method": "app(uint64)(address,address,uint64,uint64,uint64,uint64,uint64,uint64)",
+   "args": [
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9011111111111111111111111111111111111111111111111111111111111111111000000000000000100000000000000020000000000000001000000000000000100000000000000010000000000000000"
+   ]
+  },
+  {
+   "method": "app(uint64)(address,address,uint64,uint64,uint64,uint64,uint64,uint64)",
+   "args": [
+    "$app0"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7522222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111000000000000000200000000000000010000000000000001000000000000000100000000000000030000000000000000"
+   ]
+  },
+  {
+   "method": "app(uint64)(address,address,uint64,uint64,uint64,uint64,uint64,uint64)",
+   "args": [
+    "999999999"
+   ],
+   "refs": [
+    "app 999999999"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "programs(uint64)(bool,bool,address,bool)",
+   "args": [
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169",
+    "app 999999999"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c0000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "account(address)(uint64[11],address,bool,uint64,uint64)",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000014d020000000000000000400000000000000050000000000000005000000000000000300000000000000000000000000000001000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "account(address)(uint64[11],address,bool,uint64,uint64)",
+   "args": [
+    "\"$account1\""
+   ],
+   "refs": [
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000186a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "account(address)(uint64[11],address,bool,uint64,uint64)",
+   "args": [
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "empty(address)(uint64,bool)",
+   "args": [
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000"
+   ]
+  },
+  {
+   "method": "empty(address)(uint64,bool)",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000005dbf44880"
+   ]
+  },
+  {
+   "method": "votes(address)(uint64,bool,bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000"
+   ]
+  },
+  {
+   "method": "network()(uint64[13],address,bool)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e800000000000186a000000000000003e8000000000000000f00000000000186a000000000000186a000000000001e8480000000000000003200000006fc23ac0000003faa25226000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000080"
+   ]
+  },
+  {
+   "method": "self()(bool,address,address)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c758022222222222222222222222222222222222222222222222222222222222222221111111111111111111111111111111111111111111111111111111111111111"
+   ]
+  },
+  {
+   "method": "last()(uint64,uint64,bool,uint64,address)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000009896800000000000000000800000000000000000fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe"
+   ]
+  },
+  {
+   "method": "proposer(uint64)bool",
+   "args": [
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "proposer(uint64)bool",
+   "args": [
+    "5000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "method": "account(address)(uint64[11],address,bool,uint64,uint64)",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000178964000000000000000500000000000000060000000000000005000000000000000300000000000000010000000000000001000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "action": "ClearState",
+   "outcome": "approve",
+   "state": {}
+  }
+ ]
+}

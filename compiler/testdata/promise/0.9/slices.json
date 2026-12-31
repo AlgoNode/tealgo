@@ -1,0 +1,1191 @@
+{
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package slices is the TealGo form of puya/slices.py.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     }
+    ],
+    "name": "cut",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     }
+    ],
+    "name": "head",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "tail",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     }
+    ],
+    "name": "middle",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "at",
+    "returns": {
+     "type": "byte"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     }
+    ],
+    "desc": "clip moves bounds that are out of range, as Python does.",
+    "name": "clip",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "part",
+      "type": "string"
+     }
+    ],
+    "name": "starts",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "part",
+      "type": "string"
+     }
+    ],
+    "name": "ends",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "part",
+      "type": "string"
+     }
+    ],
+    "name": "within",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     },
+     {
+      "name": "part",
+      "type": "byte[]"
+     }
+    ],
+    "name": "find",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     }
+    ],
+    "name": "known",
+    "returns": {
+     "type": "(bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "string"
+     },
+     {
+      "name": "b",
+      "type": "string"
+     },
+     {
+      "name": "c",
+      "type": "string"
+     },
+     {
+      "name": "sep",
+      "type": "string"
+     }
+    ],
+    "name": "three",
+    "returns": {
+     "type": "string"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "string[]"
+     },
+     {
+      "name": "sep",
+      "type": "string"
+     }
+    ],
+    "name": "joined",
+    "returns": {
+     "type": "string"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "string[]"
+     },
+     {
+      "name": "sep",
+      "type": "string"
+     }
+    ],
+    "desc": "The next two give the length, because no log holds the longest result.",
+    "name": "joinedSize",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "string"
+     },
+     {
+      "name": "b",
+      "type": "string"
+     }
+    ],
+    "name": "fourSize",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "byte[][]"
+     },
+     {
+      "name": "sep",
+      "type": "byte[]"
+     }
+    ],
+    "name": "joinedBytes",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "byte[][3]"
+     },
+     {
+      "name": "sep",
+      "type": "byte[]"
+     }
+    ],
+    "name": "joinedFixed",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "uint64[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     }
+    ],
+    "name": "some",
+    "returns": {
+     "type": "uint64[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "uint64[]"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     }
+    ],
+    "name": "first",
+    "returns": {
+     "type": "uint64[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xs",
+      "type": "(bool,uint16)[4]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "rest",
+    "returns": {
+     "type": "(bool,uint16)[]"
+    }
+   }
+  ],
+  "name": "slices",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Pair": [
+    {
+     "name": "On",
+     "type": "bool"
+    },
+    {
+     "name": "N",
+     "type": "uint16"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "255b5c79",
+    "signature": "cut(byte[],uint64,uint64)byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "07e89e90",
+    "signature": "head(byte[],uint64)byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "44339dcc",
+    "signature": "tail(byte[],uint64)byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "506eeebd",
+    "signature": "middle(byte[])byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "bd5b01b8",
+    "signature": "at(byte[],uint64)byte",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "65b83cd9",
+    "signature": "clip(byte[],uint64,uint64)byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e250fe35",
+    "signature": "starts(string,string)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "78ce2bc0",
+    "signature": "ends(string,string)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "621929d5",
+    "signature": "within(string,string)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "1a0b0898",
+    "signature": "find(byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e105ad8e",
+    "signature": "known(string)(bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "59e8348e",
+    "signature": "three(string,string,string,string)string",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "f1bfbe72",
+    "signature": "joined(string[],string)string",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "1487ee7b",
+    "signature": "joinedSize(string[],string)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "5ca1cf4a",
+    "signature": "fourSize(string,string)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "5aaf02a7",
+    "signature": "joinedBytes(byte[][],byte[])byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "421d300c",
+    "signature": "joinedFixed(byte[][3],byte[])byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d4545ed8",
+    "signature": "some(uint64[],uint64,uint64)uint64[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "28c9d097",
+    "signature": "first(uint64[],uint64)uint64[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b74b43f5",
+    "signature": "rest((bool,uint16)[4],uint64)(bool,uint16)[]",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "cut(byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0000000000000002",
+    "0x0000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003323334"
+   ]
+  },
+  {
+   "method": "cut(byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0000000000000005",
+    "0x0000000000000002"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "cut(byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0000000000000005",
+    "0x000000000000000b"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "head(byte[],uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x000000000000000a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000a30313233343536373839"
+   ]
+  },
+  {
+   "method": "tail(byte[],uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x000000000000000a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000"
+   ]
+  },
+  {
+   "method": "tail(byte[],uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x000000000000000b"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "middle(byte[])byte[]",
+   "args": [
+    "0x000a30313233343536373839"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500053233343536"
+   ]
+  },
+  {
+   "method": "middle(byte[])byte[]",
+   "args": [
+    "0x000430313233"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "at(byte[],uint64)byte",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0000000000000009"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7539"
+   ]
+  },
+  {
+   "method": "at(byte[],uint64)byte",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x000000000000000a"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "clip(byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0000000000000007",
+    "0x0000000000000046"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003373839"
+   ]
+  },
+  {
+   "method": "starts(string,string)bool",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0003303132"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "starts(string,string)bool",
+   "args": [
+    "0x000130",
+    "0x0003303132"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "ends(string,string)bool",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x00023839"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "ends(string,string)bool",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x00023838"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "within(string,string)bool",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0003343536"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "within(string,string)bool",
+   "args": [
+    "0x000a30313233343536373839",
+    "0x0003343635"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "three(string,string,string,string)string",
+   "args": [
+    "0x000161",
+    "0x0000",
+    "0x0003636363",
+    "0x00012d"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750006612d2d636363"
+   ]
+  },
+  {
+   "method": "some(uint64[],uint64,uint64)uint64[]",
+   "args": [
+    "0x00040000000000000001000000000000000200000000000000030000000000000004",
+    "0x0000000000000001",
+    "0x0000000000000003"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000200000000000000020000000000000003"
+   ]
+  },
+  {
+   "method": "some(uint64[],uint64,uint64)uint64[]",
+   "args": [
+    "0x00040000000000000001000000000000000200000000000000030000000000000004",
+    "0x0000000000000003",
+    "0x0000000000000001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "first(uint64[],uint64)uint64[]",
+   "args": [
+    "0x00040000000000000001000000000000000200000000000000030000000000000004",
+    "0x0000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "rest((bool,uint16)[4],uint64)(bool,uint16)[]",
+   "args": [
+    "0x800001000002800003000004",
+    "0x0000000000000002"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750002800003000004"
+   ]
+  },
+  {
+   "method": "some(uint64[],uint64,uint64)uint64[]",
+   "args": [
+    "0x00050001",
+    "0x0000000000000001",
+    "0x0000000000000003"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "find(byte[],byte[])bool",
+   "args": [
+    "0x000762616e616e6173",
+    "0x00036e616e"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "find(byte[],byte[])bool",
+   "args": [
+    "0x000762616e616e6173",
+    "0x00036e6162"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "find(byte[],byte[])bool",
+   "args": [
+    "0x00026162",
+    "0x0000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "find(byte[],byte[])bool",
+   "args": [
+    "0x000161",
+    "0x00026162"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "known(string)(bool,bool,bool)",
+   "args": [
+    "0x0006616263616263"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75e0"
+   ]
+  },
+  {
+   "method": "known(string)(bool,bool,bool)",
+   "args": [
+    "0x000461626361"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75a0"
+   ]
+  },
+  {
+   "method": "known(string)(bool,bool,bool)",
+   "args": [
+    "0x0000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "joined(string[],string)string",
+   "args": [
+    "0x000300060009000d000161000262630000",
+    "0x00022c20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750007612c2062632c20"
+   ]
+  },
+  {
+   "method": "joined(string[],string)string",
+   "args": [
+    "0x0000",
+    "0x00022c20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000"
+   ]
+  },
+  {
+   "method": "joined(string[],string)string",
+   "args": [
+    "0x0001000200036f6e65",
+    "0x00022c20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500036f6e65"
+   ]
+  },
+  {
+   "method": "joined(string[],string)string",
+   "args": [
+    "0x000200040007000161000162",
+    "0x0000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500026162"
+   ]
+  },
+  {
+   "method": "joinedSize(string[],string)uint64",
+   "args": [
+    "0x000300060009000d000161000262630000",
+    "0x00022c20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000007"
+   ]
+  },
+  {
+   "method": "joinedSize(string[],string)uint64",
+   "args": [
+    "0x0002000402c202bc7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787802bc79797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979",
+    "0x00022d2d"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000057a"
+   ]
+  },
+  {
+   "method": "fourSize(string,string)uint64",
+   "args": [
+    "0x0003616263",
+    "0x00026465"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000b"
+   ]
+  },
+  {
+   "method": "fourSize(string,string)uint64",
+   "args": [
+    "0x0384616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "0x00056262626262"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000a91"
+   ]
+  },
+  {
+   "method": "joinedBytes(byte[][],byte[])byte[]",
+   "args": [
+    "0x00030006000a000c0002000100000001ff",
+    "0x000107"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000500010707ff"
+   ]
+  },
+  {
+   "method": "joinedBytes(byte[][],byte[])byte[]",
+   "args": [
+    "0x0000",
+    "0x000107"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000"
+   ]
+  },
+  {
+   "method": "joinedFixed(byte[][3],byte[])byte[]",
+   "args": [
+    "0x00060009000d000161000262630000",
+    "0x00012d"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750005612d62632d"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1345 @@
+{
+ "node": "it takes roots of wide numbers, which the interpreter lacks",
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package numbers calculates with integers of every kind of width, with decimal\nnumbers and with whole numbers of any width up to 64 bytes.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "byte"
+     },
+     {
+      "name": "b",
+      "type": "uint24"
+     },
+     {
+      "name": "c",
+      "type": "uint40"
+     },
+     {
+      "name": "d",
+      "type": "uint56"
+     },
+     {
+      "name": "e",
+      "type": "uint72"
+     },
+     {
+      "name": "f",
+      "type": "uint136"
+     },
+     {
+      "name": "g",
+      "type": "uint256"
+     },
+     {
+      "name": "h",
+      "type": "uint504"
+     },
+     {
+      "name": "i",
+      "type": "ufixed8x2"
+     },
+     {
+      "name": "j",
+      "type": "ufixed128x18"
+     }
+    ],
+    "name": "echo",
+    "readonly": true,
+    "returns": {
+     "type": "(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "o",
+      "struct": "Offer",
+      "type": "(uint40,ufixed64x6,uint48,bool,ufixed72x9)"
+     },
+     {
+      "name": "tokens",
+      "type": "uint40"
+     }
+    ],
+    "name": "trade",
+    "readonly": true,
+    "returns": {
+     "type": "((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint64,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "uint256"
+     },
+     {
+      "name": "y",
+      "type": "uint32"
+     }
+    ],
+    "name": "convert",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint128,uint512,uint16,uint256,uint256)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "op",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "uint256"
+     },
+     {
+      "name": "y",
+      "type": "uint256"
+     },
+     {
+      "name": "by",
+      "type": "uint64"
+     }
+    ],
+    "name": "wide",
+    "readonly": true,
+    "returns": {
+     "type": "uint256"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "uint24"
+     },
+     {
+      "name": "y",
+      "type": "uint24"
+     },
+     {
+      "name": "p",
+      "type": "uint256"
+     },
+     {
+      "name": "q",
+      "type": "uint256"
+     }
+    ],
+    "name": "order",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool,bool,bool,bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "op",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "y",
+      "type": "byte[]"
+     },
+     {
+      "name": "old",
+      "type": "bool"
+     }
+    ],
+    "desc": "Both families of whole numbers share one calculation.",
+    "name": "whole",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "y",
+      "type": "byte[]"
+     },
+     {
+      "name": "again",
+      "type": "bool"
+     }
+    ],
+    "desc": "old multiplies twice. An operand of more than 64 bytes fails, also a product,\nbut only at its next use.",
+    "name": "old",
+    "readonly": true,
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     }
+    ],
+    "name": "words",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[10],uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     }
+    ],
+    "name": "single",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[9],uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "uint8"
+     },
+     {
+      "name": "y",
+      "type": "uint512"
+     }
+    ],
+    "name": "literals",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool,uint16,uint64)"
+    }
+   }
+  ],
+  "name": "numbers",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Offer": [
+    {
+     "name": "Amount",
+     "type": "uint40"
+    },
+    {
+     "name": "Price",
+     "type": "ufixed64x6"
+    },
+    {
+     "name": "Until",
+     "type": "uint48"
+    },
+    {
+     "name": "Open",
+     "type": "bool"
+    },
+    {
+     "name": "Rate",
+     "type": "ufixed72x9"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "acee8ce5",
+    "signature": "echo(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "fa8e466c",
+    "signature": "trade((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint40)((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint64,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "707a03d7",
+    "signature": "convert(uint256,uint32)(uint64,uint128,uint512,uint16,uint256,uint256)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5604c488",
+    "signature": "wide(uint64,uint256,uint256,uint64)uint256",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "7e8bb1ee",
+    "signature": "order(uint24,uint24,uint256,uint256)(bool,bool,bool,bool,bool,bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "59dfcc90",
+    "signature": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3bba0ad0",
+    "signature": "old(byte[],byte[],bool)byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "15101896",
+    "signature": "words(uint64,uint64,uint64,uint64)(uint64[10],uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "fb9f7971",
+    "signature": "single(uint64,uint64,uint64)(uint64[9],uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "d7c38f12",
+    "signature": "literals(uint8,uint512)(bool,bool,bool,uint16,uint64)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "echo(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)",
+   "args": [
+    "1",
+    "16777215",
+    "1099511627775",
+    "72057594037927935",
+    "4722366482869645213695",
+    "87112285931760246646623899502532662132735",
+    "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "52374249726338269920211035149241586435466272736689036631732661889538140742474792878132321477214466514414186946040961136147476104734166288853256441430015",
+    "0x07",
+    "0x01010101010101010101010101010101"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7501ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0701010101010101010101010101010101"
+   ]
+  },
+  {
+   "method": "echo(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)(byte,uint24,uint40,uint56,uint72,uint136,uint256,uint504,ufixed8x2,ufixed128x18)",
+   "args": [
+    "1",
+    "0x00000001",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "0x07",
+    "0x01010101010101010101010101010101"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "trade((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint40)((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint64,bool,bool)",
+   "args": [
+    "0x00000003e8000000003b9ac9fe000000000005800000000000b2d05e00",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000003e5000000003b9ac9ff00000000000580000000000059682f0000000000b2d05dfa80"
+   ]
+  },
+  {
+   "method": "trade((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint40)((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint64,bool,bool)",
+   "args": [
+    "0x00000003e8000000000000270f000000000005800000000000b2d05e00",
+    "3"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "trade((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint40)((uint40,ufixed64x6,uint48,bool,ufixed72x9),uint64,bool,bool)",
+   "args": [
+    "0x00000003e8000000000000271000000000000580000000000077359400",
+    "1001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "convert(uint256,uint32)(uint64,uint128,uint512,uint16,uint256,uint256)",
+   "args": [
+    "7",
+    "9"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000007000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700090000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000000e"
+   ]
+  },
+  {
+   "method": "convert(uint256,uint32)(uint64,uint128,uint512,uint16,uint256,uint256)",
+   "args": [
+    "18446744073709551616",
+    "9"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "convert(uint256,uint32)(uint64,uint128,uint512,uint16,uint256,uint256)",
+   "args": [
+    "7",
+    "65536"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "0",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000435"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "1",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000000000000000039b"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "2",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000012cc8"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "3",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000000000000000000c"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "4",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000000000000000004c"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "5",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000048"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "6",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000003ed"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "7",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000003a5"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "8",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000003a0"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "9",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc17"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "10",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000001f40"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "11",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000000000000000007d"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "12",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000000000000000004d"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "13",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000436"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "14",
+    "1000",
+    "77",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000003e8"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "0",
+    "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "1",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "1",
+    "1",
+    "2",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "2",
+    "1606938044258990275541962092341162602522202993782792835301376",
+    "1267650600228229401496703205376",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "3",
+    "1",
+    "0",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "4",
+    "1",
+    "0",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "9",
+    "0",
+    "0",
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "10",
+    "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "0",
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "11",
+    "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+    "0",
+    "300"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "wide(uint64,uint256,uint256,uint64)uint256",
+   "args": [
+    "13",
+    "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "0",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "order(uint24,uint24,uint256,uint256)(bool,bool,bool,bool,bool,bool,bool,bool)",
+   "args": [
+    "5",
+    "6",
+    "9",
+    "9"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75d7"
+   ]
+  },
+  {
+   "method": "order(uint24,uint24,uint256,uint256)(bool,bool,bool,bool,bool,bool,bool,bool)",
+   "args": [
+    "6",
+    "5",
+    "9",
+    "10"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c753c"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "0",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500030000020107"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "0",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500030000020107"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003000001f9"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003000001f9"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "2",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003e000020700"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "2",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003e000020700"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "3",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000124"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "3",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000124"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "4",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000104"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "4",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000104"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "5",
+    "hex:0100",
+    "hex:07",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000113"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "5",
+    "hex:0100",
+    "hex:07",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a0000113"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:07",
+    "hex:0100",
+    "false"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:07",
+    "hex:0100",
+    "true"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "3",
+    "hex:07",
+    "hex:",
+    "false"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "0",
+    "hex:0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "hex:01",
+    "true"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "0",
+    "hex:0107",
+    "hex:0107",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a00002020e"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "0",
+    "hex:0107",
+    "hex:0107",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a00002020e"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:0107",
+    "hex:0107",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a00000"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "1",
+    "hex:0107",
+    "hex:0107",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003a00000"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "2",
+    "hex:0107",
+    "hex:0107",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003200003010e31"
+   ]
+  },
+  {
+   "method": "whole(uint64,byte[],byte[],bool)(byte[],bool,bool,bool)",
+   "args": [
+    "2",
+    "hex:0107",
+    "hex:0107",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003200003010e31"
+   ]
+  },
+  {
+   "method": "old(byte[],byte[],bool)byte[]",
+   "args": [
+    "hex:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hex:01",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750040ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ]
+  },
+  {
+   "method": "old(byte[],byte[],bool)byte[]",
+   "args": [
+    "hex:00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hex:01",
+    "false"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "old(byte[],byte[],bool)byte[]",
+   "args": [
+    "hex:01",
+    "hex:00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "false"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "old(byte[],byte[],bool)byte[]",
+   "args": [
+    "hex:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hex:0100",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750041ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00"
+   ]
+  },
+  {
+   "method": "old(byte[],byte[],bool)byte[]",
+   "args": [
+    "hex:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hex:0100",
+    "true"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64)(uint64[10],uint64)",
+   "args": [
+    "9223372036854775808",
+    "6",
+    "8589934593",
+    "2"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000030000000000000000000000000000000080000000000000060000000000000000000000017fffffff00000000000000000000000080000001000000000000000400000004000000014000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64)(uint64[10],uint64)",
+   "args": [
+    "5",
+    "6",
+    "1099511627776",
+    "2"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000001e0000000000000000000000000000000b000000000000000000000000000000000000000000000000000000000000001e000000000001000000000000000000002aaaaaaaaaaaaaab"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64)(uint64[10],uint64)",
+   "args": [
+    "9223372036854775808",
+    "6",
+    "0",
+    "2"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "single(uint64,uint64,uint64)(uint64[9],uint64)",
+   "args": [
+    "9223372036854775813",
+    "7",
+    "4611686018427387904"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "single(uint64,uint64,uint64)(uint64[9],uint64)",
+   "args": [
+    "9",
+    "9223372036854775808",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75800000000000000980000000000000098000000000000000e666666666666666000000000000007d00000000000000030000000000000040000000000000000c00000000000000058000000000000000"
+   ]
+  },
+  {
+   "method": "single(uint64,uint64,uint64)(uint64[9],uint64)",
+   "args": [
+    "9223372036854775813",
+    "9223372036854775815",
+    "5"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "literals(uint8,uint512)(bool,bool,bool,uint16,uint64)",
+   "args": [
+    "6",
+    "6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042049"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75a0ffff0000000000000014"
+   ]
+  },
+  {
+   "method": "literals(uint8,uint512)(bool,bool,bool,uint16,uint64)",
+   "args": [
+    "200",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7540ffff0000000000000014"
+   ]
+  }
+ ]
+}

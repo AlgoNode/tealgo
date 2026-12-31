@@ -1,0 +1,712 @@
+{
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "op",
+      "type": "uint64"
+     },
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     }
+    ],
+    "name": "words",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "op",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "y",
+      "type": "byte[]"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "v",
+      "type": "uint64"
+     }
+    ],
+    "name": "strings",
+    "readonly": true,
+    "returns": {
+     "type": "byte[]"
+    }
+   }
+  ],
+  "name": "math",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5d5c0c21",
+    "signature": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3992ddfb",
+    "signature": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000001400000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000c00000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000ffffffffffffffff00000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000002",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75aaaaaaaaaaaaaaae000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000002",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c755555555555555555000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000002000000000000000a"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000000ffffffffffffffff"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000400000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000005",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000040000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000005",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000006",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001000000000000000200000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000006",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000cfffffffffffffff800000000000000140000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75ffffffffffffffff000000000000000100000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000008",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000006000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000008",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000009",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000009",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x000000000000000a",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x151f7c750000000000000006000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x000000000000000a",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x000000000000000b",
+    "0x0000000000000002",
+    "0x000000000000000a",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "method": "words(uint64,uint64,uint64,uint64,uint64)(uint64,uint64,uint64,uint64)",
+   "args": [
+    "0x000000000000000b",
+    "0x0000000000000000",
+    "0xffffffffffffffff",
+    "0x0000000000000003",
+    "0x0000000000000007"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000000",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003003001"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000001",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500030ff355"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000002",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500030fc354"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000003",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750003f00ffe"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000004",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000100"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000005",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500030f0101"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000006",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500034ff001"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000007",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000000"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000008",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x0000000000000009",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000000000000000a",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000000000000000b",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000000000000000c",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  },
+  {
+   "method": "strings(uint64,byte[],byte[],uint64,uint64)byte[]",
+   "args": [
+    "0x000000000000000d",
+    "0x00030ff001",
+    "0x00023355",
+    "0x0000000000000001",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500080000000000000014"
+   ]
+  }
+ ]
+}

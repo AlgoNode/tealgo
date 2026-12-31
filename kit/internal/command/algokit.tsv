@@ -1,0 +1,71 @@
+# The commands of AlgoKit CLI 2.10.2 and their options, from its --help. Do not edit:
+# ALGOKIT=$(which algokit) go test ./internal/command -run AlgoKitList -update
+algokit	--version	-v --verbose	--color --no-color	--skip-version-check
+algokit compile	-v --version
+algokit compile py	--version	--out-dir	--log-level	--output-teal --no-output-teal	--output-assembly-report --no-output-assembly-report	--output-source-map --no-output-source-map	--output-arc56 --no-output-arc56	--output-arc32 --no-output-arc32	--output-bytecode --no-output-bytecode	--output-client --no-output-client	--debug-level -g	--optimization-level -O	--treat-warnings-as-errors -Werror --no-treat-warnings-as-errors	--target-avm-version	--resource-encoding	--locals-coalescing-strategy	--validate-abi-args --no-validate-abi-args	--validate-abi-return --no-validate-abi-return	--template-var -T	--template-vars-prefix	--output-awst	--output-awst-json	--output-source-annotations-json	--output-ssa-ir	--output-optimization-ir	--output-destructured-ir	--output-memory-ir	--output-teal-intermediates	--output-op-statistics
+algokit compile python	--version	--out-dir	--log-level	--output-teal --no-output-teal	--output-assembly-report --no-output-assembly-report	--output-source-map --no-output-source-map	--output-arc56 --no-output-arc56	--output-arc32 --no-output-arc32	--output-bytecode --no-output-bytecode	--output-client --no-output-client	--debug-level -g	--optimization-level -O	--treat-warnings-as-errors -Werror --no-treat-warnings-as-errors	--target-avm-version	--resource-encoding	--locals-coalescing-strategy	--validate-abi-args --no-validate-abi-args	--validate-abi-return --no-validate-abi-return	--template-var -T	--template-vars-prefix	--output-awst	--output-awst-json	--output-source-annotations-json	--output-ssa-ir	--output-optimization-ir	--output-destructured-ir	--output-memory-ir	--output-teal-intermediates	--output-op-statistics
+algokit compile ts	--version	--log-level	--output-awst --no-output-awst	--output-awst-json --no-output-awst-json	--dry-run --no-dry-run	--skip-version-check --no-skip-version-check	--output-teal --no-output-teal	--output-source-map --no-output-source-map	--output-arc32 --no-output-arc32	--output-arc56 --no-output-arc56	--output-client --no-output-client	--output-ssa-ir --no-output-ssa-ir	--output-optimization-ir --no-output-optimization-ir	--output-destructured-ir --no-output-destructured-ir	--output-memory-ir --no-output-memory-ir	--output-bytecode --no-output-bytecode	--output-assembly-report --no-output-assembly-report	--out-dir	--debug-level	--optimization-level	--treat-warnings-as-errors --no-treat-warnings-as-errors	--target-avm-version	--cli-template-definitions	--validate-abi-args --no-validate-abi-args	--validate-abi-return --no-validate-abi-return	--template-vars-prefix	--locals-coalescing-strategy	--puya-path
+algokit compile typescript	--version	--log-level	--output-awst --no-output-awst	--output-awst-json --no-output-awst-json	--dry-run --no-dry-run	--skip-version-check --no-skip-version-check	--output-teal --no-output-teal	--output-source-map --no-output-source-map	--output-arc32 --no-output-arc32	--output-arc56 --no-output-arc56	--output-client --no-output-client	--output-ssa-ir --no-output-ssa-ir	--output-optimization-ir --no-output-optimization-ir	--output-destructured-ir --no-output-destructured-ir	--output-memory-ir --no-output-memory-ir	--output-bytecode --no-output-bytecode	--output-assembly-report --no-output-assembly-report	--out-dir	--debug-level	--optimization-level	--treat-warnings-as-errors --no-treat-warnings-as-errors	--target-avm-version	--cli-template-definitions	--validate-abi-args --no-validate-abi-args	--validate-abi-return --no-validate-abi-return	--template-vars-prefix	--locals-coalescing-strategy	--puya-path
+algokit completions
+algokit completions install	--shell
+algokit completions uninstall	--shell
+algokit config
+algokit config container-engine	-f --force
+algokit config js-package-manager
+algokit config py-package-manager
+algokit config version-prompt
+algokit dispenser
+algokit dispenser fund	-r --receiver	-a --amount	--whole-units
+algokit dispenser limit	--whole-units
+algokit dispenser login	--ci	-o --output	-f --file
+algokit dispenser logout
+algokit dispenser refund	-t --txID
+algokit doctor	-c --copy-to-clipboard
+algokit explore
+algokit generate
+algokit generate client	-o --output	-l --language	-v --version
+algokit goal	--console	--interactive
+algokit init	-n --name	-t --template	--template-url	--template-url-ref	--UNSAFE-SECURITY-accept-template-url	--git --no-git	--defaults	--bootstrap --no-bootstrap	--ide --no-ide	--workspace --no-workspace	-a --answer
+algokit init example	-l --list
+algokit localnet
+algokit localnet codespace	-m --machine	-a --algod-port	-i --indexer-port	-k --kmd-port	-n --codespace-name	-r --repo-url	-t --timeout	-f --force
+algokit localnet config	-f --force
+algokit localnet console
+algokit localnet explore
+algokit localnet logs	--follow -f	--tail
+algokit localnet reset	--update --no-update	-P --config-dir	--check
+algokit localnet start	-n --name	-P --config-dir	-d --dev --no-dev	--force	--check
+algokit localnet status	--check
+algokit localnet stop
+algokit project
+algokit project bootstrap	--force
+algokit project bootstrap all	--interactive --no-ci --non-interactive --ci	-p --project-name	-t --type
+algokit project bootstrap env	--interactive --non-interactive --ci
+algokit project bootstrap npm	--ci --no-ci
+algokit project bootstrap pnpm	--ci --no-ci
+algokit project bootstrap poetry
+algokit project bootstrap uv
+algokit project deploy	-C -c --command	--interactive --non-interactive --ci	-P --path	--deployer	--dispenser	-p --project-name
+algokit project link	-p --project-name	-l --language	-a --all	-f --fail-fast	-v --version
+algokit project list
+algokit project run
+algokit task
+algokit task analyze	-r --recursive	--force	--diff	-o --output	-e --exclude
+algokit task ipfs
+algokit task ipfs login
+algokit task ipfs logout
+algokit task ipfs upload	-f --file	-n --name
+algokit task mint	--creator	--name	-u --unit	-t --total	-d --decimals	--nft --ft	-i --image	-m --metadata	--mutable --immutable	-n --network
+algokit task nfd-lookup	-o --output
+algokit task opt-in	-a --account	-n --network
+algokit task opt-out	-a --account	--all	-n --network
+algokit task send	-f --file	-t --transaction	-n --network
+algokit task sign	-a --account	-f --file	-t --transaction	-o --output	--force
+algokit task transfer	-s --sender	-r --receiver	--asset --id	-a --amount	--whole-units	-n --network
+algokit task vanity-address	-m --match	-o --output	-a --alias	--file-path	-f --force
+algokit task wallet
+algokit task wallet add	-a --address	-m --mnemonic	-f --force
+algokit task wallet get
+algokit task wallet list
+algokit task wallet remove	-f --force
+algokit task wallet reset	-f --force

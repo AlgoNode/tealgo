@@ -1,0 +1,14 @@
+{
+  "name": "tealgo",
+  "description": "The TealGo language for Algorand smart contracts",
+  "owner": {
+    "name": "AlgoNode"
+  },
+  "plugins": [
+    {
+      "name": "tealgo",
+      "source": "./",
+      "description": "A skill for contracts in TealGo, with the compiler, the documents and the test package. In Claude Code also the language server"
+    }
+  ]
+}

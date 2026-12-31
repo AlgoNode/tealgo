@@ -1,0 +1,329 @@
+{
+ "templates": {
+  "FEE": "5",
+  "KEY": "\"\\x01key\"",
+  "OPEN": "true",
+  "OWNER": "\"Y76M3MSY6DKBRHBL7C3NNDXGS5IIMQVQVUAB6MP4XEMMGVF2QWNPL226CA\"",
+  "PARTNER": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ",
+  "PAYEE": "Y76M3MSY6DKBRHBL7C3NNDXGS5IIMQVQVUAB6MP4XEMMGVF2QWNPL226CA",
+  "SALT": "0x0aFf"
+ },
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package templates gets values when somebody builds it.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "values",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,byte[],address,bool,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "known",
+    "readonly": true,
+    "returns": {
+     "type": "(address,bool,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "payment",
+      "type": "pay"
+     }
+    ],
+    "name": "pay",
+    "returns": {
+     "type": "uint64"
+    }
+   }
+  ],
+  "name": "templates",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {},
+  "templateVariables": {
+   "FEE": {
+    "type": "AVMUint64",
+    "value": "AAAAAAAAAAU="
+   },
+   "KEY": {
+    "type": "AVMBytes",
+    "value": "AWtleQ=="
+   },
+   "OPEN": {
+    "type": "bool",
+    "value": "gA=="
+   },
+   "OWNER": {
+    "type": "AVMBytes",
+    "value": "WTc2TTNNU1k2REtCUkhCTDdDM05ORFhHUzVJSU1RVlFWVUFCNk1QNFhFTU1HVkYyUVdOUEwyMjZDQQ=="
+   },
+   "PARTNER": {
+    "type": "address",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   },
+   "PAYEE": {
+    "type": "address",
+    "value": "x/zNsljw1BicK/i21o7ml1CGQrCtAB8x/LkYw1S6hZo="
+   },
+   "SALT": {
+    "type": "AVMBytes",
+    "value": "Cv8="
+   }
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "2128d0f9",
+    "signature": "values()(uint64,uint64,byte[],address,bool,byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "66daafda",
+    "signature": "known(address)(address,bool,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "00efe47d",
+    "signature": "pay(pay)uint64",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": [
+   {
+    "name": "FEE",
+    "type": "uint64",
+    "value": "5"
+   },
+   {
+    "name": "KEY",
+    "type": "bytes",
+    "value": "0x016b6579"
+   },
+   {
+    "name": "OPEN",
+    "type": "bool",
+    "value": "true"
+   },
+   {
+    "name": "OWNER",
+    "type": "bytes",
+    "value": "0x5937364d334d535936444b425248424c3743334e4e445847533549494d51565156554142364d503458454d4d4756463251574e504c3232364341"
+   },
+   {
+    "name": "PARTNER",
+    "type": "address",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ"
+   },
+   {
+    "name": "PAYEE",
+    "type": "address",
+    "value": "Y76M3MSY6DKBRHBL7C3NNDXGS5IIMQVQVUAB6MP4XEMMGVF2QWNPL226CA"
+   },
+   {
+    "name": "SALT",
+    "type": "bytes",
+    "value": "0x0aff"
+   }
+  ]
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "values()(uint64,uint64,byte[],address,bool,byte[])",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000005000000000000000a0035c7fccdb258f0d4189c2bf8b6d68ee697508642b0ad001f31fcb918c354ba859a80003b0004016b657900020aff"
+   ]
+  },
+  {
+   "method": "pay(pay)uint64",
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "pay(pay)uint64",
+   "group": [
+    {
+     "Amount": "4",
+     "Receiver": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "pay(pay)uint64",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000004"
+   ]
+  },
+  {
+   "method": "known(address)(address,bool,address)",
+   "args": [
+    "0xc7fccdb258f0d4189c2bf8b6d68ee697508642b0ad001f31fcb918c354ba859a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c7fccdb258f0d4189c2bf8b6d68ee697508642b0ad001f31fcb918c354ba859a800000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "known(address)(address,bool,address)",
+   "args": [
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c7fccdb258f0d4189c2bf8b6d68ee697508642b0ad001f31fcb918c354ba859a800000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "known(address)(address,bool,address)",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c7fccdb258f0d4189c2bf8b6d68ee697508642b0ad001f31fcb918c354ba859a000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  }
+ ]
+}

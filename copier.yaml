@@ -1,0 +1,44 @@
+# The templates of tealgokit. They are templates of Copier, so AlgoKit can use
+# them too. tealgokit has them inside and reads this file as well.
+#
+#   algokit init --template-url https://github.com/AlgoNode/tealgo -a tealgo_path /path/of/your/clone
+_subdirectory: "kit/template/{{ template }}"
+
+template:
+  type: str
+  help: What do you want to start?
+  choices:
+    A contract with a test: contract
+    A client in Python for the contracts of a workspace: python-client
+    A page in TypeScript for the contracts of a workspace: frontend
+    A workspace: workspace
+  default: contract
+
+# AlgoKit and tealgokit say whether the project is in a workspace.
+use_workspace:
+  type: bool
+  when: false
+  default: no
+
+project_name:
+  type: str
+  help: Name of the project
+  placeholder: shop
+  default: shop
+  validator: "{% if not (project_name | regex_search('^[^/\\\\\\n]+$')) %}The name has no slash and is not empty.{% endif %}"
+
+# Until TealGo has a release that Go can fetch, a project names a clone of its
+# repository. The answer goes into go.mod and .claude/settings.local.json.
+tealgo_path:
+  type: str
+  help: Directory of your clone of TealGo
+  placeholder: /path/of/your/clone
+  when: "{{ template == 'contract' or template == 'workspace' }}"
+  validator: "{% if not (tealgo_path | regex_search('^(/|[A-Za-z]:)')) %}Name the whole path of the clone.{% endif %}"
+
+# The commit of TealGo for the workflow on GitHub. tealgokit fills in the one that
+# it was built from, if AlgoNode/tealgo has it. Without one GitHub gets the newest.
+tealgo_commit:
+  type: str
+  when: false
+  default: ""

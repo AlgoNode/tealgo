@@ -1,0 +1,25 @@
+# {{ project_name }}
+
+A page and a typed client in TypeScript for the contract savings. It needs [Bun](https://bun.sh) and a contract project in the same workspace.
+
+| Path | Contents |
+|---|---|
+| `src/savings.ts`, `src/savings.test.ts` | The calls of the contract, and their test |
+| `src/main.ts`, `index.html` | The page |
+| `src/clients/` | The generated clients. Not in Git |
+
+```sh
+tealgokit project bootstrap all    # once: the packages
+tealgokit project run build        # generates the clients and builds the page into dist
+tealgokit project run vet          # Biome and TypeScript 7
+tealgokit project run test         # needs LocalNet
+tealgokit project run dev          # needs LocalNet
+```
+
+Build the contracts first, here and after each change of them. In the directory of the workspace `tealgokit project run build` does both in the right order.
+
+The page works on LocalNet only. It uses an account of LocalNet and creates a new contract each time it is loaded. For another network it needs a wallet, for example with [use-wallet](https://github.com/TxnLab/use-wallet), and the number of an application. The workflow in `.github` does not run the test, because it has no LocalNet.
+
+## Deployment
+
+`tealgokit project deploy NETWORK` deploys the contract, and `tealgokit project call` calls it without a client, see the README of its project.

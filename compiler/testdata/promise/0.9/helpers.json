@@ -1,0 +1,2009 @@
+{
+ "node": "it needs a ledger with assets and other applications",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package helpers uses the small packages of the library: every function that\nneeds no state of its own.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "frozen",
+      "type": "bool"
+     }
+    ],
+    "name": "mint",
+    "returns": {
+     "type": "(uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "move",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "name": "freeze",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "destroy",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "join",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "asset",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint8,string,string)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "account",
+    "readonly": true,
+    "returns": {
+     "type": "(address,bool,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "here",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool,uint64,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "fee",
+      "type": "uint64"
+     }
+    ],
+    "name": "pay",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "fee",
+      "type": "uint64"
+     }
+    ],
+    "name": "hand",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     }
+    ],
+    "name": "hashes",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "sig",
+      "type": "byte[]"
+     },
+     {
+      "name": "key",
+      "type": "byte[]"
+     }
+    ],
+    "name": "verify",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "sig",
+      "type": "byte[]"
+     }
+    ],
+    "name": "falcon",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "proof",
+      "type": "byte[]"
+     },
+     {
+      "name": "key",
+      "type": "byte[]"
+     }
+    ],
+    "name": "vrf",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "base",
+      "type": "uint64"
+     }
+    ],
+    "desc": "fill keeps a word in half of the slots and text in the others.",
+    "name": "fill",
+    "returns": {
+     "type": "(uint64,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "at",
+      "type": "uint64"
+     },
+     {
+      "name": "slot",
+      "type": "uint64"
+     }
+    ],
+    "name": "peek",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "which",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "guard",
+    "readonly": true,
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "reasons",
+    "readonly": true,
+    "returns": {
+     "type": "string[8]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     }
+    ],
+    "name": "scale",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[4],uint64[3])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     },
+     {
+      "name": "how",
+      "type": "uint64"
+     }
+    ],
+    "name": "round",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     }
+    ],
+    "name": "calc",
+    "readonly": true,
+    "returns": {
+     "type": "uint64[9]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "roots",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "at",
+      "type": "uint64"
+     }
+    ],
+    "name": "words",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "wide",
+      "type": "uint256"
+     }
+    ],
+    "name": "pad",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[],uint64)"
+    }
+   }
+  ],
+  "name": "helpers",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "message": "wrong amount",
+    "name": "ErrAmount",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "wrong asset",
+    "name": "ErrAsset",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "is a clawback",
+    "name": "ErrClawback",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "closes the account or holding",
+    "name": "ErrClose",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "wrong kind of transaction",
+    "name": "ErrKind",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "closes to the zero address",
+    "name": "ErrReceiver",
+    "package": "tealgo/closing"
+   },
+   {
+    "message": "wrong receiver",
+    "name": "ErrReceiver",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "rekeys the sender",
+    "name": "ErrRekey",
+    "package": "tealgo/guard"
+   },
+   {
+    "message": "unknown rounding",
+    "name": "ErrRounding",
+    "package": "tealgo/fixed"
+   },
+   {
+    "message": "the scale is zero",
+    "name": "ErrScale",
+    "package": "tealgo/fixed"
+   },
+   {
+    "message": "wrong sender",
+    "name": "ErrSender",
+    "package": "tealgo/guard"
+   }
+  ],
+  "exportedScratch": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "70050c3e",
+    "signature": "mint(uint64,bool)(uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "42455c0f",
+    "signature": "move(uint64,address,address,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "4cba3656",
+    "signature": "freeze(uint64,address,bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "cab2bf80",
+    "signature": "destroy(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "01e5309a",
+    "signature": "join(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3fc50877",
+    "signature": "asset(uint64)(uint64,uint8,string,string)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "9b962605",
+    "signature": "account(address)(address,bool,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3f7a429a",
+    "signature": "here()(bool,bool,bool,uint64,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e6be262a",
+    "signature": "pay(address,uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "89bb7a69",
+    "signature": "hand(uint64,address,uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "70afbdb8",
+    "signature": "hashes(byte[])(byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "14a6b450",
+    "signature": "verify(byte[],byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c07bc706",
+    "signature": "falcon(byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "f3e8a5e8",
+    "signature": "vrf(byte[],byte[],byte[])(byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "900cf53c",
+    "signature": "fill(uint64)(uint64,byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "bba384ff",
+    "signature": "peek(uint64,uint64)(uint64,byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "fcef8e71",
+    "signature": "guard(uint64,uint64,address,address,uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "e9aea546",
+    "signature": "reasons()string[8]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "d191125f",
+    "signature": "scale(uint64,uint64,uint64)(uint64[4],uint64[3])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a2318402",
+    "signature": "round(uint64,uint64,uint64,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "97ecccea",
+    "signature": "calc(uint64,uint64,uint64)uint64[9]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c5cf3345",
+    "signature": "roots(uint64)(uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "031f6b78",
+    "signature": "words(byte[],uint64)(uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "fb9fb6f8",
+    "signature": "pad(byte[],uint64,uint256)(byte[],byte[],uint64)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$other\"",
+    "\"$user\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "CloseRemainderTo": "$user",
+     "Receiver": "$user",
+     "Sender": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "mint(uint64,bool)(uint64,uint64)",
+   "args": [
+    "1000",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a55e701000000000a55e702"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetDecimals=2 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x4e616d65 ConfigAssetReserve=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetTotal=1000 ConfigAssetUnitName=0x554e Fee=0 TypeEnum=3",
+    "ConfigAssetClawback=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetDefaultFrozen=1 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x436f6c64 ConfigAssetReserve=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetTotal=1000 ConfigAssetUnitName=0x434f Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "asset(uint64)(uint64,uint8,string,string)",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e802000d00110002554e00044e616d65"
+   ]
+  },
+  {
+   "method": "asset(uint64)(uint64,uint8,string,string)",
+   "args": [
+    "999999999"
+   ],
+   "refs": [
+    "asset 999999999"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000d000f00000000"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    },
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset2"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "move(uint64,address,address,uint64)uint64",
+   "args": [
+    "$asset1",
+    "\"$account0\"",
+    "\"$other\"",
+    "10"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000a"
+   ],
+   "sent": [
+    "AssetAmount=10 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 AssetSender=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "move(uint64,address,address,uint64)uint64",
+   "args": [
+    "$asset2",
+    "\"$account0\"",
+    "\"$other\"",
+    "10"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401858",
+    "holding 173401858 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401858 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000a"
+   ],
+   "sent": [
+    "AssetAmount=10 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 AssetSender=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401858"
+   ]
+  },
+  {
+   "method": "move(uint64,address,address,uint64)uint64",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "\"$account0\"",
+    "4"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e2"
+   ],
+   "sent": [
+    "AssetAmount=4 AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 AssetSender=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "freeze(uint64,address,bool)void",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "true"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Fee=0 FreezeAsset=173401857 FreezeAssetAccount=0x3333333333333333333333333333333333333333333333333333333333333333 FreezeAssetFrozen=1 TypeEnum=5"
+   ]
+  },
+  {
+   "method": "freeze(uint64,address,bool)void",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "false"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Fee=0 FreezeAsset=173401857 FreezeAssetAccount=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=5"
+   ]
+  },
+  {
+   "method": "destroy(uint64)void",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "mint(uint64,bool)(uint64,uint64)",
+   "args": [
+    "5",
+    "false"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a55e703000000000a55e704"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetDecimals=2 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x4e616d65 ConfigAssetReserve=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetTotal=5 ConfigAssetUnitName=0x554e Fee=0 TypeEnum=3",
+    "ConfigAssetClawback=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x436f6c64 ConfigAssetReserve=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetTotal=5 ConfigAssetUnitName=0x434f Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "destroy(uint64)void",
+   "args": [
+    "$asset3"
+   ],
+   "refs": [
+    "asset 173401859"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ConfigAsset=173401859 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetClawback": "$user",
+     "ConfigAssetTotal": "100",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "join(uint64)void",
+   "args": [
+    "$asset5"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "asset 173401861",
+    "holding 173401861 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401861"
+   ]
+  },
+  {
+   "method": "join(uint64)void",
+   "args": [
+    "$asset5"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "asset 173401861",
+    "holding 173401861 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401861"
+   ]
+  },
+  {
+   "method": "account(address)(address,bool,uint64)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7533333333333333333333333333333333333333333333333333333333333333338000000000000493e0"
+   ]
+  },
+  {
+   "method": "account(address)(address,bool,uint64)",
+   "args": [
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000000008000000000000186a0"
+   ]
+  },
+  {
+   "method": "account(address)(address,bool,uint64)",
+   "args": [
+    "0x000000000000000000000000000000000000000000000000000000000a990000"
+   ],
+   "refs": [
+    "account=0x000000000000000000000000000000000000000000000000000000000a990000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75222222222222222222222222222222222222222222222222222222222222222200000000000007a120"
+   ]
+  },
+  {
+   "method": "account(address)(address,bool,uint64)",
+   "args": [
+    "0x000000000000000000000000000000000000000000000000000000003b9ac9ff"
+   ],
+   "refs": [
+    "app 999999999"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "here()(bool,bool,bool,uint64,bool)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75e0000000000000000080"
+   ]
+  },
+  {
+   "method": "pay(address,uint64,uint64)void",
+   "args": [
+    "\"$other\"",
+    "50",
+    "0"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Amount=50 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ]
+  },
+  {
+   "method": "pay(address,uint64,uint64)void",
+   "args": [
+    "\"$other\"",
+    "50",
+    "2000"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Amount=50 Fee=2000 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ]
+  },
+  {
+   "method": "hand(uint64,address,uint64,uint64)void",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "3",
+    "0"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetAmount=3 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "hand(uint64,address,uint64,uint64)void",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "3000",
+    "0"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "hand(uint64,address,uint64,uint64)void",
+   "args": [
+    "$asset1",
+    "\"$other\"",
+    "3",
+    "2000"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetAmount=3 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=2000 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "hashes(byte[])(byte[],byte[])",
+   "args": [
+    "hex:616263"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500040026002053048e2681941ef99b2e29b76b4c7dabe4c2d0c634fc6d46e0e2f13107e7af2300203a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
+   ]
+  },
+  {
+   "method": "verify(byte[],byte[],byte[])bool",
+   "args": [
+    "hex:6d657373616765",
+    "hex:9e46ad095242486ab68b0b6664ade0909c98e02de019d98810c448d7e58d4319c8ae941a474f6ef64ea9dd22106c5c52196e4728f9a3464737bbac84df2fab0a",
+    "hex:ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "verify(byte[],byte[],byte[])bool",
+   "args": [
+    "hex:6f74686572",
+    "hex:9e46ad095242486ab68b0b6664ade0909c98e02de019d98810c448d7e58d4319c8ae941a474f6ef64ea9dd22106c5c52196e4728f9a3464737bbac84df2fab0a",
+    "hex:ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "falcon(byte[],byte[])bool",
+   "args": [
+    "hex:6d657373616765",
+    "hex:ba000c27145b8cfef979fc68c64b5b4129f9d709569baaceaab70e5639cc5bcd4b37ac332eb7397b8ea28748679995ed1b450eaa63958d6a7f8b86507dbd68f2579ac72e1c9787e30df04a12f78f87cf9418521a92e34cb46a7ca1640eb3c98e6dda6dcb6ae3dc28d7257d2d3595dac4447d1226ab2fc5ba4cf038ef4a9bfe73e6ac3a78f3556982aaf0d044384d9307b2e043da2a2f62b78c46e1dc177f444aae074e2ed3ca8c9424fa57b20c70f53a8f2d4b3dabf5d3f81058031cd95f061d445120b4e8f244494d7bf1f6cb27ed73290698110e5921fa50a116fedcab6ff59b4b791066419a7d7a530d29a362d8ccac3b31aafbcc7069f4f765c6c928c82b753fce687cfdbd16509613c684ce5ed2b81c922eeed318f8bb0c9517a4e75118756f24f727fd4ee2acce6584d7e5524fcee1209395887624e07734ee1bfbbe664725d2cf65506296f27cb6d538f4d1c96669342e6651f3a6c24d83dd5a9deadb96673909b57ed8d43f033fcd453efac6ea6f4d8fb938eead0ea3068f5697336b1feff1eaccb3d19a611ea6de91b86d4f8a0fb47493c60a6b0bea612109ba25ce47960fc7868986ac3710471b0ee7b2d239be69eb4b1a24d2d6d074629c38e14685e1f950dd192aac18debdcb3f4363165d52e532c4b1765f55e541ab44531e133d84682e858be1b9aa322e563e5ed38a8aa0c158a8b866721b056e623d953497e060bbc49dc84618bb024cabff22b3fa120252e7a653a760afabd6c9957251a1d4893b1d9b837a231c9c430575d61262b3313bbc5427e39c176b7244464a66bc9fe009d4ab5ee29cdcac1bcb5341268d3aa3db4224fea514b3b535fc138cb6c5894beae48ecaa4fb509e677325aa2bb76eaa21f0fb4ca27a2e4f055cafcb496ecec4fb43981221999c9cccb860b35939c73b38435fca6af3f6cba80d2d0622a26960bbd6cba149a6b27c36c5386d3db4efb5f77886a2cd4b829a5319d583b451334d5e2598cdc6170c62cf05d26c61e97655313ab52a191dcee4928da368e2697e5ed29bad690ee385515aa1d726b732a829c49ce56570253796bffff4e469d75d95eca48d0f24d96ed26d354cb3b0dc667ef703e6e0ddde231c2a4c09f7aae059bd150108a4c7bb7dd36fe4994c5b8efaa149ac9113e10369a689a5ca1723e576fbb332aacb7767fb8a5e5642cce07e707dc2b6fe5c739f7f75ee1f198928fa5993fdd3f351ee3dd7ab02997835f213dd9ee8a250175fa09a4791753b02eaf0259e92be2c6ee5533739e3a7c9310f5462e306c1393759118acc6db98248fe4f94c7bbae450cd9f3acf723a51f493dbd24b7ac5a09ed401345575da730df6c5e29885468a33ecad8d148e23337e92a3a47865d72d537cd6e35297339f4a11fbc90f896219c7856785e071709b3506e3a297a3514e6d17a3c3199a419c70d98cc4eb9553976447d6cda184cb609f0e525af8a8fc37559198a533f6409499ec75087b3339d6d198c55a14ad7d359a64928a8d6e9523e712b20733b6ff3dcaa5d8cc932671b3dbe4eab78d990bccb5c680bc9dcb72f4f2f91214c6b6ee60450993c4134d9d4f00904aa5fd6152aeb4665e96a66006f381ac64a688d20cdbc8cc3d07c6ccc61abc1b1a8fb32f90dc3190beb4a302d065916afd195a67f7099304d74893194279f4cad3bd933cb215d8c8df5f267f2f04c623dee5e3d8b63769dd48684c72eaec3356586a199194c"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x0a55853574b255c80c3ae84b4447f4ab6931011987765da85594cbaf21b521a6a4635788a81975083dc0c547988d244c9f106901659b3de7d11e95820aef6692ae71f1d26c6dd501a94161fc9a51a3b177ab2c0c7fb7e2cb60e6d57cbef69d82886a52250ab829160b7d4ca67c8434a058573ad330d98114557da5fb7e54ae7568d6c4648c6080e84d5247623f4efaf9c0c2ab1f8706376b6258dc65c4219b1de59cb806d99241abab89419ed0a15d9b755cdec356ac65138aa3588f417374307924dcafc670a544aa11ccc321b4f3603c24996652c0199bedac9908e42497613bb090b680805c0c68ec8bc7cfa5ce3c142c5a67143c75ce90c7a283b948668a86df0d5f278ee7065ae1bf88d6546706443838808b555b211571ac46a3b518ff8889d01a90c167ab7c3b627a2d9007f88a635bd770b945291067a63e29fd2f26cc41369dd95677c2eaa62b3c55db0a0594a209b26b1b09fcac1239c82f4f532d9e8d8347d1a3398d16f1dc4ecf6e51920bc101dd03982977edcf053842229818ea124fb4181a7d1ebe30b187ea19e140bbe49b8a8b9cd2b5a161666066c99a2020799662320b59df016a6bdc454a14d346004505146a028c6524181eed63c9064a70be1ad5a1a69349b51b7bbee07c459c57e0225d2961f9907bc3e52b3c3542986a5424797278da0f4c480a0e61c705e36e8da1b3c8e04f71bbf9e5d3ca56674af1284b160cb480be0974b5c7c00b818457ecd3bd0d4ce89b0354d314f08577ce25502c062ee0a8deec97ca1dd26d273a7b0e93f3cd8d7f984a4452648f665594a9e6cc4e21a37e96a3c82b4a672818e6e3c74f281a3a6bfc5cb796a8025043d2e1a05cf9cbf81ed1347121795f8af489bafca7079b3c9708296b1d8298a494e0ea0cec04938c68b4f5aff00cf9e417ce951e65cc7450d59869243e243b9fd03b8585c29037c6fd40e98aa518073e706d3234568608855648878a0ef94e962b005c92d89abd716448c9f33e62998ad5637181f5d79261de54a1e88306b348d16921e2cb3915b8adc59aa6e341a63416b3db2b836b45960c5b98816610607ed6a959fa72aa6006d39fc819d1b352645cb2bd55e87bbad1f52d75c0db6369d222a93a263c9d0854966b29221d05a3fed3903527fb35d945e601227e95f1f036e7815e332d37b904198ca69cfec8ccd3b187e2252972a3282f2a22fb19dde49dac7957e41f372e5d08094ee1d596c1e918832d8188cd4fa96d560c831862a77e5b4c03d5d993a499c092a99f7a7ac3d52c8280847adb8987f6cf7b56160e7c98fa1b8dd458a9cec6c7e1814239fdf427b34f809ba2d80b5257cc7461156a41870869881e60815b5d5f50328b3c8acc2566eb5230470c4d5d99292dc01230a2fbd93742c9052d5dfa094b107930f8404d5d3051ed61c88199bd8b3540731b4b8f9cb4365175a3458b86a58960cdca69309f613895806dbe91692fe1a558ac52b338db962ae4ff38b0d08aa41e51e5594fd547223560bece8c4911a4f04f445243958249826eb977581e43488f8f01d5845a62c44a4c212a65505e0f3ce23057e6a4c4331181b90c403e8efaa233b8d83b33fad944aa543299f215813228cf494c65baffce52669d60d66d6bbb4e4d099972eeaf1d46d1455ca055136da5c407e5ed32366af96bd0509834ec03c395da5a628c594e844169881d34aa6355add5f9f2aa810095e11d64966c2b6076a69516224f7224a52875969566625380188940911ec36adddd239fdc83a9cbddbf3519f02b37ce398f5d20c3899f13add936148220772745ed70a1907d7035d3a1e9840f95f81c0671a3ca88388db881e3a78cd437a0e01ee8bd211f9073a13d8c69d70a2192b4a46ddd15de958a94f8c0578aaaa88a8ddbebc1470e09a18e74cf46e086007da67828028452bd1423ed9ab6107c829c0d56a99436659d8665a855e4a891d98bb3e626c696ab668dfd8c55451760672885432f1fb31cae8395be991138952de976ade8027c6ccb13a3f223e02ae50321a54de66d9092a9b2b5411ba930a36c6d2efdd28412232959d12831eb8701c9683a656a9db44da1e3e0a54281469805321af10c1402b65610af70b23e18c42af44fc41450d62908bd5164138b642d36f100628ddfcf2e7290c2e0e4da49111a225326e165faf3559763c753328805d1a77ba6dc6a50298a725d2c1e10c49420878cd0920bc84f756d55585adde701c50de37115b5914e6b33a389ab5606593661c9d14e5a0eab9e42f43494b69a5aa4530fe5b193e520fa74096ad2c58a136e0d9735d59dd678b0763baa5dd761981582aa82e141684c80714ea31cf62cb8156d6d5dee54099acb03162eaf65de18da9180f1c7ff4b25bfa415008dde3e339624c8b2d1245ae08e935c168a2f66ec414f411cbab6e4d9cc8c3589cc3219decc5305964543db854a6fa69fc76e02353df2cfb12b84c647a6b2dbbbd15a64f5fef3f848240c104920dadc067f2e7340f31477610179a8ca13997fb417e53c4a4c",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "falcon(byte[],byte[])bool",
+   "args": [
+    "hex:6f74686572",
+    "hex:ba000c27145b8cfef979fc68c64b5b4129f9d709569baaceaab70e5639cc5bcd4b37ac332eb7397b8ea28748679995ed1b450eaa63958d6a7f8b86507dbd68f2579ac72e1c9787e30df04a12f78f87cf9418521a92e34cb46a7ca1640eb3c98e6dda6dcb6ae3dc28d7257d2d3595dac4447d1226ab2fc5ba4cf038ef4a9bfe73e6ac3a78f3556982aaf0d044384d9307b2e043da2a2f62b78c46e1dc177f444aae074e2ed3ca8c9424fa57b20c70f53a8f2d4b3dabf5d3f81058031cd95f061d445120b4e8f244494d7bf1f6cb27ed73290698110e5921fa50a116fedcab6ff59b4b791066419a7d7a530d29a362d8ccac3b31aafbcc7069f4f765c6c928c82b753fce687cfdbd16509613c684ce5ed2b81c922eeed318f8bb0c9517a4e75118756f24f727fd4ee2acce6584d7e5524fcee1209395887624e07734ee1bfbbe664725d2cf65506296f27cb6d538f4d1c96669342e6651f3a6c24d83dd5a9deadb96673909b57ed8d43f033fcd453efac6ea6f4d8fb938eead0ea3068f5697336b1feff1eaccb3d19a611ea6de91b86d4f8a0fb47493c60a6b0bea612109ba25ce47960fc7868986ac3710471b0ee7b2d239be69eb4b1a24d2d6d074629c38e14685e1f950dd192aac18debdcb3f4363165d52e532c4b1765f55e541ab44531e133d84682e858be1b9aa322e563e5ed38a8aa0c158a8b866721b056e623d953497e060bbc49dc84618bb024cabff22b3fa120252e7a653a760afabd6c9957251a1d4893b1d9b837a231c9c430575d61262b3313bbc5427e39c176b7244464a66bc9fe009d4ab5ee29cdcac1bcb5341268d3aa3db4224fea514b3b535fc138cb6c5894beae48ecaa4fb509e677325aa2bb76eaa21f0fb4ca27a2e4f055cafcb496ecec4fb43981221999c9cccb860b35939c73b38435fca6af3f6cba80d2d0622a26960bbd6cba149a6b27c36c5386d3db4efb5f77886a2cd4b829a5319d583b451334d5e2598cdc6170c62cf05d26c61e97655313ab52a191dcee4928da368e2697e5ed29bad690ee385515aa1d726b732a829c49ce56570253796bffff4e469d75d95eca48d0f24d96ed26d354cb3b0dc667ef703e6e0ddde231c2a4c09f7aae059bd150108a4c7bb7dd36fe4994c5b8efaa149ac9113e10369a689a5ca1723e576fbb332aacb7767fb8a5e5642cce07e707dc2b6fe5c739f7f75ee1f198928fa5993fdd3f351ee3dd7ab02997835f213dd9ee8a250175fa09a4791753b02eaf0259e92be2c6ee5533739e3a7c9310f5462e306c1393759118acc6db98248fe4f94c7bbae450cd9f3acf723a51f493dbd24b7ac5a09ed401345575da730df6c5e29885468a33ecad8d148e23337e92a3a47865d72d537cd6e35297339f4a11fbc90f896219c7856785e071709b3506e3a297a3514e6d17a3c3199a419c70d98cc4eb9553976447d6cda184cb609f0e525af8a8fc37559198a533f6409499ec75087b3339d6d198c55a14ad7d359a64928a8d6e9523e712b20733b6ff3dcaa5d8cc932671b3dbe4eab78d990bccb5c680bc9dcb72f4f2f91214c6b6ee60450993c4134d9d4f00904aa5fd6152aeb4665e96a66006f381ac64a688d20cdbc8cc3d07c6ccc61abc1b1a8fb32f90dc3190beb4a302d065916afd195a67f7099304d74893194279f4cad3bd933cb215d8c8df5f267f2f04c623dee5e3d8b63769dd48684c72eaec3356586a199194c"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x0a55853574b255c80c3ae84b4447f4ab6931011987765da85594cbaf21b521a6a4635788a81975083dc0c547988d244c9f106901659b3de7d11e95820aef6692ae71f1d26c6dd501a94161fc9a51a3b177ab2c0c7fb7e2cb60e6d57cbef69d82886a52250ab829160b7d4ca67c8434a058573ad330d98114557da5fb7e54ae7568d6c4648c6080e84d5247623f4efaf9c0c2ab1f8706376b6258dc65c4219b1de59cb806d99241abab89419ed0a15d9b755cdec356ac65138aa3588f417374307924dcafc670a544aa11ccc321b4f3603c24996652c0199bedac9908e42497613bb090b680805c0c68ec8bc7cfa5ce3c142c5a67143c75ce90c7a283b948668a86df0d5f278ee7065ae1bf88d6546706443838808b555b211571ac46a3b518ff8889d01a90c167ab7c3b627a2d9007f88a635bd770b945291067a63e29fd2f26cc41369dd95677c2eaa62b3c55db0a0594a209b26b1b09fcac1239c82f4f532d9e8d8347d1a3398d16f1dc4ecf6e51920bc101dd03982977edcf053842229818ea124fb4181a7d1ebe30b187ea19e140bbe49b8a8b9cd2b5a161666066c99a2020799662320b59df016a6bdc454a14d346004505146a028c6524181eed63c9064a70be1ad5a1a69349b51b7bbee07c459c57e0225d2961f9907bc3e52b3c3542986a5424797278da0f4c480a0e61c705e36e8da1b3c8e04f71bbf9e5d3ca56674af1284b160cb480be0974b5c7c00b818457ecd3bd0d4ce89b0354d314f08577ce25502c062ee0a8deec97ca1dd26d273a7b0e93f3cd8d7f984a4452648f665594a9e6cc4e21a37e96a3c82b4a672818e6e3c74f281a3a6bfc5cb796a8025043d2e1a05cf9cbf81ed1347121795f8af489bafca7079b3c9708296b1d8298a494e0ea0cec04938c68b4f5aff00cf9e417ce951e65cc7450d59869243e243b9fd03b8585c29037c6fd40e98aa518073e706d3234568608855648878a0ef94e962b005c92d89abd716448c9f33e62998ad5637181f5d79261de54a1e88306b348d16921e2cb3915b8adc59aa6e341a63416b3db2b836b45960c5b98816610607ed6a959fa72aa6006d39fc819d1b352645cb2bd55e87bbad1f52d75c0db6369d222a93a263c9d0854966b29221d05a3fed3903527fb35d945e601227e95f1f036e7815e332d37b904198ca69cfec8ccd3b187e2252972a3282f2a22fb19dde49dac7957e41f372e5d08094ee1d596c1e918832d8188cd4fa96d560c831862a77e5b4c03d5d993a499c092a99f7a7ac3d52c8280847adb8987f6cf7b56160e7c98fa1b8dd458a9cec6c7e1814239fdf427b34f809ba2d80b5257cc7461156a41870869881e60815b5d5f50328b3c8acc2566eb5230470c4d5d99292dc01230a2fbd93742c9052d5dfa094b107930f8404d5d3051ed61c88199bd8b3540731b4b8f9cb4365175a3458b86a58960cdca69309f613895806dbe91692fe1a558ac52b338db962ae4ff38b0d08aa41e51e5594fd547223560bece8c4911a4f04f445243958249826eb977581e43488f8f01d5845a62c44a4c212a65505e0f3ce23057e6a4c4331181b90c403e8efaa233b8d83b33fad944aa543299f215813228cf494c65baffce52669d60d66d6bbb4e4d099972eeaf1d46d1455ca055136da5c407e5ed32366af96bd0509834ec03c395da5a628c594e844169881d34aa6355add5f9f2aa810095e11d64966c2b6076a69516224f7224a52875969566625380188940911ec36adddd239fdc83a9cbddbf3519f02b37ce398f5d20c3899f13add936148220772745ed70a1907d7035d3a1e9840f95f81c0671a3ca88388db881e3a78cd437a0e01ee8bd211f9073a13d8c69d70a2192b4a46ddd15de958a94f8c0578aaaa88a8ddbebc1470e09a18e74cf46e086007da67828028452bd1423ed9ab6107c829c0d56a99436659d8665a855e4a891d98bb3e626c696ab668dfd8c55451760672885432f1fb31cae8395be991138952de976ade8027c6ccb13a3f223e02ae50321a54de66d9092a9b2b5411ba930a36c6d2efdd28412232959d12831eb8701c9683a656a9db44da1e3e0a54281469805321af10c1402b65610af70b23e18c42af44fc41450d62908bd5164138b642d36f100628ddfcf2e7290c2e0e4da49111a225326e165faf3559763c753328805d1a77ba6dc6a50298a725d2c1e10c49420878cd0920bc84f756d55585adde701c50de37115b5914e6b33a389ab5606593661c9d14e5a0eab9e42f43494b69a5aa4530fe5b193e520fa74096ad2c58a136e0d9735d59dd678b0763baa5dd761981582aa82e141684c80714ea31cf62cb8156d6d5dee54099acb03162eaf65de18da9180f1c7ff4b25bfa415008dde3e339624c8b2d1245ae08e935c168a2f66ec414f411cbab6e4d9cc8c3589cc3219decc5305964543db854a6fa69fc76e02353df2cfb12b84c647a6b2dbbbd15a64f5fef3f848240c104920dadc067f2e7340f31477610179a8ca13997fb417e53c4a4c",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "vrf(byte[],byte[],byte[])(byte[],bool)",
+   "args": [
+    "hex:72",
+    "hex:ae5b66bdf04b4c010bfe32b2fc126ead2107b697634f6f7337b9bff8785ee111200095ece87dde4dbe87343f6df3b107d91798c8a7eb1245d3bb9c5aafb093358c13e6ae1111a55717e895fd15f99f07",
+    "hex:3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000380004094f4487e1b2fec954309ef1289ecb2e15043a2461ecc7b2ae7d4470607ef82eb1cfa97d84991fe4a7bfdfd715606bc27e2967a6c557cfb5875879b671740b7d8"
+   ]
+  },
+  {
+   "method": "vrf(byte[],byte[],byte[])(byte[],bool)",
+   "args": [
+    "hex:73",
+    "hex:ae5b66bdf04b4c010bfe32b2fc126ead2107b697634f6f7337b9bff8785ee111200095ece87dde4dbe87343f6df3b107d91798c8a7eb1245d3bb9c5aafb093358c13e6ae1111a55717e895fd15f99f07",
+    "hex:3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000300004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "fill(uint64)(uint64,byte[])",
+   "args": [
+    "40"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000029000a00080000000000000029"
+   ]
+  },
+  {
+   "method": "peek(uint64,uint64)(uint64,byte[])",
+   "args": [
+    "0",
+    "12"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x900cf53c 0x0000000000000028",
+     "ApplicationID": "$app0",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000029000a00080000000000000029"
+   ]
+  },
+  {
+   "method": "peek(uint64,uint64)(uint64,byte[])",
+   "args": [
+    "0",
+    "16"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x900cf53c 0x0000000000000028",
+     "ApplicationID": "$app0",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "peek(uint64,uint64)(uint64,byte[])",
+   "args": [
+    "0",
+    "21"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x900cf53c 0x0000000000000028",
+     "ApplicationID": "$app0",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "0",
+    "0",
+    "\"$user\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "0",
+    "0",
+    "\"$user\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "6",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$user\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$user\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "6",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$other\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$user\"",
+    "\"$user\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "1",
+    "0",
+    "\"$user\"",
+    "\"$other\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset5"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "0",
+    "0",
+    "\"$other\"",
+    "\"$user\"",
+    "0",
+    "5"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$user",
+     "RekeyTo": "$user",
+     "Sender": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "2",
+    "0",
+    "\"$user\"",
+    "\"$user\"",
+    "$asset5",
+    "5"
+   ],
+   "group": [
+    {
+     "AssetAmount": "5",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset5"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "2",
+    "0",
+    "\"$user\"",
+    "\"$user\"",
+    "$asset1",
+    "5"
+   ],
+   "group": [
+    {
+     "AssetAmount": "5",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset5"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "2",
+    "0",
+    "\"$user\"",
+    "\"$user\"",
+    "$asset5",
+    "6"
+   ],
+   "group": [
+    {
+     "AssetAmount": "5",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset5"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "2",
+    "0",
+    "\"$other\"",
+    "\"$account0\"",
+    "$asset2",
+    "0"
+   ],
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetCloseTo": "$account0",
+     "AssetReceiver": "$account0",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset2"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "guard(uint64,uint64,address,address,uint64,uint64)void",
+   "args": [
+    "2",
+    "0",
+    "\"$user\"",
+    "\"$user\"",
+    "$asset5",
+    "5"
+   ],
+   "group": [
+    {
+     "AssetAmount": "5",
+     "AssetReceiver": "$user",
+     "AssetSender": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset5"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "reasons()string[8]",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500100012001400160018001a001c001e00000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "scale(uint64,uint64,uint64)(uint64[4],uint64[3])",
+   "args": [
+    "100",
+    "7",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000e900000000000000ea000000000000002a000000000000002b000000000000002a000000000000002b000000000000002b"
+   ]
+  },
+  {
+   "method": "scale(uint64,uint64,uint64)(uint64[4],uint64[3])",
+   "args": [
+    "9223372036854775808",
+    "4",
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab60000000000000006000000000000000600000000000000060000000000000006000000000000000"
+   ]
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "3",
+    "4",
+    "0"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000d"
+   ]
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "3",
+    "4",
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000e"
+   ]
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "3",
+    "4",
+    "2"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000d"
+   ]
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "3",
+    "4",
+    "3"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "0",
+    "4",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "round(uint64,uint64,uint64,uint64)uint64",
+   "args": [
+    "10",
+    "3",
+    "0",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "calc(uint64,uint64,uint64)uint64[9]",
+   "args": [
+    "10",
+    "4",
+    "6"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000004000000000000000a0000000000000006000000000000000600000000000000070000000000000003000000000000000700000000000000070000000000000002"
+   ]
+  },
+  {
+   "method": "calc(uint64,uint64,uint64)uint64[9]",
+   "args": [
+    "4",
+    "10",
+    "20"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000004000000000000000a000000000000000a000000000000000600000000000000070000000000000001000000000000000200000000000000020000000000000002"
+   ]
+  },
+  {
+   "method": "calc(uint64,uint64,uint64)uint64[9]",
+   "args": [
+    "4",
+    "0",
+    "6"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "calc(uint64,uint64,uint64)uint64[9]",
+   "args": [
+    "4",
+    "10",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "calc(uint64,uint64,uint64)uint64[9]",
+   "args": [
+    "1",
+    "1",
+    "2"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000100000000000000010000000000000001000000000000000000000000000000010000000000000001000000000000000100000000000000010000000000000001"
+   ]
+  },
+  {
+   "method": "roots(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "17"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75016345785d8a000000000000000000040000000000000005"
+   ]
+  },
+  {
+   "method": "roots(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "roots(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "20"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "words(byte[],uint64)(uint64,uint64,uint64)",
+   "args": [
+    "hex:0102030405060708090a",
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000020300000000020304050203040506070809"
+   ]
+  },
+  {
+   "method": "words(byte[],uint64)(uint64,uint64,uint64)",
+   "args": [
+    "hex:0102030405060708090a",
+    "9"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "pad(byte[],uint64,uint256)(byte[],byte[],uint64)",
+   "args": [
+    "hex:616263",
+    "5",
+    "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c001300000000000001000005000061626300056162630000"
+   ]
+  },
+  {
+   "method": "pad(byte[],uint64,uint256)(byte[],byte[],uint64)",
+   "args": [
+    "hex:616263",
+    "2",
+    "0"
+   ],
+   "outcome": "fail"
+  }
+ ]
+}

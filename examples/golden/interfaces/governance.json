@@ -1,0 +1,206 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "second",
+          "type": "address"
+        },
+        {
+          "name": "third",
+          "type": "address"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "uint64"
+        },
+        {
+          "name": "period",
+          "type": "uint64"
+        }
+      ],
+      "name": "propose",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        },
+        {
+          "name": "yes",
+          "type": "bool"
+        }
+      ],
+      "name": "vote",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "current",
+      "readonly": true,
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "governance",
+  "slots": [
+    {
+      "keyHex": "62",
+      "name": "b",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "63",
+      "name": "c",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "70726f706f73616c",
+      "name": "proposal",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "646561646c696e65",
+      "name": "deadline",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "62616c6c6f7473",
+      "name": "ballots",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "737570706f7274",
+      "name": "support",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "6c696d6974",
+      "name": "limit",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "65706f6368",
+      "name": "epoch",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "067a59565718a2a11d292b746019f166d8d63430d7721e2c6af6b7e78d5e2aaa",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "b": {
+          "key": "Yg==",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "ballots": {
+          "key": "YmFsbG90cw==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "c": {
+          "key": "Yw==",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "deadline": {
+          "key": "ZGVhZGxpbmU=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "epoch": {
+          "key": "ZXBvY2g=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "limit": {
+          "key": "bGltaXQ=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "proposal": {
+          "key": "cHJvcG9zYWw=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "support": {
+          "key": "c3VwcG9ydA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 2,
+        "ints": 6
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

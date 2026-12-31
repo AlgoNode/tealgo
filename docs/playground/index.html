@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Golden examples · TealGo</title>
+  <script>{{.Theme}}</script>
+  <style>{{.Style}}</style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to main content</a>
+  <header>
+    <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#00685d"/>
+      <path d="M6 9h20M16 9v15" stroke="white" stroke-width="3.5"/>
+      <path d="m21 16 4 4-4 4" fill="none" stroke="#77ebbe" stroke-width="2.5"/>
+    </svg>
+    <strong>TealGo</strong><span class="crumb">Playground</span>
+    <span class="spacer"></span><span id="site-links"></span><span class="target">AVM 14 · Local compiler</span>
+    <button id="help">Help</button>
+    {{template "appearance"}}
+  </header>
+  <div class="layout">
+    <nav aria-label="Golden examples" id="examples"></nav>
+    <main id="main-content" tabindex="-1">
+      <select id="picker" aria-label="Choose a golden example" disabled></select>
+      <span class="feedback" role="status" id="feedback"></span>
+      <section class="intro">
+        <div>
+          <div id="tier"></div>
+          <h1 id="title">Golden examples</h1>
+          <p id="description">Loading TealGo in your browser…</p>
+        </div>
+        <div class="actions">
+          <button id="reset" disabled>Reset</button>
+          <button id="compile" title="Compile (Ctrl or ⌘ + Enter)" disabled>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1l11 7-11 7z"/></svg>Compile <kbd id="shortcut">Ctrl ↵</kbd>
+          </button>
+        </div>
+      </section>
+      <div class="jump" role="group" aria-label="Go to panel">
+        <button data-panel="source">Source</button>
+        <button data-panel="output">TEAL</button>
+        <button data-panel="costs">Costs</button>
+      </div>
+      <noscript>Enable JavaScript and reopen this file to run the compiler.</noscript>
+      <div class="workspace">
+        <section class="panel source" tabindex="-1" aria-label="TealGo source">
+          <div class="bar">
+            <h2 id="filename">TealGo source</h2>
+            <span class="spacer"></span><span id="draft"></span>
+            <button type="button" id="wrap" aria-pressed="false" title="Wrap source lines">Wrap</button>
+            <button type="button" id="copy-source" disabled aria-label="Copy source">Copy</button>
+          </div>
+          <div class="editor">
+            <pre id="numbers" aria-hidden="true"></pre>
+            <div class="buffer">
+              <pre id="colors" aria-hidden="true"></pre>
+              <textarea id="source" aria-label="Edit TealGo source" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" disabled></textarea>
+            </div>
+          </div>
+        </section>
+        <section class="panel output" tabindex="-1" aria-label="Compiled TEAL">
+          <div class="bar">
+            <h2>TEAL</h2>
+            <button id="approval" aria-pressed="true">Approval</button>
+            <button id="clear" aria-pressed="false">Clear</button>
+            <span class="spacer"></span>
+            <button id="copy" disabled aria-label="Copy TEAL">Copy</button>
+          </div>
+          <pre id="teal" role="group" tabindex="0" aria-label="Program listing"></pre>
+          <div class="status">
+            <span id="status" role="status">Starting compiler…</span>
+            <span id="size"></span>
+          </div>
+        </section>
+      </div>
+      <section class="panel costs" tabindex="-1" aria-label="Execution costs">
+        <div class="bar"><h2>Execution costs</h2><span class="spacer"></span><span id="origin"></span></div>
+        <div class="table-scroll" role="group" aria-label="Method costs" tabindex="0">
+          <table hidden>
+            <thead><tr><th scope="col">ABI method</th><th scope="col">Static bound</th><th scope="col">Ledger units / budget</th><th scope="col">Group fee</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="note">Select an example to see its cost per method.</p>
+      </section>
+    </main>
+  </div>
+  <dialog aria-labelledby="about">
+    <form method="dialog"><button>Close</button></form>
+    <h2 id="about">Using the playground</h2>
+    <p>TealGo 0.9 applications start with <code>//tealgo:app</code>. Entry points start with a capital letter. The cost table uses the names clients call, so Counter’s <code>Increment</code> appears as <code>increment</code>.</p>
+    <p>Change <code>count++</code> in Counter to <code>count += expected</code>. The bound for <code>increment</code> should rise from 49 to 50 units.</p>
+    <p>TealGo compiles after a pause. Press Ctrl or ⌘ + Enter to compile immediately. Switch examples to keep drafts in this tab. Reset restores one example. Reloading discards every draft.</p>
+    <p>Approval handles calls. Clear handles a clear-state transaction. Sizes are assembled bytes. Program references use the bundled originals, so Factory always embeds the original Counter.</p>
+    <h3>Reading costs</h3>
+    <p>The compiler bounds opcode units along each route, excluding work in called applications. Unknown means it could not prove an upper bound.</p>
+    <p>Ledger columns show the recorded maxima from signed AVM 14 scenarios in profile.tsv. These include the group’s pooled budget, work in child applications and transaction fees in microAlgos. Results depend on inputs and state.</p>
+    <p>The 18 golden contracts use no CryptoLab packages. Build experimental packages locally in your own TealGo module. This editor cannot read files from that module.</p>
+    <p>This page runs the compiler locally. It never submits transactions or simulates edits. Use the signed tests in the golden examples guide to measure a modified contract.</p>
+    <details><summary>Software licenses</summary><pre>{{.Licenses}}</pre></details>
+  </dialog>
+  <script>
+    const workerSource = {{.Worker}};
+    const wasm = {{.Wasm}};
+    {{.App}}
+  </script>
+</body>
+</html>

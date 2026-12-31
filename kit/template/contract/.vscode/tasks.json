@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build the contracts",
+      "type": "shell",
+      "command": "tealgokit project run build",
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "Look for common mistakes",
+      "type": "shell",
+      "command": "tealgokit project run vet",
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "Test the contracts",
+      "type": "shell",
+      "command": "tealgokit project run test",
+      "group": {"kind": "test", "isDefault": true},
+      "problemMatcher": "$go"
+    }
+  ]
+}

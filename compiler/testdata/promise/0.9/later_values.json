@@ -1,0 +1,159 @@
+{
+ "node": "the ledger checks its transaction",
+ "later": {
+  "BUYER": "$other",
+  "INVOICE": "\"no 7\"",
+  "LOCK": "0x2348f998744212575d85959674f9607ab26f67708a917157472832386337c904",
+  "MOST": "900_000",
+  "OPEN": "true",
+  "PLAN": "2",
+  "PRICE": "700000",
+  "SHARE": "0.51"
+ },
+ "manifest": {
+  "allow": [],
+  "allowance": 1000,
+  "arguments": [
+   {
+    "encoding": "raw",
+    "name": "secret",
+    "type": "bytes"
+   }
+  ],
+  "format": 1,
+  "kind": "signature",
+  "later": [
+   {
+    "bytes": 32,
+    "name": "BUYER",
+    "type": "address"
+   },
+   {
+    "bytes": 4,
+    "name": "INVOICE",
+    "type": "[4]byte"
+   },
+   {
+    "bytes": 32,
+    "name": "LOCK",
+    "type": "[32]byte"
+   },
+   {
+    "bytes": 16,
+    "name": "MOST",
+    "type": "uint128"
+   },
+   {
+    "bytes": 1,
+    "name": "OPEN",
+    "type": "bool"
+   },
+   {
+    "bytes": 1,
+    "name": "PLAN",
+    "type": "uint8"
+   },
+   {
+    "bytes": 8,
+    "name": "PRICE",
+    "type": "uint64"
+   },
+   {
+    "bytes": 8,
+    "name": "SHARE",
+    "type": "ufixed64x2"
+   }
+  ],
+  "signs": "pay",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "700000",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "700001",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "900000",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "700000",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x73687574"
+   ],
+   "fields": {
+    "Amount": "700000",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "700000",
+    "CloseRemainderTo": "$other",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x6f70656e"
+   ],
+   "fields": {
+    "Amount": "700000",
+    "Fee": "3000",
+    "Receiver": "$other",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  }
+ ]
+}

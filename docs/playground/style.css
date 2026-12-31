@@ -1,0 +1,243 @@
+/* Use native controls and local fonts so the single file can be
+   redistributed under MIT and read offline without a font server. */
+:root {
+  --sans: Inter, "Inter Variable", system-ui, sans-serif;
+  --mono: JetBrains, "JetBrains Mono Variable", ui-monospace, "DejaVu Sans Mono", monospace;
+  --caption: .75rem;
+  --label: .8125rem;
+  --body: .875rem;
+  --lead: 1rem;
+  --heading: 1.25rem;
+  --type: #5a46aa;
+  --literal: #934419;
+  --title: 2rem;
+  --ink: #142d34;
+  --muted: #526971;
+  --line: #d6e0df;
+  --accent: #00685d;
+  --wash: #dcf4eb;
+  --night: #102930;
+  color: var(--ink);
+  background: #f5f8f7;
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+:root.dark { background: #0a1920; --type: #c8b7ff; --literal: #ffce8c }
+body { font-size: var(--body) }
+* { box-sizing: border-box }
+body, h1, h2, p, pre { margin: 0 }
+button, select {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  padding: .5rem .75rem;
+}
+button:hover:enabled { background: var(--hover) }
+button:disabled { opacity: .55; cursor: default }
+:root { scroll-padding-top: 5rem }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px }
+header :focus-visible, #compile:focus-visible { outline-offset: 2px }
+.output :focus-visible, .output:focus-visible { outline-color: #9adeff }
+.feedback { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+header, .bar, .intro, .status, .actions, #compile { display: flex; align-items: center; gap: .75rem }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding: .9rem max(3vw, var(--corner)) .9rem 3vw;
+  border-bottom: 1px solid var(--line);
+}
+header strong, dialog h2 { font-size: var(--heading); letter-spacing: -.03em }
+.crumb { color: var(--muted); border-left: 1px solid var(--line); padding-left: 1rem; margin-left: .35rem }
+.spacer { flex: 1 }
+#site-links:empty { display: none }
+#site-links { color: var(--accent); text-decoration: none; font-weight: 580 }
+#site-links:hover { text-decoration: underline }
+.target { display: inline-flex; gap: .45rem; align-items: center; padding: .32rem .62rem; border-radius: .45rem; background: var(--wash) }
+.target::before { content: ""; height: .45rem; width: .45rem; border-radius: 50%; background: currentColor }
+.target, #origin, #draft { font-size: var(--label); font-weight: 600; color: var(--accent) }
+header button, #reset, select, dialog button { background: var(--surface); border: 1px solid var(--line) }
+.layout {
+  display: grid;
+  grid-template-columns: 14.25rem minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: 108rem;
+}
+nav { position: sticky; top: 4.4rem; align-self: start; max-height: calc(100dvh - 4.4rem); overflow: auto; padding: .5rem 1rem 2rem; border-right: 1px solid var(--line); min-height: calc(100dvh - 4.4rem); background: var(--surface) }
+nav h2, #tier {
+  font-size: var(--caption);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 1.3rem .6rem .45rem;
+}
+nav a { display: block; text-decoration: none; color: var(--muted); padding: .35rem .65rem; border-radius: 6px }
+nav a:hover { background: var(--hover) }
+nav a[aria-current] { color: var(--accent); background: var(--wash); font-weight: 650 }
+nav a.edited::after { content: " •"; color: #a94805 }
+.dark nav a.edited::after { color: #ffc470 }
+main { padding: 1.6rem 2.4vw 2rem; min-width: 0 }
+#picker, .jump { display: none }
+#tier { margin: 0 0 .25rem }
+#description code { font-size: var(--body); background: var(--hover); border-radius: .3rem; padding: .12rem .32rem; color: var(--ink) }
+#description { font-size: var(--lead) }
+kbd { font: 520 var(--caption) var(--mono); border: 1px solid currentColor; padding: .1rem .28rem; border-radius: .25rem; opacity: .9; margin-left: .3rem }
+.actions { flex-shrink: 0 }
+#reset:disabled { opacity: .7 }
+#copy-source, #wrap { color: var(--muted); font-size: var(--label); padding: .35rem .6rem; border: 1px solid var(--line); background: var(--surface) }
+#wrap { background: transparent; border-color: transparent }
+#wrap[aria-pressed=true], #wrap:hover { color: var(--accent); background: var(--wash) }
+#copy-source:enabled:hover { color: var(--accent); background: var(--wash) }
+.intro { justify-content: space-between; margin-bottom: 1.35rem }
+h1 { font-size: var(--title); line-height: 1.2; letter-spacing: -.035em }
+p { color: var(--muted); margin-top: .35rem }
+.actions { gap: .5rem }
+#compile { background: var(--action); color: var(--on-action); padding: .6rem 1rem; gap: .45rem }
+#compile:enabled:hover { background: var(--action-hover) }
+.workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; overflow: hidden }
+.bar { height: 3.2rem; padding: 0 1rem; border-bottom: 1px solid var(--line) }
+h2 { font-size: var(--lead); letter-spacing: -.02em }
+pre, code, textarea, #filename, td { font: 400 var(--body)/1.6 var(--mono); tab-size: 4 }
+#filename { font-weight: bold }
+.workspace { --height: clamp(31.5rem, 51vh, 43rem) }
+.output { height: var(--height) }
+.editor { display: flex; height: calc(var(--height) - 3.2rem - 2px) }
+.editor :is(pre, textarea) { line-height: 1.5 }
+.wrapped #numbers { display: none }
+.wrapped :is(#colors, textarea) { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; padding-inline: 1rem }
+#numbers {
+  padding: .95rem .6rem; color: var(--muted); text-align: right; overflow: hidden;
+  min-width: 2.8rem; user-select: none; flex: none;
+}
+.source .bar { background: var(--soft) }
+.buffer { position: relative; flex: 1; min-width: 0 }
+#colors, textarea {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; padding: .95rem .7rem; font-variant-ligatures: none; font-kerning: none;
+  white-space: pre; overflow-wrap: normal; border: none; resize: none; overflow: auto;
+  background: var(--surface); color: var(--ink); text-align: left;
+}
+#colors { pointer-events: none; user-select: none; visibility: hidden }
+#colors::after { content: "\200b" }
+.colored #colors { visibility: visible }
+.colored textarea { background: transparent; color: transparent; caret-color: var(--ink) }
+.colored textarea::selection { color: var(--ink); background: var(--wash) }
+#colors .comment { color: var(--muted) }
+#colors .directive, #colors .symbol { color: var(--accent) }
+#colors .keyword, #colors .type { color: var(--type) }
+#colors .literal { color: var(--literal) }
+@media (forced-colors: active) {
+  .colored #colors { visibility: hidden }
+  .colored textarea { color: CanvasText; background: Canvas }
+}
+.output { display: flex; flex-direction: column; background: var(--night); color: #e8f4f4; border-color: var(--night) }
+.output .bar { flex: none; border-color: #33515a; gap: .3rem; padding: 0 .65rem 0 1rem }
+.output h2 { margin-right: .55rem }
+.output button { color: #c4d6da; font-size: var(--label); padding: .35rem .55rem }
+.output button[aria-pressed=true], .output button:hover:enabled { color: #a3f6da; background: #224850 }
+#teal { flex: 1; padding: .9rem 1rem; overflow: auto; counter-reset: line; color: #ffda99 }
+#teal span { display: block; min-height: 1.6em }
+#teal span::before { content: counter(line); counter-increment: line; display: inline-block; width: 2rem; text-align: right; margin-right: 1rem; color: #8faab0; user-select: none }
+#teal b { color: #92edd2; font-weight: 400 }
+#teal.error { color: #ffc0ae; white-space: pre-wrap; overflow-wrap: anywhere }
+.status { justify-content: space-between; padding: .55rem 1rem; color: #a3f6da; border-top: 1px solid #33515a; font-size: var(--label) }
+#size { color: #d6e5e9 }
+.error + .status { color: #ffc0ae }
+.costs { margin-top: 1.15rem }
+#origin { border-radius: .4rem; padding: .22rem .5rem; background: var(--wash) }
+#draft { font-size: var(--caption) }
+.status { font-variant-numeric: tabular-nums }
+.status #status::before { content: "●"; margin-right: .4rem; font-size: var(--caption) }
+tbody tr:hover { background: var(--soft) }
+table { width: 100%; border-collapse: collapse; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+th, td { padding: .55rem 1rem; border-bottom: 1px solid var(--line) }
+th { font-size: var(--label); color: var(--muted); background: var(--soft); font-weight: 550 }
+td:first-child, th:first-child { text-align: left }
+td:first-child { color: var(--accent); font-weight: 600 }
+progress { appearance: none; background: var(--line); color: var(--accent); border: 0; border-radius: 1rem; overflow: hidden; width: clamp(4rem,8vw,9rem); margin-right: .85rem; height: .42rem; vertical-align: middle }
+progress::-webkit-progress-bar { background: var(--line) }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem }
+#note { font-size: var(--label); margin: .8rem 1rem }
+dialog { background: var(--surface); width: min(94vw, 36rem); border: 0; border-radius: 12px; color: var(--ink); padding: 1.5rem }
+dialog::backdrop { background: #0e2939a6 }
+dialog form { float: right }
+dialog p, details { margin-top: 1rem }
+dialog pre { white-space: pre-wrap; font-size: var(--label) }
+summary { cursor: pointer; color: var(--accent) }
+@container (max-width: 68rem) {
+  .layout { display: block }
+  nav { display: none }
+  #picker { display: block; margin-bottom: 1rem; width: 100%; color: var(--accent) }
+  main { padding: 1rem }
+}
+@container (max-width: 49rem) {
+  .workspace { grid-template-columns: 100% }
+  .intro { flex-wrap: wrap }
+  .target, .crumb, progress, #site-links span, kbd { display: none }
+  #description { font-size: var(--body) }
+  .jump { display: flex; position: sticky; top: 4.3rem; z-index: 1; background: var(--surface); border-radius: .55rem; margin-bottom: .85rem; border: 1px solid var(--line) }
+  .jump button { flex: 1; color: var(--accent) }
+  .panel, .panel :focus { scroll-margin-top: 3rem }
+  .intro { margin-bottom: .9rem }
+  .actions { margin-left: auto }
+  .bar, .status, th, td { padding-inline: .65rem }
+  .bar { gap: .2rem }
+  .editor, .output { height: 22rem }
+  #teal span { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2.4rem; position: relative }
+  #teal span::before { position: absolute; left: 0; width: 1.65rem; margin-right: .75rem }
+  #numbers { min-width: 2rem; padding-inline: .4rem }
+  #colors, textarea { padding-inline: .6rem }
+  #origin { text-align: right }
+  .output h2 { margin: 0 }
+}
+@container (max-width: 33rem) {
+  header { gap: .45rem; padding-block: .65rem }
+  .jump { top: 3.8rem }
+  .costs h2 { font-size: var(--body) }
+  #origin { font-size: var(--caption) }
+  .bar, .status { gap: .4rem }
+  #size { text-align: right }
+  h1 { font-size: var(--heading) }
+  #help { padding-inline: .5rem }
+  .costs thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .costs tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding-block: .4rem }
+  .costs td { border: none; padding-block: .18rem; white-space: normal; overflow-wrap: anywhere }
+  .costs td:nth-child(3), .costs td:last-child { font-size: var(--label); color: var(--muted) }
+  .costs td:nth-child(3) { text-align: left }
+  .costs td:nth-child(3)::before { content: "Ledger " }
+  .costs td:nth-child(2)::before { content: "Bound " }
+  .costs td:last-child::before { content: "Fee " }
+}
+@container (max-width: 24rem) {
+  header strong { display: none }
+  main { padding-inline: .65rem }
+  .output .bar { padding-inline: .45rem }
+  .output button { padding-inline: .35rem }
+  #draft { position: absolute; width: 1px; height: 1px; overflow: hidden }
+  .bar h2 { font-size: var(--label) }
+  #filename { overflow-wrap: anywhere }
+}
+@container (max-width: 20rem) {
+  header { gap: 5px; padding-left: 5px; font-size: var(--label) }
+  header > svg { width: 29px }
+  #help { padding: .2rem .15rem }
+  .jump { top: 3.1rem }
+  .jump button { padding-inline: .1rem }
+  main { overflow-wrap: anywhere; padding-inline: .35rem }
+  .actions, .status, .bar { flex-wrap: wrap }
+  .actions { max-width: 100% }
+  .actions button, #compile { padding: .35rem }
+  .bar, .output .bar { height: auto; padding: .4rem; gap: .15rem }
+  .bar h2 { flex-basis: 100% }
+  #origin { text-align: left }
+  .costs tr { grid-template-columns: minmax(0, 1fr) }
+  .costs td { text-align: left }
+}

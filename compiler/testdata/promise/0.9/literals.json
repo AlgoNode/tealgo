@@ -1,0 +1,826 @@
+{
+ "node": "it calls other applications",
+ "peers": [
+  "embedded/open.go"
+ ],
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package literals sends application calls with arguments, key registrations and\nasset configurations as literals. The test compares every field and what the\nledger holds afterwards with its own values.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "first",
+      "type": "byte[]"
+     },
+     {
+      "name": "second",
+      "type": "byte[]"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     }
+    ],
+    "desc": "relay passes values on as raw arguments, with one entry of each other array.",
+    "name": "relay",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "over",
+      "type": "bool"
+     }
+    ],
+    "desc": "most sends the largest number of arguments, or one more.",
+    "name": "most",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "start",
+      "type": "uint64"
+     }
+    ],
+    "desc": "spawn creates an application by a method, without an interface for it.",
+    "name": "spawn",
+    "returns": {
+     "type": "(uint64,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vote",
+      "type": "byte[32]"
+     },
+     {
+      "name": "selection",
+      "type": "byte[32]"
+     },
+     {
+      "name": "proof",
+      "type": "byte[64]"
+     },
+     {
+      "name": "first",
+      "type": "uint64"
+     },
+     {
+      "name": "last",
+      "type": "uint64"
+     },
+     {
+      "name": "dilution",
+      "type": "uint64"
+     },
+     {
+      "name": "fee",
+      "type": "uint64"
+     }
+    ],
+    "name": "online",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "never",
+      "type": "bool"
+     }
+    ],
+    "name": "offline",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "decimals",
+      "type": "uint64"
+     },
+     {
+      "name": "frozen",
+      "type": "bool"
+     },
+     {
+      "name": "unit",
+      "type": "byte[]"
+     },
+     {
+      "name": "name",
+      "type": "byte[]"
+     },
+     {
+      "name": "url",
+      "type": "byte[]"
+     },
+     {
+      "name": "hash",
+      "type": "byte[32]"
+     },
+     {
+      "name": "roles",
+      "type": "address[4]"
+     }
+    ],
+    "name": "mint",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "roles",
+      "type": "address[4]"
+     }
+    ],
+    "name": "change",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "destroy",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "approval",
+      "type": "byte[]"
+     },
+     {
+      "name": "exit",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "renew updates an application.",
+    "name": "renew",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "desc": "all puts the literals into one group with a payment.",
+    "name": "all",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "desc": "typed gives them to a method of another application.",
+    "name": "typed",
+    "returns": {
+     "type": "void"
+    }
+   }
+  ],
+  "name": "literals",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b02a359e",
+    "signature": "relay(uint64,byte[],byte[],address,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "dbf3f4ef",
+    "signature": "most(uint64,bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "af4e2797",
+    "signature": "spawn(uint64)(uint64,byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "124dd356",
+    "signature": "online(byte[32],byte[32],byte[64],uint64,uint64,uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "26d723c9",
+    "signature": "offline(bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e60c57d2",
+    "signature": "mint(uint64,uint64,bool,byte[],byte[],byte[],byte[32],address[4])uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "a3a87a17",
+    "signature": "change(uint64,address[4])void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "cab2bf80",
+    "signature": "destroy(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "3f316822",
+    "signature": "renew(uint64,byte[],byte[])void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b6444707",
+    "signature": "all(uint64,uint64,address)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "bf123e12",
+    "signature": "typed(uint64,uint64)void",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ApprovalProgram": "0x0a8101",
+     "ClearStateProgram": "0x0a8101",
+     "TypeEnum": "6"
+    },
+    {
+     "ConfigAssetTotal": "9",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "relay(uint64,byte[],byte[],address,uint64)void",
+   "args": [
+    "$app1",
+    "hex:6f6e65",
+    "hex:",
+    "\"$other\"",
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000000000a55e701",
+    "0x7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+    "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "0x000000000a990001"
+   ],
+   "sent": [
+    "Accounts=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x6f6e65 ApplicationArgs=0x ApplicationArgs=0x ApplicationArgs=0x000000000a990001 ApplicationArgs=0x006c617374 ApplicationID=177799169 Applications=177799169 Assets=173401857 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "relay(uint64,byte[],byte[],address,uint64)void",
+   "args": [
+    "0",
+    "hex:6f6e65",
+    "hex:",
+    "\"$other\"",
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "asset 173401857"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "most(uint64,bool)void",
+   "args": [
+    "$app1",
+    "false"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ApplicationArgs=0x30 ApplicationArgs=0x31 ApplicationArgs=0x32 ApplicationArgs=0x33 ApplicationArgs=0x34 ApplicationArgs=0x35 ApplicationArgs=0x36 ApplicationArgs=0x37 ApplicationArgs=0x38 ApplicationArgs=0x39 ApplicationArgs=0x61 ApplicationArgs=0x62 ApplicationArgs=0x63 ApplicationArgs=0x64 ApplicationArgs=0x65 ApplicationArgs=0x66 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "most(uint64,bool)void",
+   "args": [
+    "$app1",
+    "true"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "spawn(uint64)(uint64,byte[])",
+   "args": [
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a990003000a000c151f7c75000000000000000f"
+   ],
+   "sent": [
+    "ApplicationArgs=0x43464101 ApplicationArgs=0x0000000000000005 ApprovalProgram=bytes ClearStateProgram=bytes ExtraProgramPages=2 Fee=0 GlobalNumByteSlice=2 GlobalNumUint=2 LocalNumUint=1 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "spawn(uint64)(uint64,byte[])",
+   "args": [
+    "2000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "online(byte[32],byte[32],byte[64],uint64,uint64,uint64,uint64)void",
+   "args": [
+    "hex:4141414141414141414141414141414141414141414141414141414141414141",
+    "hex:4242424242424242424242424242424242424242424242424242424242424242",
+    "hex:43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343",
+    "1",
+    "1000000",
+    "100",
+    "1000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x00000000000f4240",
+    "0x0000000000000001",
+    "0x00000000000003e8",
+    "0x0000000000000064"
+   ],
+   "sent": [
+    "Fee=1000 SelectionPK=0x4242424242424242424242424242424242424242424242424242424242424242 StateProofPK=0x43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343 TypeEnum=2 VoteFirst=1 VoteKeyDilution=100 VoteLast=1000000 VotePK=0x4141414141414141414141414141414141414141414141414141414141414141"
+   ]
+  },
+  {
+   "method": "online(byte[32],byte[32],byte[64],uint64,uint64,uint64,uint64)void",
+   "args": [
+    "hex:4141414141414141414141414141414141414141414141414141414141414141",
+    "hex:4242424242424242424242424242424242424242424242424242424242424242",
+    "hex:43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343",
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "mint(uint64,uint64,bool,byte[],byte[],byte[],byte[32],address[4])uint64",
+   "args": [
+    "77",
+    "2",
+    "true",
+    "hex:554e",
+    "hex:4e616d65",
+    "hex:75726c",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "[\"$account0\",\"$other\",\"$account0\",\"$user\"]"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000000000000004d",
+    "0x0000000000000002",
+    "0x151f7c75000000000a55e702"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0x1111111111111111111111111111111111111111111111111111111111111111 ConfigAssetDecimals=2 ConfigAssetDefaultFrozen=1 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetMetadataHash=0x0505050505050505050505050505050505050505050505050505050505050505 ConfigAssetName=0x4e616d65 ConfigAssetReserve=0x3333333333333333333333333333333333333333333333333333333333333333 ConfigAssetTotal=77 ConfigAssetURL=0x75726c ConfigAssetUnitName=0x554e Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "mint(uint64,uint64,bool,byte[],byte[],byte[],byte[32],address[4])uint64",
+   "args": [
+    "77",
+    "20",
+    "true",
+    "hex:554e",
+    "hex:4e616d65",
+    "hex:75726c",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "[\"$account0\",\"$other\",\"$account0\",\"$user\"]"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "change(uint64,address[4])void",
+   "args": [
+    "$asset2",
+    "[\"$account0\",\"$user\",\"$account0\",\"$user\"]"
+   ],
+   "refs": [
+    "asset 173401858"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000000000a55e702"
+   ],
+   "sent": [
+    "ConfigAsset=173401858 ConfigAssetClawback=0x1111111111111111111111111111111111111111111111111111111111111111 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetReserve=0x1111111111111111111111111111111111111111111111111111111111111111 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "change(uint64,address[4])void",
+   "args": [
+    "0",
+    "[\"$account0\",\"$other\",\"$account0\",\"$user\"]"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "destroy(uint64)void",
+   "args": [
+    "$asset2"
+   ],
+   "refs": [
+    "asset 173401858"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ConfigAsset=173401858 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "destroy(uint64)void",
+   "args": [
+    "$asset2",
+    "0x01"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "destroy(uint64)void",
+   "args": [
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "renew(uint64,byte[],byte[])void",
+   "args": [
+    "$app2",
+    "hex:0a810143",
+    "hex:0a8101"
+   ],
+   "refs": [
+    "app 177799170"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000000000a990002"
+   ],
+   "sent": [
+    "ApplicationID=177799170 ApprovalProgram=0x0a810143 ClearStateProgram=0x0a8101 Fee=0 OnCompletion=4 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "renew(uint64,byte[],byte[])void",
+   "args": [
+    "0",
+    "hex:0a8101",
+    "hex:0a8101"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "all(uint64,uint64,address)uint64",
+   "args": [
+    "$app1",
+    "6",
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000006",
+    "0x0000000000000006",
+    "0x0000000000000007",
+    "0x151f7c75000000000a55e703"
+   ],
+   "sent": [
+    "ConfigAssetTotal=6 Fee=0 TypeEnum=3; Amount=6 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1; Fee=0 TypeEnum=2; ApplicationArgs=0x0000000000000007 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "typed(uint64,uint64)void",
+   "args": [
+    "$app1",
+    "8"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000008"
+   ],
+   "sent": [
+    "ConfigAssetTotal=8 Fee=0 TypeEnum=3; Fee=0 TypeEnum=2; ApplicationArgs=0x726177 ApplicationArgs=0x0000000000000008 ApplicationID=177799169 Fee=0 TypeEnum=6; ApplicationArgs=0x6be04d09 ApplicationArgs=0x0000000000000008 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "offline(bool)void",
+   "args": [
+    "false"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Fee=0 Note=0x6f66666c696e65 TypeEnum=2"
+   ]
+  },
+  {
+   "method": "offline(bool)void",
+   "args": [
+    "true"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Fee=0 Nonparticipation=1 TypeEnum=2"
+   ]
+  },
+  {
+   "method": "offline(bool)void",
+   "args": [
+    "false"
+   ],
+   "outcome": "fail"
+  }
+ ]
+}

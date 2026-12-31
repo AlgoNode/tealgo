@@ -1,0 +1,928 @@
+# What TealGo has and which entries of the promise hold it, see TestPromiseTable. Written by the test.
+section	Source files	forms counter
+section	Declarations of a file	forms numbers everyday
+section	Worked example	counter
+section	Directives and routes	routes router
+section	Directives	routes arguments sign_any
+directive	app	arguments calls closing coin and 56 more
+directive	app global=	arguments calls coin curves and 33 more
+directive	app local=	arguments calls curves facts and 13 more
+directive	app extra=	arguments calls coin curves and 45 more
+directive	app miss=trap	arguments
+directive	app miss=reject	routes
+directive	app action=trap	arguments
+directive	app action=reject	routes
+directive	implements	coin custody nft smart and 1 more
+directive	package	calls forms literals vault
+directive	lsig	escrow later_values sign_acfg sign_afrz and 5 more
+directive	create	calls closing later literals and 2 more
+directive	create name=	later routes
+directive	method	arguments calls closing coin and 52 more
+directive	method name=	routes token vault
+directive	method trailing=ignore	arguments calls curves facts and 7 more
+directive	method readonly	token
+directive	readonly	arguments calls coin curves and 26 more
+directive	readonly name=	routes
+directive	readonly trailing=ignore	routes
+directive	method create NoOp	routes
+directive	method create OptIn	routes
+directive	method create DeleteApplication	routes
+directive	method call NoOp	routes token transactions vault
+directive	method call OptIn	routes transactions
+directive	method call CloseOut	routes transactions
+directive	method call UpdateApplication	calls literals routes
+directive	method call DeleteApplication	calls literals routes till and 1 more
+directive	bare	arguments calls coin counter and 51 more
+directive	bare create NoOp	arguments calls coin counter and 51 more
+directive	bare create OptIn	routes
+directive	bare create DeleteApplication	routes
+directive	bare call NoOp	arguments calls curves facts and 27 more
+directive	bare call OptIn	arguments calls curves events and 13 more
+directive	bare call CloseOut	arguments calls curves facts and 7 more
+directive	bare call UpdateApplication	routes
+directive	bare call DeleteApplication	routes
+directive	router	calls literals router sign_appl
+directive	wire	calls literals router sign_appl
+directive	wire create NoOp	calls literals router sign_appl
+directive	wire create OptIn	router
+directive	wire create DeleteApplication	router
+directive	wire call NoOp	calls literals router sign_appl
+directive	wire call OptIn	calls literals router sign_appl
+directive	wire call CloseOut	calls literals router sign_appl
+directive	wire call UpdateApplication	calls literals router sign_appl
+directive	wire call DeleteApplication	calls literals router sign_appl
+directive	wire bare	calls literals router sign_appl
+directive	clear	arguments calls closing coin and 56 more
+directive	clear version-only	router
+directive	sign	escrow later_values sign_acfg sign_afrz and 5 more
+directive	sign any	sign_any sign_checks
+directive	sign pay	escrow later_values
+directive	sign keyreg	sign_keyreg
+directive	sign acfg	sign_acfg
+directive	sign axfer	sign_axfer
+directive	sign afrz	sign_afrz
+directive	sign appl	sign_appl
+directive	sign allow=rekey	sign_acfg sign_afrz sign_any sign_checks
+directive	sign allow=close	sign_any sign_checks
+directive	sign allow=asset-close	sign_any sign_checks
+directive	sign allow=fee	sign_afrz sign_any sign_appl sign_checks
+directive	sign allow=group	sign_afrz sign_checks
+directive	allow	groups
+directive	allow "reason"	groups
+section	Method names	routes arguments
+section	Generated dispatch	routes
+section	Wire types	arguments numbers
+section	Arguments of a method	arguments
+section	References and transactions	arguments
+section	Raw arguments and results	arguments
+section	Results of a method	arguments formats
+section	Manual dispatch	router
+section	Standards	nft coin smart
+section	Exceptions to the static checks	groups
+section	Types	numbers formats
+section	Built-in types	numbers formats
+section	Integer widths and fixed point	numbers math
+section	Fixed-point values	numbers
+section	Declared types	forms numbers
+section	Short literals and named arrays	forms everyday
+section	Zero values	forms
+section	Constants	forms formats
+section	Constant declarations	forms
+section	Constants in functions	forms
+section	Array lengths	forms formats
+section	Sizes, selectors and literals	formats numbers
+section	Template variables	templates
+section	Values of templates	templates
+section	Templates in the manifest	templates
+section	Values after the build	later_values
+section	Files of an unfilled program	later_values
+section	Filling in values	later_values
+section	Expressions	forms statements
+section	Order and failure	forms statements
+section	Arithmetic on every width	everyday numbers
+section	Wide and wrapping operations	numbers
+section	Big integers	numbers avm14/verify
+section	Bit operators on wide integers	numbers
+section	Comparing records, arrays and text	everyday forms
+section	Bytes and numbers	formats
+section	Text and characters	formats
+section	Slices	slices formats
+section	Growing arrays	forms
+section	Searching and joining	formats
+section	Built-in functions of Go	statements forms
+section	Statements	statements
+section	Variables	statements forms
+section	Assignment	statements everyday
+section	Assignment with an operator	statements everyday
+section	Assigning to several elements	everyday
+section	if	statements
+section	switch	statements
+section	Labels	statements
+section	Loops	statements forms
+section	Loops that end at run time	forms
+section	Bounds	no entry: a bound describes the program and can change
+section	Loops with a start and a step	forms
+section	Loops over bytes	forms everyday
+section	Loops without a name and blocks	forms
+section	Ends of paths	forms
+section	Unused variables	no entry: the section has a refusal only, which can become a permission
+section	Functions and methods	forms
+section	Private functions	forms
+section	Transactions in private functions	passed
+section	Methods	forms
+section	Methods that change a variable	forms
+section	Generic functions	forms
+section	Storage	stores savings
+section	Storage like variables and maps	savings stores
+section	Global and local state	stores routes
+section	Schema	stores calls
+section	Box maps	stores maps
+section	Keyed state and single boxes	stores
+section	Maps in state	stores
+section	Single boxes	stores
+section	A value of another length	stores
+section	Large boxes and parts	stores others
+section	Order of the steps	stores savings
+section	Collisions	no entry: the section has refusals only, which can become permissions
+section	Stored bytes next to PuyaPy	no entry: another compiler made the bytes that it compares, ours are in stores
+section	Storage in the interface	stores
+section	Explicit storage operations	stores
+section	Boxes of other applications	others
+section	Access settings	others
+section	Rules of the ledger	others
+section	Access in the manifest	others
+section	Accounts and fields	facts members
+section	Fields	facts members
+section	Other transactions of the group	members
+section	Ledger reads	facts
+section	Scratch slots	members
+section	Calls and inner transactions	groups calls
+section	Inner transactions	groups literals
+section	Transaction literals	groups literals
+section	Typed calls	calls
+section	Declarations from an ARC-56 file	no entry: it is about tealgo interface, and calls has what that writes
+section	Fields of the call	calls
+section	Arguments of the call	calls
+section	Results of the call	calls
+section	Programs of other contracts	calls literals
+section	Declaration	calls literals
+section	Creating and updating	calls
+section	Programs as values	calls
+section	Size	large
+section	Embedded programs in the output	calls
+section	Explicit inner transactions	groups calls
+section	Opcode budget	groups curves
+section	Events and errors	events till
+section	Assertions and logs	events till
+section	Named errors	savings
+section	Errors that log their code	till smart
+section	Events	events nft
+section	Cryptography and data formats	curves formats
+section	Curves, proofs and field hashes	curves
+section	Trap or false	curves
+section	Cost and availability	no entry: the cost of an instruction can change
+section	Base64 and JSON	formats
+section	Base64 text	formats
+section	JSON text	formats
+section	Cost	no entry: the cost of an instruction can change
+section	Packages	forms helpers
+section	Shared packages	forms vault
+section	Where packages are	forms vault
+section	Packages of other repositories	no entry: TestPromisedCopies builds copied/shop.go
+section	What a package may contain	forms vault
+section	Names of a package	forms helpers
+section	Packages in the output	forms helpers
+section	Signature programs	escrow sign_any
+section	Checks from the library	sign_checks sign_any
+section	Arguments of a signature	escrow sign_any
+section	Available operations	sign_any sign_axfer
+section	Decisions about the account	sign_any sign_keyreg sign_axfer sign_afrz
+section	Size and budget	no entry: it has the prices and limits of the ledger
+section	Files of a signature program	escrow
+section	Limits on the fee	sign_keyreg sign_any
+section	Limits	no entry: it has the limits of the ledger
+section	Rules of the ledger for a call	no entry: they are rules of the ledger and not of the compiler
+section	Limits of the target	no entry: they are limits of the ledger, 0.9.tsv of tools/room holds what fits them
+section	Sizes of some forms	no entry: the page promises no size
+section	Room for variables	no entry: 0.9.tsv of tools/room holds what fits
+section	Build failures	no entry: an identifier can become a permission, compiler/reject_test.go holds what each means
+section	What stays	no entry: this test is about it
+section	What a change has to name	no entry: this test is about it
+section	What 1.0 will promise	no entry: it is about a later version
+section	Differences to Go	forms statements everyday
+directive	implements arc20	custody smart
+directive	implements arc62	custody smart
+directive	implements arc72	nft
+directive	implements arc72-metadata	nft
+directive	implements arc72-transfers	nft
+directive	implements arc72-enumeration	nft
+directive	implements arc73	token
+directive	implements arc200	coin token
+built-in	Account	arguments calls curves custody and 8 more
+built-in	AccountParam	facts
+built-in	AccountParamRaw	facts
+built-in	AddWide	math numbers
+built-in	AddWrap	math numbers random_forms30001 random_forms30002 and 10 more
+built-in	Address	calls formats later templates
+built-in	AddressBytes	escrow formats nft sign_any
+built-in	AppParam	calls facts others
+built-in	AppParamRaw	facts
+built-in	AppParamSet	arguments calls curves facts and 6 more
+built-in	ApplicationID	arguments calls coin curves and 12 more
+built-in	AsAddress	formats shares
+built-in	AsString	arguments calls curves custody and 12 more
+built-in	Assert	arguments calls coin counter and 43 more
+built-in	AssetID	arguments calls curves custody and 9 more
+built-in	AssetParam	facts
+built-in	AssetParamRaw	facts
+built-in	Balance	facts helpers
+built-in	Base64Decode	formats
+built-in	Big	numbers statements
+built-in	BigAdd	numbers
+built-in	BigBytes	curves numbers statements avm14/verify
+built-in	BigDiv	numbers
+built-in	BigEq	numbers
+built-in	BigLE	numbers
+built-in	BigLT	numbers
+built-in	BigMod	numbers
+built-in	BigMul	numbers
+built-in	BigSqrt	numbers
+built-in	BigSub	numbers
+built-in	BitLen	math numbers
+built-in	Block	facts known
+built-in	BoxCreate	stores
+built-in	BoxDelete	maps stores
+built-in	BoxExtract	stores
+built-in	BoxGet	stores
+built-in	BoxLen	stores
+built-in	BoxPut	maps stores
+built-in	BoxReplace	stores
+built-in	BoxResize	stores
+built-in	BoxSplice	stores
+built-in	Btoi	arguments formats random0002 random0003 and 2 more
+built-in	ByteAt	formats
+built-in	BytesAnd	formats math
+built-in	BytesNot	formats math
+built-in	BytesOr	formats math
+built-in	BytesXor	formats math
+built-in	CellBytes	facts members others stores
+built-in	CellUint	facts members others stores
+built-in	Contains	formats random_forms30003 random_forms30007 random_forms30009 and 4 more
+built-in	CreatedID	members
+built-in	CurveAdd	curves
+built-in	CurveMapTo	curves
+built-in	CurveMultiScalarMul	curves
+built-in	CurvePairingCheck	curves
+built-in	CurveScalarMul	curves
+built-in	CurveSubgroupCheck	curves
+built-in	Decode	coin formats nft sign_appl and 1 more
+built-in	DecodeLog	calls formats
+built-in	DecompressECDSA	curves
+built-in	DivModWide	math numbers
+built-in	DivWide	math numbers
+built-in	Emit	calls events literals nft and 12 more
+built-in	Encode	arguments calls curves everyday and 24 more
+built-in	EnsureBudget	curves custody groups smart and 1 more
+built-in	Extract	formats
+built-in	ExtractUint16	formats
+built-in	ExtractUint32	formats
+built-in	ExtractUint64	formats
+built-in	FromBase32	formats
+built-in	FromBase64	formats
+built-in	FromHex	curves formats passed router
+built-in	FromScaled	numbers
+built-in	GDelete	stores
+built-in	GExists	stores
+built-in	GGetOr	stores
+built-in	GLookup	stores
+built-in	GMust	stores
+built-in	GPut	maps stores
+built-in	GRaw	stores
+built-in	GetBit	formats math
+built-in	Group	curves helpers members passed and 4 more
+built-in	GroupScratch	members
+built-in	GroupScratchRaw	members
+built-in	HasPrefix	custody facts formats random_forms30006 and 5 more
+built-in	HasSuffix	formats random_forms30002 random_forms30003 random_forms30005 and 3 more
+built-in	Hash	calls curves escrow groups and 6 more
+built-in	Holding	facts shares
+built-in	HoldingRaw	facts
+built-in	InnerAppend	calls groups
+built-in	InnerBegin	calls groups
+built-in	InnerDefaultFee	calls groups literals
+built-in	InnerElement	groups
+built-in	InnerFee	calls groups
+built-in	InnerField	calls groups large literals and 1 more
+built-in	InnerNext	calls groups
+built-in	InnerSet	calls groups
+built-in	InnerSubmit	calls groups
+built-in	InterfaceID	formats nft token
+built-in	Itob	arguments calls curves everyday and 34 more
+built-in	JSONObject	formats
+built-in	JSONString	formats
+built-in	JSONUint64	formats
+built-in	Join	formats random_forms30002 random_forms30003 random_forms30006 and 5 more
+built-in	LDelete	stores
+built-in	LExists	stores
+built-in	LGetOr	stores
+built-in	LLookup	stores
+built-in	LMust	stores
+built-in	LPut	maps stores
+built-in	LRaw	stores
+built-in	Later	later_values
+built-in	Legacy	numbers statements
+built-in	LegacyAdd	numbers
+built-in	LegacyBytes	numbers
+built-in	LegacyDiv	numbers
+built-in	LegacyEq	numbers
+built-in	LegacyLE	numbers
+built-in	LegacyLT	numbers
+built-in	LegacyMod	numbers
+built-in	LegacyMul	numbers
+built-in	LegacySqrt	numbers
+built-in	LegacySub	numbers
+built-in	Len	formats random0001 random0002 random0003 and 5 more
+built-in	Log	arguments calls curves events and 39 more
+built-in	Magnitude	curves numbers statements avm14/verify
+built-in	MiMC	curves
+built-in	MinBalance	facts
+built-in	ModExp	avm14/verify
+built-in	MulDiv	math numbers vault
+built-in	MulWide	math numbers
+built-in	MulWrap	math numbers vault
+built-in	Narrow	events forms later later_values and 12 more
+built-in	OnlineStake	facts
+built-in	OptedIn	others
+built-in	OtherBoxCreate	others
+built-in	OtherBoxDelete	others
+built-in	OtherBoxExtract	others
+built-in	OtherBoxGet	others
+built-in	OtherBoxLen	others
+built-in	OtherBoxPut	others
+built-in	OtherBoxReplace	others
+built-in	OtherBoxResize	others
+built-in	OtherBoxSplice	others
+built-in	OtherGlobal	members others
+built-in	OtherGlobalRaw	others
+built-in	OtherLocal	others
+built-in	OtherLocalRaw	others
+built-in	Pop	forms random_forms30003 random_forms30005 random_forms30006 and 7 more
+built-in	Poseidon2	curves
+built-in	Pow	math numbers
+built-in	PowWide	math numbers
+built-in	RawBytes	arguments
+built-in	RawResult	arguments calls curves facts and 6 more
+built-in	RecoverECDSA	curves
+built-in	Reject	groups math random_forms30001 random_forms30002 and 12 more
+built-in	Replace	formats
+built-in	Scaled	numbers
+built-in	ScratchGet	members
+built-in	ScratchPut	members
+built-in	ScratchRaw	members
+built-in	Selector	calls formats literals router and 1 more
+built-in	SetBit	formats math
+built-in	SetByte	curves formats math
+built-in	SizeOf	formats
+built-in	Sqrt	math numbers
+built-in	StringBytes	arguments calls curves facts and 9 more
+built-in	SubWrap	math numbers
+built-in	Template	calls literals templates
+built-in	Trap	random_forms30001 random_forms30002 random_forms30003 random_forms30005 and 9 more
+built-in	ValidUTF8	formats
+built-in	VerifyECDSA	curves
+built-in	VerifyEd25519	curves
+built-in	VerifyEd25519Bare	curves
+built-in	VerifyFalcon	curves avm14/verify
+built-in	VerifyMLDSA	avm14/verify
+built-in	VerifyRSA1024	avm14/verify
+built-in	VerifyRSA2048	avm14/verify
+built-in	VerifyRSA4096	avm14/verify
+built-in	VerifyRSA512	avm14/verify
+built-in	VerifyVRF	curves
+built-in	VoterParam	facts
+built-in	Zero	calls escrow facts later and 8 more
+built-in	ZeroBytes	coin curves events formats and 4 more
+built-in	append	arguments everyday forms random_forms30001 and 12 more
+built-in	delete	random_forms30001 random_forms30002 random_forms30003 random_forms30005 and 10 more
+built-in	len	arguments calls curves custody and 30 more
+built-in	max	forms later numbers random_forms30001 and 10 more
+built-in	min	forms later numbers random_forms30001 and 9 more
+built-in	panic	forms later random_forms30001 random_forms30002 and 11 more
+field	acct_params_get AcctAuthAddr	facts
+field	acct_params_get AcctBalance	facts shares
+field	acct_params_get AcctIncentiveEligible	facts
+field	acct_params_get AcctLastHeartbeat	facts
+field	acct_params_get AcctLastProposed	facts
+field	acct_params_get AcctMinBalance	facts shares
+field	acct_params_get AcctTotalAppsCreated	facts
+field	acct_params_get AcctTotalAppsOptedIn	facts
+field	acct_params_get AcctTotalAssets	facts
+field	acct_params_get AcctTotalAssetsCreated	facts
+field	acct_params_get AcctTotalBoxBytes	facts
+field	acct_params_get AcctTotalBoxes	facts
+field	acct_params_get AcctTotalExtraAppPages	facts
+field	acct_params_get AcctTotalNumByteSlice	facts
+field	acct_params_get AcctTotalNumUint	facts
+field	app_params_get AppAddress	calls custody facts helpers and 2 more
+field	app_params_get AppApprovalProgram	calls facts
+field	app_params_get AppClearStateProgram	calls facts
+field	app_params_get AppCreator	facts
+field	app_params_get AppExtraProgramPages	facts
+field	app_params_get AppFamilyBoxAccess	others
+field	app_params_get AppForeignBoxReads	others
+field	app_params_get AppGlobalNumByteSlice	facts
+field	app_params_get AppGlobalNumUint	facts
+field	app_params_get AppLocalNumByteSlice	facts
+field	app_params_get AppLocalNumUint	facts
+field	app_params_get AppSizeSponsor	facts
+field	app_params_get AppVersion	facts
+field	app_params_set AppFamilyBoxAccess	arguments calls curves facts and 6 more
+field	app_params_set AppForeignBoxReads	arguments calls curves facts and 6 more
+field	asset_holding_get AssetBalance	custody facts helpers known and 2 more
+field	asset_holding_get AssetFrozen	facts
+field	asset_params_get AssetClawback	custody facts helpers shares
+field	asset_params_get AssetCreator	custody facts
+field	asset_params_get AssetDecimals	facts helpers
+field	asset_params_get AssetDefaultFrozen	custody facts
+field	asset_params_get AssetFreeze	custody facts shares
+field	asset_params_get AssetManager	custody facts shares
+field	asset_params_get AssetMetadataHash	facts
+field	asset_params_get AssetName	facts helpers
+field	asset_params_get AssetReserve	facts shares
+field	asset_params_get AssetTotal	facts helpers
+field	asset_params_get AssetURL	facts
+field	asset_params_get AssetUnitName	facts helpers
+field	base64_decode StdEncoding	formats
+field	base64_decode URLEncoding	formats
+field	block BlkBonus	facts known
+field	block BlkBranch	facts
+field	block BlkBranch512	facts
+field	block BlkFeeSink	facts known
+field	block BlkFeesCollected	facts
+field	block BlkProposer	facts known
+field	block BlkProposerPayout	facts
+field	block BlkProtocol	facts
+field	block BlkSeed	facts
+field	block BlkSha256TxnCommitment	facts
+field	block BlkSha512TxnCommitment	facts
+field	block BlkSha512_256TxnCommitment	facts
+field	block BlkTimestamp	facts known
+field	block BlkTxnCounter	facts
+field	ec_add BLS12_381g1	curves
+field	ec_add BLS12_381g2	curves
+field	ec_add BN254g1	curves
+field	ec_add BN254g2	curves
+field	ec_map_to BLS12_381g1	curves
+field	ec_map_to BLS12_381g2	curves
+field	ec_map_to BN254g1	curves
+field	ec_map_to BN254g2	curves
+field	ec_multi_scalar_mul BLS12_381g1	curves
+field	ec_multi_scalar_mul BLS12_381g2	curves
+field	ec_multi_scalar_mul BN254g1	curves
+field	ec_multi_scalar_mul BN254g2	curves
+field	ec_pairing_check BLS12_381g1	curves
+field	ec_pairing_check BLS12_381g2	curves
+field	ec_pairing_check BN254g1	curves
+field	ec_pairing_check BN254g2	curves
+field	ec_scalar_mul BLS12_381g1	curves
+field	ec_scalar_mul BLS12_381g2	curves
+field	ec_scalar_mul BN254g1	curves
+field	ec_scalar_mul BN254g2	curves
+field	ec_subgroup_check BLS12_381g1	curves
+field	ec_subgroup_check BLS12_381g2	curves
+field	ec_subgroup_check BN254g1	curves
+field	ec_subgroup_check BN254g2	curves
+field	ecdsa_pk_decompress Secp256k1	curves
+field	ecdsa_pk_decompress Secp256r1	curves
+field	ecdsa_pk_recover Secp256k1	curves
+field	ecdsa_pk_recover Secp256r1	no entry: the page refuses this curve, because the node always fails
+field	ecdsa_verify Secp256k1	curves
+field	ecdsa_verify Secp256r1	curves
+field	falcon_verify FalconDet1024	curves helpers
+field	falcon_verify FalconDet512	avm14/verify
+field	global AssetCreateMinBalance	facts
+field	global AssetOptInMinBalance	facts shares
+field	global CallerApplicationAddress	facts
+field	global CallerApplicationID	facts helpers
+field	global CreatorAddress	coin custody facts helpers and 3 more
+field	global CurrentApplicationAddress	arguments calls closing coin and 13 more
+field	global CurrentApplicationID	custody facts helpers others and 2 more
+field	global GenesisHash	facts sign_any
+field	global GroupID	facts helpers
+field	global GroupSize	facts transactions
+field	global LatestTimestamp	facts helpers
+field	global LogicSigVersion	facts
+field	global MaxTxnLife	facts
+field	global MinBalance	facts
+field	global MinTxnFee	facts groups
+field	global OpcodeBudget	curves custody facts groups and 3 more
+field	global PayoutsEnabled	facts
+field	global PayoutsGoOnlineFee	facts
+field	global PayoutsMaxBalance	facts
+field	global PayoutsMinBalance	facts
+field	global PayoutsPercent	facts
+field	global Round	facts helpers known shares
+field	global ZeroAddress	calls closing coin custody and 22 more
+field	itxn CreatedApplicationID	calls groups large literals
+field	itxn CreatedAssetID	custody groups helpers literals and 2 more
+field	itxn LastLog	calls coin custody groups and 4 more
+field	itxn NumLogs	groups
+field	itxn_field Accounts	calls custody groups literals
+field	itxn_field Amount	calls closing groups helpers and 4 more
+field	itxn_field ApplicationArgs	calls coin custody groups and 4 more
+field	itxn_field ApplicationID	calls coin custody groups and 4 more
+field	itxn_field Applications	calls groups literals
+field	itxn_field ApprovalProgram	curves custody groups literals and 2 more
+field	itxn_field ApprovalProgramPages	calls groups large literals
+field	itxn_field AssetAmount	calls closing custody groups and 3 more
+field	itxn_field AssetCloseTo	closing groups
+field	itxn_field AssetReceiver	calls closing custody groups and 3 more
+field	itxn_field AssetSender	custody groups helpers smart
+field	itxn_field Assets	calls custody groups literals and 1 more
+field	itxn_field ClearStateProgram	curves custody groups literals and 2 more
+field	itxn_field ClearStateProgramPages	calls groups large literals
+field	itxn_field CloseRemainderTo	closing groups till
+field	itxn_field ConfigAsset	custody helpers literals shares and 1 more
+field	itxn_field ConfigAssetClawback	custody groups helpers literals and 2 more
+field	itxn_field ConfigAssetDecimals	custody helpers literals smart
+field	itxn_field ConfigAssetDefaultFrozen	custody helpers literals smart
+field	itxn_field ConfigAssetFreeze	custody groups helpers literals and 2 more
+field	itxn_field ConfigAssetManager	custody groups helpers literals and 2 more
+field	itxn_field ConfigAssetMetadataHash	literals
+field	itxn_field ConfigAssetName	custody groups helpers literals and 2 more
+field	itxn_field ConfigAssetReserve	custody helpers literals shares and 1 more
+field	itxn_field ConfigAssetTotal	calls custody groups helpers and 3 more
+field	itxn_field ConfigAssetURL	custody literals shares smart
+field	itxn_field ConfigAssetUnitName	custody helpers literals shares and 1 more
+field	itxn_field ExtraProgramPages	calls groups large literals
+field	itxn_field Fee	calls closing coin curves and 11 more
+field	itxn_field FreezeAsset	calls groups helpers
+field	itxn_field FreezeAssetAccount	calls groups helpers
+field	itxn_field FreezeAssetFrozen	calls groups helpers
+field	itxn_field GlobalNumByteSlice	calls groups literals
+field	itxn_field GlobalNumUint	calls groups literals
+field	itxn_field LocalNumByteSlice	groups
+field	itxn_field LocalNumUint	calls groups literals
+field	itxn_field Nonparticipation	groups literals
+field	itxn_field Note	calls groups literals
+field	itxn_field OnCompletion	calls curves custody groups and 3 more
+field	itxn_field Receiver	calls closing groups helpers and 4 more
+field	itxn_field RejectVersion	calls groups
+field	itxn_field RekeyTo	groups
+field	itxn_field SelectionPK	groups literals
+field	itxn_field Sender	groups
+field	itxn_field StateProofPK	groups literals
+field	itxn_field Type	no entry: the page refuses this field, a transaction gets its kind from InnerBegin or a literal
+field	itxn_field TypeEnum	calls closing coin curves and 11 more
+field	itxn_field VoteFirst	groups literals
+field	itxn_field VoteKeyDilution	groups literals
+field	itxn_field VoteLast	groups literals
+field	itxn_field VotePK	groups literals
+field	itxn_field XferAsset	calls closing custody groups and 3 more
+field	json_ref JSONObject	formats
+field	json_ref JSONString	formats
+field	json_ref JSONUint64	formats
+field	mimc BLS12_381Mp111	curves
+field	mimc BN254Mp110	curves
+field	mldsa_verify MLDSA44	avm14/verify
+field	mldsa_verify MLDSA65	avm14/verify
+field	poseidon2 BLS12_381t2	curves
+field	poseidon2 BN254t2	curves
+field	txn Amount	arguments calls curves escrow and 14 more
+field	txn ApplicationID	arguments calls closing coin and 55 more
+field	txn ApprovalProgram	members
+field	txn AssetAmount	arguments helpers members passed and 3 more
+field	txn AssetCloseTo	helpers members sign_any sign_axfer and 2 more
+field	txn AssetReceiver	helpers members shares sign_axfer and 1 more
+field	txn AssetSender	helpers members
+field	txn ClearStateProgram	members
+field	txn CloseRemainderTo	escrow helpers later_values members and 4 more
+field	txn ConfigAsset	members sign_acfg
+field	txn ConfigAssetClawback	members
+field	txn ConfigAssetDecimals	members
+field	txn ConfigAssetDefaultFrozen	members
+field	txn ConfigAssetFreeze	members
+field	txn ConfigAssetManager	members sign_acfg
+field	txn ConfigAssetMetadataHash	members
+field	txn ConfigAssetName	members
+field	txn ConfigAssetReserve	members
+field	txn ConfigAssetTotal	arguments calls curves facts and 7 more
+field	txn ConfigAssetURL	members
+field	txn ConfigAssetUnitName	members
+field	txn CreatedApplicationID	members
+field	txn CreatedAssetID	members
+field	txn ExtraProgramPages	members
+field	txn Fee	escrow later_values members passed and 7 more
+field	txn FirstValid	escrow facts known members and 1 more
+field	txn FirstValidTime	facts members
+field	txn FreezeAsset	arguments calls curves facts and 6 more
+field	txn FreezeAssetAccount	members sign_afrz
+field	txn FreezeAssetFrozen	arguments members sign_afrz
+field	txn GlobalNumByteSlice	members
+field	txn GlobalNumUint	members
+field	txn GroupIndex	arguments calls curves facts and 13 more
+field	txn LastLog	members
+field	txn LastValid	members transactions
+field	txn Lease	members transactions
+field	txn LocalNumByteSlice	members
+field	txn LocalNumUint	members
+field	txn Nonparticipation	arguments members sign_keyreg
+field	txn Note	members passed sign_any transactions
+field	txn NumAccounts	members
+field	txn NumAppArgs	arguments calls closing coin and 56 more
+field	txn NumApplications	members
+field	txn NumApprovalProgramPages	members
+field	txn NumAssets	members
+field	txn NumClearStateProgramPages	members
+field	txn NumLogs	members
+field	txn OnCompletion	arguments calls closing coin and 56 more
+field	txn Receiver	arguments calls curves escrow and 12 more
+field	txn RejectVersion	members
+field	txn RekeyTo	escrow helpers later_values members and 6 more
+field	txn SelectionPK	members
+field	txn Sender	arguments calls coin curves and 25 more
+field	txn StateProofPK	members
+field	txn TxID	members transactions
+field	txn Type	members
+field	txn TypeEnum	arguments calls curves escrow and 18 more
+field	txn VoteFirst	members
+field	txn VoteKeyDilution	members
+field	txn VoteLast	members
+field	txn VotePK	members sign_keyreg
+field	txn XferAsset	arguments calls curves facts and 8 more
+field	voter_params_get VoterBalance	facts
+field	voter_params_get VoterIncentiveEligible	facts
+field	vrf_verify VrfAlgorand	curves helpers
+library	access ErrNext	till
+library	access ErrNoRole	till
+library	access ErrOwner	till
+library	access ErrPaused	till
+library	access ErrRole	till
+library	access ErrStarted	till
+library	access ErrZero	till
+library	access OwnerChanged	till
+library	access OwnerOffered	till
+library	access PauseChanged	till
+library	access Pauser	till
+library	access Role	till
+library	access RoleGranted	till
+library	access RoleRevoked	till
+library	access Accept	till
+library	access GiveUp	till
+library	access Grant	till
+library	access Has	till
+library	access Next	till
+library	access Offer	till
+library	access Only	till
+library	access OnlyOwner	till
+library	access Owner	till
+library	access Paused	till
+library	access Revoke	till
+library	access Running	till
+library	access SetPaused	till
+library	access Start	till
+library	access holders	till
+library	access next	till
+library	access owner	till
+library	access paused	till
+library	accounts Balance	helpers
+library	accounts MinBalance	helpers
+library	accounts Resolve	helpers
+library	arc200 ErrAllowance	coin
+library	arc200 ErrBalance	coin
+library	arc200 ErrReceiver	coin
+library	arc200 ErrSupply	coin
+library	arc200 Token	coin token
+library	arc200 allowances	coin token
+library	arc200 balances	coin token
+library	arc200 Allowance	coin token
+library	arc200 Approve	coin token
+library	arc200 BalanceOf	coin token
+library	arc200 Burn	coin token
+library	arc200 Mint	coin token
+library	arc200 Move	coin
+library	arc200 TotalSupply	coin token
+library	arc200 Transfer	coin token
+library	arc200 TransferFrom	coin token
+library	arc200 supply	coin token
+library	arcs Beacon	shares
+library	arcs BeaconMainNet	shares
+library	arcs BeaconTestNet	shares
+library	arcs BurnMainNet	shares
+library	arcs BurnTestNet	shares
+library	arcs Burner	shares
+library	arcs ErrAsset	shares
+library	arcs ErrClawback	shares
+library	arcs ErrDigest	shares
+library	arcs ErrReserve	shares
+library	arcs Inbox	shares
+library	arcs InboxMainNet	shares
+library	arcs InboxTestNet	shares
+library	arcs SendAssetInfo	shares
+library	arcs Supply	shares
+library	arcs SupplyMainNet	shares
+library	arcs SupplyTestNet	shares
+library	arcs URLDirectory	shares
+library	arcs URLDirectoryV0	shares
+library	arcs URLRaw	shares
+library	arcs Burn	shares
+library	arcs CirculatingSupply	shares
+library	arcs ExtraMetadataHash	shares
+library	arcs MetadataHash	shares
+library	arcs Random	shares
+library	arcs Repoint	shares
+library	arcs SendOrInbox	shares
+library	asa Balance	helpers
+library	asa Create	helpers
+library	asa CreateWithDefaultFrozen	helpers
+library	asa Decimals	helpers
+library	asa Destroy	helpers
+library	asa Freeze	helpers
+library	asa Name	helpers
+library	asa OptIn	helpers
+library	asa TotalSupply	helpers
+library	asa Transfer	helpers
+library	asa UnitName	helpers
+library	bin ExtractUint16	helpers
+library	bin ExtractUint32	helpers
+library	bin ExtractUint64	helpers
+library	bin PadLeft	helpers
+library	bin PadRight	helpers
+library	bits BitLength	helpers
+library	closing ErrReceiver	helpers
+library	closing Account	closing
+library	closing Asset	closing
+library	crypto Ed25519VerifyBare	helpers
+library	crypto FalconVerify	helpers
+library	crypto SHA3_256	helpers
+library	crypto SHA512_256	helpers
+library	crypto VRFVerify	helpers
+library	fixed Ceil	helpers
+library	fixed ErrRounding	helpers
+library	fixed ErrScale	helpers
+library	fixed Floor	helpers
+library	fixed Nearest	helpers
+library	fixed Rounding	helpers
+library	fixed DivCeil	helpers
+library	fixed DivFloor	helpers
+library	fixed MulCeil	helpers
+library	fixed MulFloor	helpers
+library	fixed Rescale	helpers
+library	globals CallerApplicationID	helpers
+library	globals CreatorAddress	helpers
+library	globals CurrentApplicationAddress	helpers
+library	globals CurrentApplicationID	helpers
+library	globals GroupID	helpers
+library	globals LatestTimestamp	helpers
+library	globals OpcodeBudget	helpers
+library	globals Round	helpers
+library	group Size	transactions
+library	group TxnAmount	transactions
+library	group TxnApplicationID	transactions
+library	group TxnAssetAmount	transactions
+library	group TxnAssetCloseTo	transactions
+library	group TxnAssetID	transactions
+library	group TxnAssetReceiver	transactions
+library	group TxnCloseRemainderTo	transactions
+library	group TxnFee	transactions
+library	group TxnReceiver	transactions
+library	group TxnRekeyTo	transactions
+library	group TxnSender	transactions
+library	group TxnTypeEnum	transactions
+library	guard ErrAmount	helpers
+library	guard ErrAsset	helpers
+library	guard ErrClawback	helpers
+library	guard ErrClose	helpers
+library	guard ErrKind	helpers
+library	guard ErrReceiver	helpers
+library	guard ErrRekey	helpers
+library	guard ErrSender	helpers
+library	guard AssetTransfer	helpers
+library	guard NoRekey	helpers
+library	guard Payment	helpers
+library	ledger Day	known
+library	ledger ErrApp	known
+library	ledger Hour	known
+library	ledger Minute	known
+library	ledger Week	known
+library	ledger Year	known
+library	ledger AccountOf	known
+library	ledger BlockTime	known
+library	ledger Bonus	known
+library	ledger FeeSink	known
+library	ledger HeaderRound	known
+library	ledger HoldsAsset	known
+library	ledger Proposer	known
+library	ledger Spendable	known
+library	lsig ErrAssetClose	sign_checks
+library	lsig ErrClose	sign_checks
+library	lsig ErrFee	sign_checks
+library	lsig ErrFirst	sign_checks
+library	lsig ErrRekey	sign_checks
+library	lsig AssetCloseOnlyTo	sign_checks
+library	lsig CloseOnlyTo	sign_checks
+library	lsig MaxFee	sign_checks
+library	lsig NoAssetClose	sign_checks
+library	lsig NoClose	sign_checks
+library	lsig NoRekey	sign_checks
+library	lsig SponsoredNoRekey	sign_checks
+library	math AbsDiff	helpers
+library	math Average	helpers
+library	math Clamp	helpers
+library	math DivCeil	helpers
+library	math GCD	helpers
+library	math Log2	helpers
+library	math Max	helpers
+library	math Min	forms helpers
+library	math MulDivCeil	helpers
+library	math MulDivRound	helpers
+library	math Pow10	helpers
+library	math SqrtCeil	helpers
+library	scratch Load	helpers
+library	scratch LoadBytes	helpers
+library	scratch LoadBytesSelf	helpers
+library	scratch LoadSelf	helpers
+library	scratch Store	helpers
+library	scratch StoreBytes	helpers
+library	send Asset	helpers
+library	send Payment	helpers
+library	smartasa AccountFrozen	smart
+library	smartasa AssetConfigured	smart
+library	smartasa AssetFrozen	smart
+library	smartasa AssetTransferred	smart
+library	smartasa Config	custody smart
+library	smartasa ErrAsset	smart
+library	smartasa ErrConfig	smart
+library	smartasa ErrDefault	smart
+library	smartasa ErrExists	smart
+library	smartasa ErrFreezer	smart
+library	smartasa ErrFrozen	smart
+library	smartasa ErrIssued	smart
+library	smartasa ErrManager	smart
+library	smartasa ErrReserve	smart
+library	smartasa ErrRole	smart
+library	smartasa ErrSender	smart
+library	smartasa ErrTotal	smart
+library	smartasa assetID	custody smart
+library	smartasa clawback	custody smart
+library	smartasa decimals	custody smart
+library	smartasa defaultFrozen	custody smart
+library	smartasa freezer	custody smart
+library	smartasa frozen	custody smart
+library	smartasa Binding	custody smart
+library	smartasa Configure	custody smart
+library	smartasa Create	custody smart
+library	smartasa Current	custody smart
+library	smartasa Destroy	custody smart
+library	smartasa IsAccountFrozen	custody smart
+library	smartasa IsFrozen	custody smart
+library	smartasa IsReserve	custody smart
+library	smartasa Issued	custody smart
+library	smartasa Only	custody smart
+library	smartasa SetAccountFrozen	custody smart
+library	smartasa SetFrozen	custody smart
+library	smartasa Transfer	custody smart
+library	smartasa manager	custody smart
+library	smartasa marked	custody smart
+library	smartasa metadataHash	custody smart
+library	smartasa name	custody smart
+library	smartasa reserve	custody smart
+library	smartasa total	custody smart
+library	smartasa unitName	custody smart
+library	smartasa url	custody smart
+library	smartasaclient Controller	custody
+library	smartasaclient ErrBypass	custody
+library	smartasaclient ErrController	custody
+library	smartasaclient ReportedConfig	custody
+library	smartasaclient Held	custody
+library	smartasaclient OptIn	custody
+library	smartasaclient Send	custody
+library	smartasaclient Verify	custody
+library	tx ActionClearState	transactions
+library	tx ActionCloseOut	transactions
+library	tx ActionDeleteApplication	transactions
+library	tx ActionNoOp	transactions
+library	tx ActionOptIn	transactions
+library	tx ActionUpdateApplication	transactions
+library	tx KindApplicationCall	transactions
+library	tx KindAssetConfig	transactions
+library	tx KindAssetFreeze	transactions
+library	tx KindAssetTransfer	transactions
+library	tx KindKeyRegistration	transactions
+library	tx KindPayment	transactions
+library	tx AppArg	transactions
+library	tx ApplicationID	transactions
+library	tx AssetCloseTo	sign_any transactions
+library	tx CloseRemainderTo	sign_any transactions
+library	tx Fee	sign_any transactions
+library	tx FirstValid	transactions
+library	tx GroupIndex	transactions
+library	tx ID	transactions
+library	tx LastValid	transactions
+library	tx Lease	transactions
+library	tx Note	transactions
+library	tx NumAppArgs	transactions
+library	tx OnCompletion	transactions
+library	tx RekeyTo	transactions
+library	tx Sender	transactions
+library	tx TypeEnum	transactions

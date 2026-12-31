@@ -1,0 +1,159 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "open",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        },
+        {
+          "name": "a",
+          "type": "axfer"
+        }
+      ],
+      "name": "seed",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        },
+        {
+          "name": "least",
+          "type": "uint64"
+        }
+      ],
+      "name": "swap",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "drain",
+      "returns": {
+        "type": "void"
+      }
+    }
+  ],
+  "name": "amm",
+  "slots": [
+    {
+      "keyHex": "746f6b656e",
+      "name": "token",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "63617368",
+      "name": "cash",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "756e697473",
+      "name": "units",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "0d543051483a12439eefd7141dae70bc009381989fa131bd5e831fe0526ab7cb",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "cash": {
+          "key": "Y2FzaA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "token": {
+          "key": "dG9rZW4=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "units": {
+          "key": "dW5pdHM=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 3
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

@@ -1,0 +1,26 @@
+// Programs whose types the checks must not refuse. Each part ends the flow, so
+// the label after it starts without knowledge.
+#pragma version 14
+#pragma autosalt false
+int 1; bz a
+int 3; store 0; load 0; pop; byte "x"; store 0; load 0; len; pop // the last write counts
+load 9; int 1; +; pop // a slot starts as zero
+int 5; byte "y"; stores; load 5; len; pop
+global Round; byte "z"; stores; load 5; pop; load 6; len; pop // any slot can have either
+err
+a: +; pop; concat; len; pop // anything can be here
+dig 3; len; pop; uncover 2; btoi; pop; cover 1; pop
+int 1; byte "b"; int 0; select; len; pop
+byte 0x00; int 0; int 1; setbit; len; pop
+int 1; dupn 2; popn 2; bury 1
+callsub f; len; pop
+int 1; return
+f: proto 1 1
+frame_dig -1; len; frame_bury -1; frame_dig -1; int 2; +; pop
+byte "c"; frame_bury -1; frame_dig -1; len
+retsub
+int 1; len // nothing runs here
+#pragma typetrack false
+int 1; len; pop
+#pragma typetrack true
+len; int 4; bzero; byte ""; ==

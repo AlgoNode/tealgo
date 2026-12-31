@@ -1,0 +1,136 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "b",
+          "type": "address"
+        },
+        {
+          "name": "c",
+          "type": "address"
+        },
+        {
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "name": "value",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "approve",
+      "returns": {
+        "type": "bool"
+      }
+    }
+  ],
+  "name": "multisig",
+  "slots": [
+    {
+      "keyHex": "6f74686572",
+      "name": "other",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "7468697264",
+      "name": "third",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "726563697069656e74",
+      "name": "recipient",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "616d6f756e74",
+      "name": "amount",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "6669727374",
+      "name": "first",
+      "scope": "global",
+      "type": "address"
+    }
+  ],
+  "sourceSHA256": "c50c739c8c39256fcf1541a0d90378e70e4dd66409e8d1ade81ca87d308ba834",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "amount": {
+          "key": "YW1vdW50",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "first": {
+          "key": "Zmlyc3Q=",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "other": {
+          "key": "b3RoZXI=",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "recipient": {
+          "key": "cmVjaXBpZW50",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "third": {
+          "key": "dGhpcmQ=",
+          "keyType": "AVMString",
+          "valueType": "address"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 4,
+        "ints": 1
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

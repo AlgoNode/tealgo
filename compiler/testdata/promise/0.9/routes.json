@@ -1,0 +1,1066 @@
+{
+ "node": "it runs every action, which the interpreter lacks",
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [
+    "OptIn",
+    "CloseOut",
+    "UpdateApplication",
+    "DeleteApplication"
+   ],
+   "create": [
+    "NoOp",
+    "OptIn",
+    "DeleteApplication"
+   ]
+  },
+  "desc": "Package routes has every action that a method and a bare call can take, for a\nnew application and for one that exists. What fits no route is refused.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [],
+     "create": [
+      "NoOp",
+      "OptIn",
+      "DeleteApplication"
+     ]
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "open",
+      "type": "bool"
+     }
+    ],
+    "name": "make",
+    "returns": {
+     "type": "string"
+    }
+   },
+   {
+    "actions": {
+     "call": [],
+     "create": [
+      "NoOp"
+     ]
+    },
+    "args": [],
+    "name": "__init",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp",
+      "OptIn"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "visit",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "status",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,bool,address,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "data",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "echo takes more arguments than it names.",
+    "name": "echo",
+    "returns": {
+     "type": "string"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "first",
+      "type": "uint8"
+     }
+    ],
+    "name": "count",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "CloseOut"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "leave",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "UpdateApplication",
+      "DeleteApplication"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "manage",
+    "returns": {
+     "type": "void"
+    }
+   }
+  ],
+  "name": "routes",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "left": {
+      "key": "bGVmdA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "note": {
+      "key": "bm90ZQ==",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     },
+     "owner": {
+      "key": "b3duZXI=",
+      "keyType": "AVMString",
+      "valueType": "address"
+     }
+    },
+    "local": {
+     "guest": {
+      "key": "d2hv",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "visits": {
+      "key": "bg==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    }
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 2,
+     "ints": 1
+    },
+    "local": {
+     "bytes": 1,
+     "ints": 2
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "reject",
+   "miss": "reject"
+  },
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp",
+     "OptIn",
+     "DeleteApplication"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [],
+    "create": [
+     "NoOp",
+     "OptIn",
+     "DeleteApplication"
+    ],
+    "readonly": false,
+    "selector": "bbee79a7",
+    "signature": "make(string,bool)string",
+    "trailing": false
+   },
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "selector": "20939a5c",
+    "signature": "__init()bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp",
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "98a79b02",
+    "signature": "visit()uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "9fa7ecc7",
+    "signature": "status(address)(uint64,bool,bool,address,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "48ff7338",
+    "signature": "echo(string,byte[])string",
+    "trailing": true
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "41cc7015",
+    "signature": "count(uint8)uint64",
+    "trailing": true
+   },
+   {
+    "call": [
+     "CloseOut"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e4863872",
+    "signature": "leave()bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "UpdateApplication",
+     "DeleteApplication"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d5c761eb",
+    "signature": "manage(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "CloseOut"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "UpdateApplication",
+     "DeleteApplication"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 2,
+     "uint": 1
+    },
+    "reserved": {
+     "bytes": 2,
+     "uint": 1
+    }
+   },
+   "local": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 1,
+     "uint": 1
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 2
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6f776e6572",
+    "name": "owner",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "6e6f7465",
+    "name": "note",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "6c656674",
+    "name": "left",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "6e",
+    "name": "visits",
+    "scope": "local",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "77686f",
+    "name": "guest",
+    "scope": "local",
+    "type": "address"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve",
+   "logs": [
+    "0x73746172746564"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000002"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "2",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "method": "status(address)(uint64,bool,bool,address,bool)",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000002c0111111111111111111111111111111111111111111111111111111111111111100"
+   ]
+  },
+  {
+   "method": "status(address)(uint64,bool,bool,address,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799168",
+    "local 177799168 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "echo(string,byte[])string",
+   "args": [
+    "\"ab\"",
+    "hex:6364"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c616263640000000000000003"
+   ]
+  },
+  {
+   "method": "echo(string,byte[])string",
+   "args": [
+    "\"ab\"",
+    "hex:6364",
+    "0x00",
+    "0x"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c616263640000000000000005"
+   ]
+  },
+  {
+   "method": "echo(string,byte[])string",
+   "args": [
+    "\"ab\""
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "count(uint8)uint64",
+   "args": [
+    "3"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000006"
+   ]
+  },
+  {
+   "method": "count(uint8)uint64",
+   "args": [
+    "3",
+    "0x01",
+    "0x02"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000c"
+   ]
+  },
+  {
+   "method": "count(uint8)uint64",
+   "outcome": "fail"
+  },
+  {
+   "action": "CloseOut",
+   "method": "visit()uint64",
+   "outcome": "refuse"
+  },
+  {
+   "action": "CloseOut",
+   "method": "leave()bool",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "method": "leave()bool",
+   "outcome": "refuse"
+  },
+  {
+   "method": "visit()uint64",
+   "args": [
+    "0x00"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "args": [
+    "0x12345678"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "args": [
+    "0x1234"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "outcome": "refuse"
+  },
+  {
+   "action": "UpdateApplication",
+   "method": "visit()uint64",
+   "outcome": "refuse"
+  },
+  {
+   "action": "OptIn",
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000002"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "2",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "action": "ClearState",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "0"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1"
+     }
+    }
+   }
+  },
+  {
+   "action": "CloseOut",
+   "method": "leave()bool",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "0"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1"
+     }
+    }
+   }
+  },
+  {
+   "action": "CloseOut",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "0"
+     }
+    }
+   }
+  },
+  {
+   "action": "CloseOut",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "1",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "0"
+     }
+    }
+   }
+  },
+  {
+   "action": "ClearState",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "2",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "method": "visit()uint64",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "2",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x3333333333333333333333333333333333333333333333333333333333333333": {
+      "0x6e": "1",
+      "0x77686f": "0x3333333333333333333333333333333333333333333333333333333333333333"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000002"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "2",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x3333333333333333333333333333333333333333333333333333333333333333": {
+      "0x6e": "2",
+      "0x77686f": "0x3333333333333333333333333333333333333333333333333333333333333333"
+     }
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000003"
+   ],
+   "state": {
+    "global": {
+     "0x6c656674": "2",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x3333333333333333333333333333333333333333333333333333333333333333": {
+      "0x6e": "3",
+      "0x77686f": "0x3333333333333333333333333333333333333333333333333333333333333333"
+     }
+    }
+   }
+  },
+  {
+   "action": "ClearState",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c656674": "2",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "UpdateApplication",
+   "method": "manage(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "UpdateApplication",
+   "method": "manage(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "UpdateApplication",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "UpdateApplication",
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000004"
+   ]
+  },
+  {
+   "method": "manage(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "action": "DeleteApplication",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "DeleteApplication",
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000005"
+   ],
+   "state": {}
+  },
+  {
+   "action": "create DeleteApplication",
+   "outcome": "approve",
+   "logs": [
+    "0x73746172746564"
+   ]
+  },
+  {
+   "action": "create OptIn",
+   "outcome": "approve",
+   "logs": [
+    "0x73746172746564"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "action": "create",
+   "method": "make(string,bool)string",
+   "args": [
+    "\"open\"",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500046f70656e"
+   ],
+   "state": {
+    "global": {
+     "0x6e6f7465": "0x6f70656e",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "DeleteApplication",
+   "method": "manage(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "state": {}
+  },
+  {
+   "action": "create OptIn",
+   "method": "make(string,bool)string",
+   "args": [
+    "\"open\"",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500046f70656e"
+   ],
+   "state": {
+    "global": {
+     "0x6e6f7465": "0x6f70656e",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6e6f7465": "0x6f70656e",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x6e": "1",
+      "0x77686f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+     }
+    }
+   }
+  },
+  {
+   "action": "create",
+   "method": "make(string,bool)string",
+   "args": [
+    "\"shut\"",
+    "false"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "create",
+   "method": "visit()uint64",
+   "outcome": "refuse"
+  },
+  {
+   "action": "create DeleteApplication",
+   "method": "make(string,bool)string",
+   "args": [
+    "\"gone\"",
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750004676f6e65"
+   ]
+  },
+  {
+   "action": "create",
+   "method": "__init()bool",
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000000",
+    "0x151f7c7580"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "action": "create OptIn",
+   "method": "__init()bool",
+   "outcome": "refuse"
+  },
+  {
+   "method": "visit()uint64",
+   "outcome": "refuse"
+  }
+ ]
+}

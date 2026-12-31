@@ -1,0 +1,4 @@
+# The directories of the promise, see TestPromise. Each is named by its release and never edited after it.
+# directory	AVM	entries	calls	sha256
+0.9	14,13	67	1583	4ecac88b0dc3e3052098d8a50f6301a5a1e5ec69ac515ca6fc6ecf4102548473
+avm14	14	1	34	56dd605b815a57ced76135e7e2707cc8f5928ff39c930e0e5782c9c6f2f7325d

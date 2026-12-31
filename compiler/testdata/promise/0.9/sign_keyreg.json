@@ -1,0 +1,66 @@
+{
+ "node": "the ledger checks its transaction",
+ "manifest": {
+  "allow": [],
+  "allowance": 1000,
+  "arguments": [],
+  "format": 1,
+  "kind": "signature",
+  "signs": "keyreg",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "sign",
+   "fields": {
+    "TypeEnum": "2"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "Fee": "20000",
+    "TypeEnum": "2"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "RekeyTo": "$user",
+    "TypeEnum": "2"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "Nonparticipation": "1",
+    "TypeEnum": "2"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "SelectionPK": "0x4242424242424242424242424242424242424242424242424242424242424242",
+    "StateProofPK": "0x43434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343",
+    "TypeEnum": "2",
+    "VoteFirst": "1",
+    "VoteKeyDilution": "100",
+    "VoteLast": "1000000",
+    "VotePK": "0x4141414141414141414141414141414141414141414141414141414141414141"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  }
+ ]
+}

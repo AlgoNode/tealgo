@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@algorandfoundation/algokit-avm-debugger": "1.0.2",
+    "@algorandfoundation/algokit-client-generator": "6.0.2",
+    "@algorandfoundation/algokit-utils": "9.2.3",
+    "@noble/curves": "2.5.2",
+    "@types/node": "24.0.0",
+    "algosdk": "3.9.0",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "name": "rounds",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        }
+      ],
+      "name": "open",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "axfer"
+        }
+      ],
+      "name": "fund",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "claim",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "vesting",
+  "slots": [
+    {
+      "keyHex": "62656e6566696369617279",
+      "name": "beneficiary",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "746f6b656e",
+      "name": "token",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7374617274",
+      "name": "start",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "6475726174696f6e",
+      "name": "duration",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "746f74616c",
+      "name": "total",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "636c61696d6564",
+      "name": "claimed",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "59f296cf8e736871822d68a374f0948a0aa34193156bd451f447b1e170b69efd",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "beneficiary": {
+          "key": "YmVuZWZpY2lhcnk=",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "claimed": {
+          "key": "Y2xhaW1lZA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "duration": {
+          "key": "ZHVyYXRpb24=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "start": {
+          "key": "c3RhcnQ=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "token": {
+          "key": "dG9rZW4=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "total": {
+          "key": "dG90YWw=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 1,
+        "ints": 5
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

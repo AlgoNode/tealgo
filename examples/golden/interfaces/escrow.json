@@ -1,0 +1,109 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "lock",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "settle",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "escrow",
+  "slots": [
+    {
+      "keyHex": "73656c6c6572",
+      "name": "seller",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "68656c64",
+      "name": "held",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "10799512977c0e43a29cf579a390ca53dc3be8316aef2422c1ac047f2bf0abf2",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "held": {
+          "key": "aGVsZA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "seller": {
+          "key": "c2VsbGVy",
+          "keyType": "AVMString",
+          "valueType": "address"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 1,
+        "ints": 1
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

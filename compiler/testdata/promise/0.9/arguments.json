@@ -1,0 +1,1515 @@
+{
+ "node": "it needs a ledger with assets, other applications and every type of transaction",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package arguments takes every kind of argument: checked and raw ones, more\nthan have a place of their own, references, and transactions of each type. A\ncall that fits no route fails.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "struct": "Pair",
+      "type": "(string,bool)"
+     },
+     {
+      "name": "c",
+      "type": "account"
+     },
+     {
+      "name": "d",
+      "type": "uint8"
+     }
+    ],
+    "desc": "rawAll returns each argument as it came.",
+    "name": "rawAll",
+    "returns": {
+     "type": "(byte[],byte[],byte[],uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "payload",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "unchecked promises two numbers and returns what it is given.",
+    "name": "unchecked",
+    "returns": {
+     "type": "uint64[2]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     },
+     {
+      "name": "e",
+      "type": "uint64"
+     },
+     {
+      "name": "f",
+      "type": "uint64"
+     },
+     {
+      "name": "g",
+      "type": "uint64"
+     },
+     {
+      "name": "h",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     },
+     {
+      "name": "l",
+      "type": "uint64"
+     },
+     {
+      "name": "m",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "o",
+      "type": "bool"
+     }
+    ],
+    "name": "fifteen",
+    "returns": {
+     "type": "(uint64,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     },
+     {
+      "name": "e",
+      "type": "uint64"
+     },
+     {
+      "name": "f",
+      "type": "uint64"
+     },
+     {
+      "name": "g",
+      "type": "uint64"
+     },
+     {
+      "name": "h",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     },
+     {
+      "name": "l",
+      "type": "uint64"
+     },
+     {
+      "name": "m",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "o",
+      "type": "string"
+     },
+     {
+      "name": "p",
+      "type": "bool"
+     }
+    ],
+    "desc": "sixteen has the smallest shared argument.",
+    "name": "sixteen",
+    "returns": {
+     "type": "(string,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     },
+     {
+      "name": "e",
+      "type": "uint64"
+     },
+     {
+      "name": "f",
+      "type": "uint64"
+     },
+     {
+      "name": "g",
+      "type": "uint64"
+     },
+     {
+      "name": "h",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     },
+     {
+      "name": "l",
+      "type": "uint64"
+     },
+     {
+      "name": "m",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint8"
+     },
+     {
+      "name": "o",
+      "type": "string"
+     },
+     {
+      "name": "p",
+      "struct": "Pair",
+      "type": "(string,bool)"
+     },
+     {
+      "name": "q",
+      "type": "bool"
+     },
+     {
+      "name": "r",
+      "type": "bool"
+     }
+    ],
+    "desc": "many shares the last argument from the fifteenth parameter on.",
+    "name": "many",
+    "returns": {
+     "type": "(uint64,string,(string,bool),bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "paid",
+      "type": "pay"
+     },
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "c",
+      "type": "uint64"
+     },
+     {
+      "name": "d",
+      "type": "uint64"
+     },
+     {
+      "name": "e",
+      "type": "uint64"
+     },
+     {
+      "name": "f",
+      "type": "uint64"
+     },
+     {
+      "name": "g",
+      "type": "uint64"
+     },
+     {
+      "name": "h",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     },
+     {
+      "name": "l",
+      "type": "uint64"
+     },
+     {
+      "name": "m",
+      "type": "uint64"
+     },
+     {
+      "name": "any",
+      "type": "txn"
+     },
+     {
+      "name": "n",
+      "type": "account"
+     },
+     {
+      "name": "o",
+      "type": "account"
+     },
+     {
+      "name": "p",
+      "type": "bool"
+     },
+     {
+      "name": "q",
+      "type": "application"
+     },
+     {
+      "name": "r",
+      "type": "asset"
+     }
+    ],
+    "desc": "mixed has references in the shared argument and transactions between the\nothers, which take no place.",
+    "name": "mixed",
+    "returns": {
+     "type": "(uint64,address,address,bool,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "account"
+     },
+     {
+      "name": "what",
+      "type": "application"
+     },
+     {
+      "name": "coin",
+      "type": "asset"
+     }
+    ],
+    "name": "refs",
+    "readonly": true,
+    "returns": {
+     "type": "(address,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "pay"
+     }
+    ],
+    "name": "onPay",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "axfer"
+     }
+    ],
+    "name": "onAxfer",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "appl"
+     }
+    ],
+    "name": "onAppl",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "acfg"
+     }
+    ],
+    "name": "onAcfg",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "afrz"
+     }
+    ],
+    "name": "onAfrz",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "t",
+      "type": "keyreg"
+     }
+    ],
+    "name": "onKeyreg",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "flags",
+      "type": "bool[9]"
+     },
+     {
+      "name": "rows",
+      "type": "(string,bool)[]"
+     },
+     {
+      "name": "grid",
+      "type": "uint16[3][2]"
+     },
+     {
+      "name": "words",
+      "type": "string[]"
+     },
+     {
+      "name": "key",
+      "type": "byte[4]"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "wide",
+      "type": "uint512"
+     }
+    ],
+    "desc": "shapes returns what it decoded from each kind of value.",
+    "name": "shapes",
+    "readonly": true,
+    "returns": {
+     "type": "(bool[],uint64,string,uint16,byte[4],address,uint512)"
+    }
+   }
+  ],
+  "name": "arguments",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Pair": [
+    {
+     "name": "Name",
+     "type": "string"
+    },
+    {
+     "name": "On",
+     "type": "bool"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "bfe0d5f2",
+    "signature": "rawAll(uint64,(string,bool),account,uint8)(byte[],byte[],byte[],uint64)",
+    "trailing": false,
+    "uncheckedInputs": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "90e9135e",
+    "signature": "unchecked(byte[])uint64[2]",
+    "trailing": false,
+    "uncheckedInputs": [
+     0
+    ],
+    "uncheckedResult": true
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "9c7c9959",
+    "signature": "fifteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,bool)(uint64,byte[])",
+    "trailing": false,
+    "uncheckedInputs": [
+     14
+    ]
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "ff2ef4a8",
+    "signature": "sixteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,string,bool)(string,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "df962fcf",
+    "signature": "many(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint8,string,(string,bool),bool,bool)(uint64,string,(string,bool),bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Accounts",
+     "Applications",
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "3d7b1dfc",
+    "signature": "mixed(pay,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,txn,account,account,bool,application,asset)(uint64,address,address,bool,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Accounts",
+     "Applications",
+     "Assets"
+    ],
+    "readonly": true,
+    "selector": "70855cfb",
+    "signature": "refs(account,application,asset)(address,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a3eb5abc",
+    "signature": "onPay(pay)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c2ad10c6",
+    "signature": "onAxfer(axfer)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c266aad6",
+    "signature": "onAppl(appl)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "7ec66930",
+    "signature": "onAcfg(acfg)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "fad8853b",
+    "signature": "onAfrz(afrz)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "be265c56",
+    "signature": "onKeyreg(keyreg)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5cd946cd",
+    "signature": "shapes(bool[9],(string,bool)[],uint16[3][2],string[],byte[4],address,uint512)(bool[],uint64,string,uint16,byte[4],address,uint512)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetTotal": "77",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "rawAll(uint64,(string,bool),account,uint8)(byte[],byte[],byte[],uint64)",
+   "args": [
+    "0x0102",
+    "0x00",
+    "0x07ff",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000e00120015000000000000010700020102000100000207ff"
+   ]
+  },
+  {
+   "method": "rawAll(uint64,(string,bool),account,uint8)(byte[],byte[],byte[],uint64)",
+   "args": [
+    "0x",
+    "0x",
+    "0x",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000e001000120000000000000005000000000000"
+   ]
+  },
+  {
+   "method": "rawAll(uint64,(string,bool),account,uint8)(byte[],byte[],byte[],uint64)",
+   "args": [
+    "0x0102",
+    "0x",
+    "0x",
+    "0x0005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "rawAll(uint64,(string,bool),account,uint8)(byte[],byte[],byte[],uint64)",
+   "args": [
+    "0x010203040506070809",
+    "0x",
+    "0x",
+    "0x05"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "unchecked(byte[])uint64[2]",
+   "args": [
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x6265666f7265",
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "unchecked(byte[])uint64[2]",
+   "args": [
+    "0x"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x6265666f7265",
+    "0x151f7c75"
+   ]
+  },
+  {
+   "method": "unchecked(byte[])uint64[2]",
+   "args": [
+    "0x",
+    "0x"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "fifteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,bool)(uint64,byte[])",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x5555"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000069000a00025555"
+   ]
+  },
+  {
+   "method": "fifteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,bool)(uint64,byte[])",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "0x5555"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "sixteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,string,bool)(string,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x00038000026869"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500038000026869"
+   ]
+  },
+  {
+   "method": "sixteen(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,string,bool)(string,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x000380000268"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "many(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint8,string,(string,bool),bool,bool)(uint64,string,(string,bool),bool,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "0x",
+    "0x"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "many(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint8,string,(string,bool),bool,bool)(uint64,string,(string,bool),bool,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x00050009c00002686900038000016f"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000069000d0011c00002686900038000016f"
+   ]
+  },
+  {
+   "method": "many(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint8,string,(string,bool),bool,bool)(uint64,string,(string,bool),bool,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x00050009c10002686900038000016f"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "many(uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint8,string,(string,bool),bool,bool)(uint64,string,(string,bool),bool,bool)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "0x00050009c00002686900038000016f00"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "mixed(pay,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,txn,account,account,bool,application,asset)(uint64,address,address,bool,uint64,uint64)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "0x01",
+    "0x02800100"
+   ],
+   "fields": {
+    "Accounts": "$user $other",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "Amount": "1",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000601111111111111111111111111111111111111111111111111111111111111111333333333333333333333333333333333333333333333333333333333333333380000000000a990001000000000a55e701"
+   ]
+  },
+  {
+   "method": "mixed(pay,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,txn,account,account,bool,application,asset)(uint64,address,address,bool,uint64,uint64)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "0x01",
+    "0x03800100"
+   ],
+   "fields": {
+    "Accounts": "$user $other",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$account0",
+     "TypeEnum": "1"
+    },
+    {
+     "Amount": "1",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "mixed(pay,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,uint64,txn,account,account,bool,application,asset)(uint64,address,address,bool,uint64,uint64)",
+   "args": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "0x01",
+    "0x02800100"
+   ],
+   "fields": {
+    "Accounts": "$user $other",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    },
+    {
+     "Amount": "1",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "refs(account,application,asset)(address,uint64,uint64)",
+   "args": [
+    "0x01",
+    "0x01",
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c753333333333333333333333333333333333333333333333333333333333333333000000000a990001000000000a55e701"
+   ]
+  },
+  {
+   "method": "refs(account,application,asset)(address,uint64,uint64)",
+   "args": [
+    "0x00",
+    "0x00",
+    "0x00"
+   ],
+   "fields": {
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000a990000000000000a55e701"
+   ]
+  },
+  {
+   "method": "refs(account,application,asset)(address,uint64,uint64)",
+   "args": [
+    "0x02",
+    "0x00",
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "method": "refs(account,application,asset)(address,uint64,uint64)",
+   "args": [
+    "0x01",
+    "0x01",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "method": "onPay(pay)uint64",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000009"
+   ]
+  },
+  {
+   "method": "onPay(pay)uint64",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "onPay(pay)uint64",
+   "outcome": "fail"
+  },
+  {
+   "method": "onAxfer(axfer)uint64",
+   "group": [
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000003"
+   ]
+  },
+  {
+   "method": "onAxfer(axfer)uint64",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "onAppl(appl)uint64",
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x01",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000002"
+   ]
+  },
+  {
+   "method": "onAppl(appl)uint64",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "onAcfg(acfg)uint64",
+   "group": [
+    {
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000005"
+   ]
+  },
+  {
+   "method": "onAcfg(acfg)uint64",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "onKeyreg(keyreg)bool",
+   "group": [
+    {
+     "TypeEnum": "2"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "onKeyreg(keyreg)bool",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetFreeze": "$user",
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "onAfrz(afrz)bool",
+   "group": [
+    {
+     "FreezeAsset": "$asset3",
+     "FreezeAssetAccount": "$user",
+     "FreezeAssetFrozen": "1",
+     "TypeEnum": "5"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "onAfrz(afrz)bool",
+   "group": [
+    {
+     "Amount": "9",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "shapes(bool[9],(string,bool)[],uint16[3][2],string[],byte[4],address,uint512)(bool[],uint64,string,uint16,byte[4],address,uint512)",
+   "args": [
+    "[true, false, true, false, true, false, true, false, true]",
+    "[[\"a\", true], [\"bc\", false]]",
+    "[[1, 2, 3], [4, 5, 6]]",
+    "[\"x\", \"yz\"]",
+    "[1, 2, 3, 4]",
+    "\"$other\"",
+    "6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042049"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75007200000000000000020076000601020304333333333333333333333333333333333333333333333333333333333333333380000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000955000003626378"
+   ]
+  },
+  {
+   "method": "shapes(bool[9],(string,bool)[],uint16[3][2],string[],byte[4],address,uint512)(bool[],uint64,string,uint16,byte[4],address,uint512)",
+   "args": [
+    "[true, true, true, true, true, true, true, true, true]",
+    "[[\"a\", true]]",
+    "[[1, 2, 3], [4, 5, 6]]",
+    "[\"x\"]",
+    "[1, 2, 3, 4]",
+    "\"$user\"",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "shapes(bool[9],(string,bool)[],uint16[3][2],string[],byte[4],address,uint512)(bool[],uint64,string,uint16,byte[4],address,uint512)",
+   "args": [
+    "0xffc0",
+    "[[\"a\", true], [\"b\", true]]",
+    "[[1, 2, 3], [4, 5, 6]]",
+    "[\"x\"]",
+    "[1, 2, 3, 4]",
+    "\"$user\"",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "shapes(bool[9],(string,bool)[],uint16[3][2],string[],byte[4],address,uint512)(bool[],uint64,string,uint16,byte[4],address,uint512)",
+   "args": [
+    "[true, true, true, true, true, true, true, true, true]",
+    "0x000200050009000380000161",
+    "[[1, 2, 3], [4, 5, 6]]",
+    "[\"x\"]",
+    "[1, 2, 3, 4]",
+    "\"$user\"",
+    "0"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "args": [
+    "0x01020304"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "OptIn",
+   "method": "onPay(pay)uint64",
+   "outcome": "fail"
+  }
+ ]
+}

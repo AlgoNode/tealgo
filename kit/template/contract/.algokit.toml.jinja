@@ -1,0 +1,22 @@
+# Project file of tealgokit and AlgoKit.
+[algokit]
+min_version = "v2.0.0"
+
+[project]
+type = "contract"
+name = {{ project_name | tojson }}
+artifacts = "artifacts"
+
+# AVM 13 is what MainNet and TestNet run. The tests use it too.
+[project.run]
+build = { commands = ["tealgokit compile --strict --target-avm-version 13"], description = "Build the contracts, unless vet has a finding" }
+vet = { commands = ["tealgokit vet --target-avm-version 13"], description = "Look for common mistakes" }
+test = { commands = ["go test ./..."], description = "Test the contracts on a private node" }
+
+# tealgokit project deploy NETWORK, or the same with algokit. See README.md.
+[project.deploy]
+command = "tealgokit project deploy --"
+environment_secrets = ["DEPLOYER_MNEMONIC"]
+
+[project.deploy.localnet]
+environment_secrets = []

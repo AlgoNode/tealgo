@@ -1,0 +1,16 @@
+# Project file of tealgokit and AlgoKit. The type frontend lets project link
+# put clients here.
+[algokit]
+min_version = "v2.0.0"
+
+[project]
+type = "frontend"
+name = {{ project_name | tojson }}
+artifacts = "clients"
+
+[package_manager]
+python = "uv"
+
+[project.run]
+build = { commands = ["tealgokit project link --all --language python"], description = "Generate the clients from the builds of the contracts" }
+test = { commands = ["uv run pytest"], description = "Test the client on LocalNet, or on the node that ALGOD_SERVER names" }

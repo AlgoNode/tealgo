@@ -1,0 +1,44 @@
+# {{ project_name }}
+
+A smart contract for Algorand in [TealGo](https://github.com/AlgoNode/tealgo), the typed language with the syntax of Go. It starts as a savings contract: anyone can pay in, and take out what is theirs.
+
+| Path | Contents |
+|---|---|
+| `testdata/savings.go` | The contract. Contracts stay below `testdata`, where Go does not try to compile them |
+| `savings_test.go` | Its test on a private node |
+| `artifacts/` | The build: programs, listing, interface and costs. Not in Git |
+| `AGENTS.md`, `CLAUDE.md` | What Claude Code and Codex need to know |
+| `.claude/settings.local.json` | Lets Claude Code read your clone of TealGo without asking, nothing else. Not in Git |
+| `.algokit.toml` | The commands below. They work with `algokit` too |
+
+## Commands
+
+```sh
+tealgokit project bootstrap all    # once: Go modules, and a node for the tests, about 200 MB
+tealgokit project run build        # writes artifacts/testdata/savings
+tealgokit project run vet          # prints nothing if it finds nothing
+tealgokit project run test
+```
+
+You need Go 1.27 and [TealGo](https://github.com/AlgoNode/tealgo#install). There is no release of it yet, so `go.mod` has the path of your clone in its last lines. Another developer changes it with `go mod edit -replace`, as the workflow in `.github` does.
+
+In VS Code install the two recommended extensions, and the language server `tealgo-lsp` from the clone.
+
+## Deployment
+
+```sh
+tealgokit localnet start --avm 13
+tealgokit project deploy localnet
+tealgokit project deploy testnet --dry-run    # shows what would happen and sends nothing
+```
+
+The first call creates the application. Later calls leave it as it is, or stop and say what to do if the program changed. On TestNet and MainNet you are asked for the 25 words of the account that deploys. Always use the same account, since it finds its application by the name. Put its address into `.env.testnet` or `.env.mainnet` as `DEPLOYER_SENDER=...`, and no other key is taken. Never write the words into a file that you commit. The settings are in `[project.deploy]` of `.algokit.toml`, see `docs/KIT.md` in the clone.
+
+This calls the contract as the account that deployed it. The first line pays in 5 Algos, the second one shows all methods. An account on Algorand has to keep 0.1 Algo, also that of the application, so the very first deposit counts for 0.1 Algo less, unless somebody pays that to the application before. Each first deposit of an account also pays 0.0189 Algo for its box, and gets it back with the last withdrawal:
+
+```sh
+tealgokit project call deposit --pay 5
+tealgokit project call
+```
+
+The build is for AVM 13, which MainNet and TestNet run. Nobody has audited the compiler or this contract. Have it reviewed before it holds money.

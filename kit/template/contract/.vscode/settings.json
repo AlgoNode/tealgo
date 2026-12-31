@@ -1,0 +1,8 @@
+{
+  "glspc.server.command": "tealgo-lsp",
+  "glspc.server.languageId": ["go"],
+  "glspc.server.initializationOptions": {"avm": 13, "templates": {}},
+  "[go]": {
+    "editor.formatOnSave": true
+  }
+}

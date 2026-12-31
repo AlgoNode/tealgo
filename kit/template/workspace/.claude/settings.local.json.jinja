@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "allow": [{% if tealgo_path | regex_search('^/') %}{{ ("Read(/" ~ tealgo_path ~ "/**)") | tojson }}{% endif %}]
+  }
+}

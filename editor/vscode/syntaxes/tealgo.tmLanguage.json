@@ -1,0 +1,5 @@
+{
+  "name": "TealGo",
+  "scopeName": "source.tealgo",
+  "patterns": [{ "include": "source.go" }]
+}

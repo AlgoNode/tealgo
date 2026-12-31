@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**", "!dist", "!src/clients", "!node_modules", "!*.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "javascript": { "formatter": { "semicolons": "asNeeded", "quoteStyle": "single" } }
+}

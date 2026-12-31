@@ -1,0 +1,192 @@
+=== 2:1: no program version, start the file with #pragma version 13 or 14
+// a comment
+int 1
+=== 1:1: no program version, start the file with #pragma version 13 or 14
+// only a comment
+=== 1:17: program version 12 is not supported, only 13 and 14 are
+#pragma version 12
+int 1
+=== 1:17: program version 15 is not supported, only 13 and 14 are
+#pragma version 15
+int 1
+=== 1:17: program version: "new" is not a number
+#pragma version new
+=== 3:17: the version must come before the first instruction
+#pragma version 14
+int 1
+#pragma version 14
+=== 2:17: the version was 14 before
+#pragma version 14
+#pragma version 13
+=== 2:20: #pragma takes a name and one value
+#pragma version 14
+#pragma version 14 14
+=== 2:9: unknown pragma optimize
+#pragma version 14
+#pragma optimize true
+=== 2:19: #pragma typetrack takes true or false
+#pragma version 14
+#pragma typetrack yes
+=== 2:1: unknown directive #include
+#pragma version 14
+#include "other.teal"
+=== 2:1: #define takes a name and its text
+#pragma version 14
+#define one
+=== 2:9: int has a meaning in TEAL and cannot name a macro
+#pragma version 14
+#define int 1
+=== 1:9: Sender has a meaning in TEAL and cannot name a macro
+#define Sender 1
+#pragma version 14
+=== 2:9: a macro name cannot start like a number
+#pragma version 14
+#define -1 int 1
+=== 2:9: a macro name cannot have '.'
+#pragma version 14
+#define a.b int 1
+=== 3:9: macro two contains itself
+#pragma version 14
+#define one two
+#define two int 1 ; one
+=== 3:9: loop is a label already
+#pragma version 14
+loop:
+#define loop int 1
+=== 3:1: label one has the name of a macro
+#pragma version 14
+#define one int 1
+one:
+=== 3:1: label a is there already
+#pragma version 14
+a:
+a:
+=== 2:3: no label nowhere
+#pragma version 14
+b nowhere
+=== 2:8: b a jumps to itself
+#pragma version 14
+  a: b a
+=== 2:1: version 14 has no instruction nop
+#pragma version 14
+nop
+=== 2:1: version 13 has no instruction poseidon3
+#pragma version 13
+poseidon3
+=== 2:4: version 14 has no instruction b:
+#pragma version 14
+a: b:
+=== 2:1: int takes one number, not 0 words
+#pragma version 14
+int
+=== 2:1: int takes one number, not 2 words
+#pragma version 14
+int 1 2
+=== 2:5: "-1" is not a number
+#pragma version 14
+int -1
+=== 2:5: 18446744073709551616 does not fit 64 bits
+#pragma version 14
+int 18446744073709551616
+=== 2:1: byte takes one constant, not 0 words
+#pragma version 14
+byte
+=== 2:6: "open is not a complete string
+#pragma version 14
+byte "open
+=== 2:6: unknown escape \q
+#pragma version 14
+byte "\q"
+=== 2:6: \x needs two hex digits
+#pragma version 14
+byte "\x1"
+=== 2:6: 0xabc: encoding/hex: odd length hex string
+#pragma version 14
+byte 0xabc
+=== 2:6: base64: illegal base64 data at input byte 0
+#pragma version 14
+byte base64 ***
+=== 2:6: b32 needs a value
+#pragma version 14
+byte b32
+=== 2:6: b64(AA== must end with its first closing parenthesis
+#pragma version 14
+byte b64(AA==
+=== 2:6: plain is not a byte constant
+#pragma version 14
+byte plain
+=== 2:6: ABC is not an address
+#pragma version 14
+addr ABC
+=== 2:6: the checksum of 7777777777777777777777777777777777777777777777777774MSJUVA is wrong
+#pragma version 14
+addr 7777777777777777777777777777777777777777777777777774MSJUVA
+=== 2:8: add()void is not a complete string
+#pragma version 14
+method add()void
+=== 2:5: txn has no field Nothing
+#pragma version 14
+txn Nothing
+=== 2:1: gtxn takes another number of immediates, not 1 words
+#pragma version 14
+gtxn 0
+=== 2:6: 256 is more than 255
+#pragma version 14
+gtxn 256 Fee
+=== 4:11: 128 is not a number from -128 to 127
+#pragma version 14
+callsub f; return
+f: proto 0 0
+frame_dig 128
+=== 3:11: substring ends at 1 before its start
+#pragma version 14
+byte "abc"
+substring 2 1
+=== 2:6: the block has no constant 0
+#pragma version 14
+intc 0
+=== 3:1: intcblock after a constant that needs a block of its own
+#pragma version 14
+int 1
+intcblock 1
+=== 3:5: a name cannot be used after an intcblock of the file
+#pragma version 14
+intcblock 1
+int pay
+=== 3:8: the last bytecblock of the file does not have this value
+#pragma version 14
+bytecblock 0x01
+method "a()void"
+=== 3:1: + wants a number as operand 1, got 1 bytes
+#pragma version 14
+byte "a"; int 1
++
+=== 2:8: + needs 2 values on the stack, which has 1
+#pragma version 14
+int 1; +
+=== 3:1: loads wants a number as operand 1, got bytes
+#pragma version 14
+byte "a"; dup; concat
+loads
+=== 2:1: bury 0 always fails
+#pragma version 14
+bury 0
+=== 2:8: proto must follow a label that only callsub reaches
+#pragma version 14
+int 1; proto 0 0
+=== 5:13: the routine has 1 arguments, so there is no -2
+#pragma version 14
+int 1; callsub f; return
+f:
+proto 1 1
+int 1; pop; frame_dig -2
+=== 2:18: bzero wants the number 0 to 4096 as operand 1, got the number 4097
+#pragma version 14
+int 1; int 4097; bzero
+=== 2:5: "a" is not a number
+3:5: "b" is not a number
+4:1: version 14 has no instruction c
+#pragma version 14
+int a
+int b
+c

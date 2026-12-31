@@ -1,0 +1,31 @@
+{
+  "scopeName": "tealgo.directives",
+  "injectionSelector": "L:source.go -comment -string, L:source.tealgo -comment -string",
+  "patterns": [
+    {
+      "name": "meta.directive.tealgo",
+      "begin": "^(//tealgo:)(app|bare|clear|create|implements|lsig|method|package|readonly|router|sign|wire)(?=\\s|$)",
+      "beginCaptures": {
+        "1": { "name": "comment.line.double-slash.tealgo" },
+        "2": { "name": "keyword.control.directive.tealgo" }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "match": "\\b([a-z]+)(=)(\\S+)",
+          "captures": {
+            "1": { "name": "variable.parameter.tealgo" },
+            "2": { "name": "keyword.operator.assignment.tealgo" },
+            "3": { "name": "string.unquoted.tealgo" }
+          }
+        },
+        {
+          "match": "\\b(NoOp|OptIn|CloseOut|ClearState|UpdateApplication|DeleteApplication)\\b",
+          "name": "constant.language.tealgo"
+        },
+        { "match": "[^,\\s]+", "name": "string.unquoted.tealgo" }
+      ]
+    },
+    { "match": "^//tealgo:.*$", "name": "invalid.illegal.directive.tealgo" }
+  ]
+}

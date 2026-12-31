@@ -1,0 +1,146 @@
+{
+ "node": "it creates an application",
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package large creates a contract whose program is longer than one value can\nbe, so it goes in two parts.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "ask",
+    "returns": {
+     "type": "(byte,byte,byte,byte)"
+    }
+   }
+  ],
+  "name": "large",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 2,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "46daab80",
+    "signature": "ask(uint64)(byte,byte,byte,byte)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "ask(uint64)(byte,byte,byte,byte)",
+   "args": [
+    "2563"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c756f746666"
+   ],
+   "sent": [
+    "ApprovalProgram=bytes ClearStateProgram=bytes ExtraProgramPages=2 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x693d62eb ApplicationArgs=0x0000000000000000 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x693d62eb ApplicationArgs=0x0000000000000a03 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "ask(uint64)(byte,byte,byte,byte)",
+   "args": [
+    "2564"
+   ],
+   "outcome": "fail"
+  }
+ ]
+}

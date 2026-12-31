@@ -1,0 +1,14 @@
+tealgo build counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -avm 13 counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -avm 14 counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -O 0 counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -O 1 counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -lookup auto counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -lookup cheap counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -lookup match counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -strict counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build --strict counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -D STEP=2 -D LABEL="x" embedded/counter.go: approval.bin approval.map.json approval.teal clear.bin clear.map.json clear.teal contract.arc56.json manifest.json
+tealgo build -debug counter.go: approval.bin approval.map.json approval.teal approval.tealgo.map clear.bin clear.map.json clear.teal clear.tealgo.map contract.arc56.json manifest.json sources.avm.json
+tealgo build escrow.go: manifest.json program.bin program.map.json program.teal
+tealgo build -debug escrow.go: manifest.json program.bin program.map.json program.teal program.tealgo.map sources.avm.json

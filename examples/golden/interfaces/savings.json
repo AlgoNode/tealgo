@@ -1,0 +1,98 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "deposit",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "amount",
+          "type": "uint64"
+        }
+      ],
+      "name": "withdraw",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "savings",
+  "slots": [
+    {
+      "keyHex": "7361766564",
+      "name": "saved",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "10fe677781628d61e1ccc2f0e5d56a97a828d16190a2c9b43e38b5a7bb8b0fbe",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "saved": {
+          "key": "c2F2ZWQ=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 1
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

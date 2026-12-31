@@ -1,0 +1,39 @@
+# Builds, checks and tests the contracts. No job has a secret or may write.
+name: {{ project_name | tojson }}
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: {{ ("projects/" ~ project_name if use_workspace else ".") | tojson }}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A clone of TealGo, until there is a release. go.mod names the clone of
+      # whoever made the project, so it gets the path of this one.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AlgoNode/tealgo{% if tealgo_commit %}
+          ref: {{ tealgo_commit | tojson }} # that made this project. A later one can want changes{% else %}
+          # This is the newest TealGo. ref: "COMMIT" would keep the one that you test with.{% endif %}
+          path: .tealgo
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: "**/go.sum"
+      - run: |
+          go -C "$GITHUB_WORKSPACE/.tealgo/kit" build -o "$HOME/.local/bin/tealgokit" ./cmd/tealgokit
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          go mod edit -replace "github.com/AlgoNode/tealgo=$GITHUB_WORKSPACE/.tealgo" -replace "github.com/AlgoNode/tealgo/tealtest=$GITHUB_WORKSPACE/.tealgo/tealtest"
+      - run: tealgokit project bootstrap all --ci
+      - run: tealgokit project run build
+      - run: tealgokit project run vet
+      - run: tealgokit project run test

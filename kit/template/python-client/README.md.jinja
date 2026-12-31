@@ -1,0 +1,22 @@
+# {{ project_name }}
+
+A typed client in Python for the contract savings. It needs [uv](https://docs.astral.sh/uv) and a contract project in the same workspace.
+
+| Path | Contents |
+|---|---|
+| `test_savings.py` | Creates the contract, pays in, takes out and tries what must fail |
+| `clients/` | The generated clients. Not in Git |
+
+```sh
+tealgokit project bootstrap all    # once: the packages
+tealgokit project run build        # generates the clients
+tealgokit project run test         # needs LocalNet
+```
+
+Build the contracts first, here and after each change of them. In the directory of the workspace `tealgokit project run build` does both in the right order.
+
+Without settings the test uses LocalNet. `ALGOD_SERVER`, `ALGOD_PORT`, `ALGOD_TOKEN` and `DISPENSER_MNEMONIC` name another network and the account that pays there. Each run gives 4 Algos to new accounts and does not get them back. Never commit a mnemonic. The workflow in `.github` does not run the test, because it has no LocalNet.
+
+## Deployment
+
+`tealgokit project deploy NETWORK` deploys the contract, and `tealgokit project call` calls it without a client, see the README of its project.

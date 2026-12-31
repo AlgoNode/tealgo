@@ -1,0 +1,138 @@
+# A private Algorand network. tealgokit writes this file and .env beside it.
+# For a network started with --name you can change both, tealgokit then keeps
+# this file. The images are named here and nowhere else.
+#
+# algod is the commit whose prices the compiler was compared with. The release
+# 5.1.2 runs AVM 14 too, but with older prices for hashes and signatures.
+services:
+  algod:
+    image: algorand/algod:ea4fb39a870de590de6a06064944d6fdb0a04f05@sha256:fe81a986bf357d42e253de517f9961625986f139cc5f8b18ce57bc7cb6e662c7
+    container_name: ${COMPOSE_PROJECT_NAME}_algod
+    # goal ends the process whose number an earlier start left in a file. After a
+    # stop that number belongs to another one here, often to this script itself.
+    command: sh -c "rm -f /algod/*/algod.pid /algod/*/kmd-*/kmd.pid && exec /node/run/run.sh"
+    init: true
+    mem_limit: 1g
+    labels:
+      tealgokit.localnet: ${COMPOSE_PROJECT_NAME}
+    ports:
+      - 127.0.0.1:${TEALGOKIT_ALGOD_PORT}:8080
+      - 127.0.0.1:${TEALGOKIT_KMD_PORT}:7833
+      - 127.0.0.1:${TEALGOKIT_TEALDBG_PORT}:9392
+    environment:
+      START_KMD: 1
+      GOSSIP_PORT: 10000 # the second node reads the blocks from here
+      TOKEN: &token aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      ADMIN_TOKEN: *token
+      KMD_TOKEN: *token
+      GOMEMLIMIT: 400MiB # for each of the two nodes
+    configs:
+      - source: node
+        target: /etc/algorand/config.json
+      - source: network
+        target: /etc/algorand/template.json
+    healthcheck:
+      test: curl -sf localhost:8080/genesis && curl -sf localhost:8081/genesis && curl -sf localhost:7833/versions
+      start_period: 2m
+      start_interval: 200ms
+      interval: 10s
+
+  indexer-db:
+    image: postgres:16.11-alpine@sha256:4327b9fd295502f326f44153a1045a7170ddbfffed1c3829798328556cfd09e2
+    container_name: ${COMPOSE_PROJECT_NAME}_postgres
+    mem_limit: 512m
+    ports:
+      - 127.0.0.1:${TEALGOKIT_POSTGRES_PORT}:5432
+    environment:
+      POSTGRES_USER: algorand
+      POSTGRES_PASSWORD: algorand
+      POSTGRES_DB: indexerdb
+    healthcheck:
+      test: pg_isready -h localhost -U algorand -d indexerdb
+      start_period: 2m
+      start_interval: 200ms
+      interval: 10s
+
+  conduit:
+    image: algorandfoundation/conduit-localnet:1.2.0@sha256:0547b7d7195553414240f31078b921b5fcc287e1f564647e19de80cce054a67a
+    container_name: ${COMPOSE_PROJECT_NAME}_conduit
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on:
+      algod: {condition: service_healthy}
+      indexer-db: {condition: service_healthy}
+    configs:
+      - source: conduit
+        target: /etc/algorand/conduit.yml
+        mode: 0644 # the image copies it with its mode and overwrites the copy at a restart
+
+  indexer:
+    image: algorand/indexer:3.12.0@sha256:4a9516e57eac33e12502b4bcb0d4c2cdbb62ae8e7fa7f64531f058edd7ac366d
+    container_name: ${COMPOSE_PROJECT_NAME}_indexer
+    mem_limit: 256m
+    restart: unless-stopped
+    depends_on: [conduit]
+    ports:
+      - 127.0.0.1:${TEALGOKIT_INDEXER_PORT}:8980
+    command: daemon --enable-all-parameters
+    environment:
+      INDEXER_POSTGRES_CONNECTION_STRING: host=indexer-db user=algorand password=algorand dbname=indexerdb sslmode=disable
+
+configs:
+  node:
+    content: |
+      {
+        "Archival": true,
+        "DNSBootstrapID": "",
+        "EnableDeveloperAPI": true,
+        "EnablePrivateNetworkAccessHeader": true
+      }
+
+  # The image fills in NUM_ROUNDS. Conduit reads from a second node that follows
+  # the first one, because only such a node hands out the changes of a block. In
+  # developer mode a block has no votes, so the second node must not check them:
+  # that is CatchupBlockValidateMode 3.
+  network:
+    content: |
+      {
+        "Genesis": {
+          "NetworkName": "tealgokit",
+          "ConsensusProtocol": "${TEALGOKIT_CONSENSUS}",
+          "DevMode": ${TEALGOKIT_DEV_MODE},
+          "RewardsPoolBalance": 0,
+          "LastPartKeyRound": NUM_ROUNDS,
+          "Wallets": [
+            {"Name": "Wallet1", "Stake": 40, "Online": true},
+            {"Name": "Wallet2", "Stake": 40, "Online": true},
+            {"Name": "Wallet3", "Stake": 20, "Online": true}
+          ]
+        },
+        "Nodes": [
+          {
+            "Name": "data",
+            "IsRelay": true,
+            "Wallets": [{"Name": "Wallet1"}, {"Name": "Wallet2"}, {"Name": "Wallet3"}]
+          },
+          {
+            "Name": "follower",
+            "ConfigJSONOverride": "{\"EndpointAddress\": \"0.0.0.0:8081\", \"EnableFollowMode\": true, \"MaxAcctLookback\": 64, \"CatchupBlockValidateMode\": 3}"
+          }
+        ]
+      }
+
+  conduit:
+    content: |
+      log-level: INFO
+      hide-banner: true
+      retry-count: 10
+      retry-delay: 5s
+      importer:
+        name: localnet_algod
+        config:
+          lead-node-url: http://algod:8080
+          follower-node-url: http://algod:8081
+          token: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      exporter:
+        name: postgresql
+        config:
+          connection-string: host=indexer-db user=algorand password=algorand dbname=indexerdb

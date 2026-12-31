@@ -1,0 +1,283 @@
+{
+ "node": "it needs a ledger with assets and other applications",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package known asks the ledger by the package of that name.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "header",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool,address,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "funds",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "times",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[5],bool)"
+    }
+   }
+  ],
+  "name": "known",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "message": "no such application",
+    "name": "ErrApp",
+    "package": "tealgo/ledger"
+   }
+  ],
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "e95da85e",
+    "signature": "header()(bool,bool,bool,address,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "75860505",
+    "signature": "funds(address,uint64,uint64)(uint64,bool,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c9f33958",
+    "signature": "times()(uint64[5],bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetTotal": "1000",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "header()(bool,bool,bool,address,uint64)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75e000000000000000000000000000000000000000000000000000000000000000000000000000989680"
+   ]
+  },
+  {
+   "method": "funds(address,uint64,uint64)(uint64,bool,address)",
+   "args": [
+    "\"$other\"",
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000005f45a6000a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ]
+  },
+  {
+   "method": "funds(address,uint64,uint64)(uint64,bool,address)",
+   "args": [
+    "\"$user\"",
+    "$asset1",
+    "$app0"
+   ],
+   "refs": [
+    "asset 173401857",
+    "holding 173401857 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000005e07c70802222222222222222222222222222222222222222222222222222222222222222"
+   ]
+  },
+  {
+   "method": "funds(address,uint64,uint64)(uint64,bool,address)",
+   "args": [
+    "\"$account1\"",
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000970fe000a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ]
+  },
+  {
+   "method": "funds(address,uint64,uint64)(uint64,bool,address)",
+   "args": [
+    "\"$user\"",
+    "$asset1",
+    "999999999"
+   ],
+   "refs": [
+    "app 999999999",
+    "asset 173401857",
+    "holding 173401857 of="
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "times()(uint64[5],bool)",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000003c0000000000000e1000000000000151800000000000093a800000000001e1338080"
+   ]
+  }
+ ]
+}

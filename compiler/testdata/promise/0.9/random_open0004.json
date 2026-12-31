@@ -1,0 +1,209 @@
+{
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [
+    "NoOp"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "v0",
+      "type": "uint64"
+     },
+     {
+      "name": "v1",
+      "type": "uint64"
+     },
+     {
+      "name": "v2",
+      "type": "bool"
+     }
+    ],
+    "name": "run",
+    "returns": {
+     "type": "(uint64,bool)"
+    }
+   }
+  ],
+  "name": "random",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "ff958435",
+    "signature": "run(uint64,uint64,bool)(uint64,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000000",
+    "0x0000027a392cd7e6",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x4a",
+    "0x0000027a392cd7e6",
+    "0xc236198c",
+    "0x0000000000000000",
+    "0x151f7c750000027a392cd7e600"
+   ]
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000fbb354",
+    "0x80"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000002",
+    "0x00000000000027b6",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x4a",
+    "0x00000000000027b6",
+    "0xc236198c",
+    "0x0000000000000002",
+    "0x151f7c7500000000000027b600"
+   ]
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000067",
+    "0x80"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x000000028e216845",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x4a",
+    "0x000000028e216845",
+    "0xc236198c",
+    "0x0000000000000004",
+    "0x151f7c75000000028e21684500"
+   ]
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000005",
+    "0x000000000001d8d1",
+    "0x80"
+   ],
+   "outcome": "fail"
+  }
+ ]
+}

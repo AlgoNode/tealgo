@@ -1,0 +1,306 @@
+{
+ "node": "it runs every action, which the interpreter lacks",
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [
+    "UpdateApplication",
+    "DeleteApplication"
+   ],
+   "create": [
+    "NoOp",
+    "OptIn",
+    "DeleteApplication"
+   ]
+  },
+  "desc": "Package router decides about every call by itself, with failures and an order\nof checks that generated routes do not have.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp",
+      "OptIn",
+      "CloseOut"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "type": "uint64"
+     }
+    ],
+    "name": "add",
+    "returns": {
+     "type": "uint64"
+    }
+   }
+  ],
+  "name": "router",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "total": {
+      "key": "dA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 1
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": [
+    "routes"
+   ]
+  },
+  "clearVersionOnly": true,
+  "extraPages": 0,
+  "format": 1,
+  "interface": "manual",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp",
+     "OptIn",
+     "DeleteApplication"
+    ],
+    "readonly": false,
+    "trailing": false,
+    "unverified": true
+   },
+   {
+    "call": [
+     "NoOp",
+     "OptIn",
+     "CloseOut"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "ff9a73d6",
+    "signature": "add(uint64)uint64",
+    "trailing": false,
+    "unverified": true
+   },
+   {
+    "call": [
+     "UpdateApplication",
+     "DeleteApplication"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false,
+    "unverified": true
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 1
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 1
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "74",
+    "name": "total",
+    "scope": "global",
+    "type": "uint64"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "args": [
+    "0xff9a73d6",
+    "0x05"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000005"
+   ],
+   "state": {
+    "global": {
+     "0x74": "5"
+    }
+   }
+  },
+  {
+   "args": [
+    "0xff9a73d6",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000c"
+   ],
+   "state": {
+    "global": {
+     "0x74": "12"
+    }
+   }
+  },
+  {
+   "action": "OptIn",
+   "args": [
+    "0xff9a73d6",
+    "0x05"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000011"
+   ],
+   "state": {
+    "global": {
+     "0x74": "17"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "action": "CloseOut",
+   "args": [
+    "0xff9a73d6",
+    "0x05"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000016"
+   ],
+   "state": {
+    "global": {
+     "0x74": "22"
+    }
+   }
+  },
+  {
+   "args": [
+    "0x68656c6c6f"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x776f726c64"
+   ]
+  },
+  {
+   "args": [
+    "0x00"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "outcome": "refuse"
+  },
+  {
+   "args": [
+    "0xff9a73d6"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "args": [
+    "0xff9a73d6",
+    "0x05",
+    "0x06"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "UpdateApplication",
+   "args": [
+    "0xff9a73d6",
+    "0x05"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "UpdateApplication",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "UpdateApplication",
+   "outcome": "approve"
+  },
+  {
+   "action": "DeleteApplication",
+   "outcome": "approve",
+   "state": {}
+  },
+  {
+   "action": "create OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x74": "1"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "action": "create",
+   "args": [
+    "0x01"
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "action": "create DeleteApplication",
+   "outcome": "approve"
+  }
+ ]
+}

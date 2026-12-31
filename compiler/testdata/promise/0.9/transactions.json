@@ -1,0 +1,490 @@
+{
+ "node": "it needs a group with every type of transaction",
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package transactions reads the group and the own transaction by the packages\ngroup and tx.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "payment",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,address,address,uint64,uint64,uint64,address,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "i",
+      "type": "uint64"
+     }
+    ],
+    "name": "transfer",
+    "readonly": true,
+    "returns": {
+     "type": "(address,uint64,uint64,address,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp",
+      "OptIn"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     }
+    ],
+    "name": "current",
+    "returns": {
+     "type": "(address,uint64,byte[],byte[],uint64,uint64,address,address,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp",
+      "OptIn",
+      "CloseOut",
+      "DeleteApplication"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     }
+    ],
+    "name": "action",
+    "returns": {
+     "type": "(byte[],uint64,byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "desc": "kinds is behind a transaction of each type.",
+    "name": "kinds",
+    "readonly": true,
+    "returns": {
+     "type": "bool[6]"
+    }
+   }
+  ],
+  "name": "transactions",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 1
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "1c47377c",
+    "signature": "payment(uint64)(uint64,address,address,uint64,uint64,uint64,address,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3c691959",
+    "signature": "transfer(uint64)(address,uint64,uint64,address,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp",
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "0dfb490b",
+    "signature": "current(uint64)(address,uint64,byte[],byte[],uint64,uint64,address,address,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp",
+     "OptIn",
+     "CloseOut",
+     "DeleteApplication"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "276153ad",
+    "signature": "action(byte[])(byte[],uint64,byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "a948779d",
+    "signature": "kinds()bool[6]",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 1
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetFreeze": "$user",
+     "ConfigAssetTotal": "1000",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "payment(uint64)(uint64,address,address,uint64,uint64,uint64,address,address)",
+   "args": [
+    "0"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000001011111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333000000000000000500000000000003e8000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "transfer(uint64)(address,uint64,uint64,address,uint64)",
+   "args": [
+    "0"
+   ],
+   "group": [
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7511111111111111111111111111111111111111111111111111111111111111110000000000000003000000000a55e70100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "transfer(uint64)(address,uint64,uint64,address,uint64)",
+   "args": [
+    "0"
+   ],
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetCloseTo": "$user",
+     "AssetReceiver": "$user",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7511111111111111111111111111111111111111111111111111111111111111110000000000000000000000000a55e70111111111111111111111111111111111111111111111111111111111111111110000000000000000"
+   ]
+  },
+  {
+   "method": "transfer(uint64)(address,uint64,uint64,address,uint64)",
+   "args": [
+    "0"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "transfer(uint64)(address,uint64,uint64,address,uint64)",
+   "args": [
+    "1"
+   ],
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a990000"
+   ]
+  },
+  {
+   "method": "payment(uint64)(uint64,address,address,uint64,uint64,uint64,address,address)",
+   "args": [
+    "20"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "current(uint64)(address,uint64,byte[],byte[],uint64,uint64,address,address,address)",
+   "args": [
+    "5"
+   ],
+   "fields": {
+    "Fee": "7000",
+    "Lease": "0x0909090909090909090909090909090909090909090909090909090909090909",
+    "Note": "0x6e6f7465"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7511111111111111111111111111111111111111111111111111111111111111110000000000001b58009c00a20000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000046e6f746500200909090909090909090909090909090909090909090909090909090909090909"
+   ]
+  },
+  {
+   "action": "OptIn",
+   "method": "current(uint64)(address,uint64,byte[],byte[],uint64,uint64,address,address,address)",
+   "args": [
+    "5"
+   ],
+   "fields": {
+    "Note": "0x02"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75111111111111111111111111111111111111111111111111111111111111111100000000000186a0009c009f0000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200200000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "state": {
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "method": "action(byte[])(byte[],uint64,byte[])",
+   "args": [
+    "hex:62"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c0000000000000002001200044e6f4f700003000162"
+   ]
+  },
+  {
+   "action": "CloseOut",
+   "method": "action(byte[])(byte[],uint64,byte[])",
+   "args": [
+    "hex:62"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c000000000000000200160008436c6f73654f75740003000162"
+   ],
+   "state": {}
+  },
+  {
+   "action": "OptIn",
+   "method": "action(byte[])(byte[],uint64,byte[])",
+   "args": [
+    "hex:62"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c0000000000000002001300054f7074496e0003000162"
+   ],
+   "state": {
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": null
+    }
+   }
+  },
+  {
+   "action": "UpdateApplication",
+   "method": "action(byte[])(byte[],uint64,byte[])",
+   "args": [
+    "hex:62"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "kinds()bool[6]",
+   "group": [
+    {
+     "Amount": "5",
+     "Receiver": "$other",
+     "TypeEnum": "1"
+    },
+    {
+     "TypeEnum": "2"
+    },
+    {
+     "ConfigAssetTotal": "4",
+     "TypeEnum": "3"
+    },
+    {
+     "AssetAmount": "3",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    },
+    {
+     "FreezeAsset": "$asset1",
+     "FreezeAssetAccount": "$user",
+     "FreezeAssetFrozen": "1",
+     "TypeEnum": "5"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75fc"
+   ]
+  },
+  {
+   "action": "DeleteApplication",
+   "method": "action(byte[])(byte[],uint64,byte[])",
+   "args": [
+    "hex:62"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c00000000000000020014000644656c6574650003000162"
+   ],
+   "state": {}
+  }
+ ]
+}

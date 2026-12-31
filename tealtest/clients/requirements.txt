@@ -1,0 +1,2 @@
+algokit-client-generator==2.2.0
+algokit-utils==4.2.3

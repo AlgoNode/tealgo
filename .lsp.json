@@ -1,0 +1,8 @@
+{
+  "tealgo": {
+    "command": "tealgo-lsp",
+    "extensionToLanguage": {
+      ".go": "go"
+    }
+  }
+}

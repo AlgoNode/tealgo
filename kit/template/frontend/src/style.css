@@ -1,0 +1,13 @@
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+main {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+output {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

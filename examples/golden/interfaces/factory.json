@@ -1,0 +1,102 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "start",
+          "type": "uint64"
+        }
+      ],
+      "name": "spawn",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        },
+        {
+          "name": "expected",
+          "type": "uint64"
+        }
+      ],
+      "name": "next",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "factory",
+  "slots": [
+    {
+      "keyHex": "6c617374",
+      "name": "last",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "4e884807f634686cf4badc44c40cb58670c15ba18779a2864588ab917d43008c",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "last": {
+          "key": "bGFzdA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 1
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

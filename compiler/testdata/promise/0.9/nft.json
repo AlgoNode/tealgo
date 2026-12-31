@@ -1,0 +1,820 @@
+{
+ "node": "it needs a second account that calls",
+ "interface": {
+  "arcs": [
+   22,
+   28,
+   72,
+   73
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package nft has the methods and events of the standards for tokens in a\ncontract, with one token. Only the interface is of interest here.",
+  "events": [
+   {
+    "args": [
+     {
+      "name": "Owner",
+      "type": "address"
+     },
+     {
+      "name": "Approved",
+      "type": "address"
+     },
+     {
+      "name": "TokenId",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_Approval"
+   },
+   {
+    "args": [
+     {
+      "name": "Owner",
+      "type": "address"
+     },
+     {
+      "name": "Operator",
+      "type": "address"
+     },
+     {
+      "name": "Approved",
+      "type": "bool"
+     }
+    ],
+    "name": "arc72_ApprovalForAll"
+   },
+   {
+    "args": [
+     {
+      "name": "From",
+      "type": "address"
+     },
+     {
+      "name": "To",
+      "type": "address"
+     },
+     {
+      "name": "TokenId",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_Transfer"
+   }
+  ],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_ownerOf",
+    "readonly": true,
+    "returns": {
+     "type": "address"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "from",
+      "type": "address"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "From",
+        "type": "address"
+       },
+       {
+        "name": "To",
+        "type": "address"
+       },
+       {
+        "name": "TokenId",
+        "type": "uint256"
+       }
+      ],
+      "name": "arc72_Transfer"
+     }
+    ],
+    "name": "arc72_transferFrom",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_tokenURI",
+    "readonly": true,
+    "returns": {
+     "type": "byte[256]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "Owner",
+        "type": "address"
+       },
+       {
+        "name": "Approved",
+        "type": "address"
+       },
+       {
+        "name": "TokenId",
+        "type": "uint256"
+       }
+      ],
+      "name": "arc72_Approval"
+     }
+    ],
+    "name": "arc72_approve",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "operator",
+      "type": "address"
+     },
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "Owner",
+        "type": "address"
+       },
+       {
+        "name": "Operator",
+        "type": "address"
+       },
+       {
+        "name": "Approved",
+        "type": "bool"
+       }
+      ],
+      "name": "arc72_ApprovalForAll"
+     }
+    ],
+    "name": "arc72_setApprovalForAll",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "tokenId",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_getApproved",
+    "readonly": true,
+    "returns": {
+     "type": "address"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "operator",
+      "type": "address"
+     }
+    ],
+    "name": "arc72_isApprovedForAll",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "arc72_balanceOf",
+    "readonly": true,
+    "returns": {
+     "type": "uint256"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "arc72_totalSupply",
+    "readonly": true,
+    "returns": {
+     "type": "uint256"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "index",
+      "type": "uint256"
+     }
+    ],
+    "name": "arc72_tokenByIndex",
+    "readonly": true,
+    "returns": {
+     "type": "uint256"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "byte[4]"
+     }
+    ],
+    "name": "supportsInterface",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   }
+  ],
+  "name": "nft",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "approved": {
+      "key": "YQ==",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "owner": {
+      "key": "bw==",
+      "keyType": "AVMString",
+      "valueType": "address"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {
+     "operators": {
+      "keyType": "byte[32]",
+      "prefix": "cA==",
+      "valueType": "bool"
+     }
+    },
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 2,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "events": [
+   {
+    "selector": "85a2e6e0",
+    "signature": "arc72_Approval(address,address,uint256)"
+   },
+   {
+    "selector": "4c4debab",
+    "signature": "arc72_ApprovalForAll(address,address,bool)"
+   },
+   {
+    "selector": "d808d4f4",
+    "signature": "arc72_Transfer(address,address,uint256)"
+   }
+  ],
+  "extraPages": 2,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "79096a14",
+    "signature": "arc72_ownerOf(uint256)address",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "f2f194a0",
+    "signature": "arc72_transferFrom(address,address,uint256)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c3c1fc00",
+    "signature": "arc72_tokenURI(uint256)byte[256]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b4edba4e",
+    "signature": "arc72_approve(address,uint256)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "7134395f",
+    "signature": "arc72_setApprovalForAll(address,bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "948aa4f1",
+    "signature": "arc72_getApproved(uint256)address",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "217adc3d",
+    "signature": "arc72_isApprovedForAll(address,address)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "ac319124",
+    "signature": "arc72_balanceOf(address)uint256",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "64d72a7a",
+    "signature": "arc72_totalSupply()uint256",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "6d9bfd27",
+    "signature": "arc72_tokenByIndex(uint256)uint256",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "4e22a3ba",
+    "signature": "supportsInterface(byte[4])bool",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 2,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 2,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6f",
+    "name": "owner",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "61",
+    "name": "approved",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "70",
+    "keyType": "[32]byte",
+    "name": "operators",
+    "scope": "box",
+    "type": "bool"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "method": "arc72_ownerOf(uint256)address",
+   "args": [
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111"
+   ]
+  },
+  {
+   "method": "arc72_ownerOf(uint256)address",
+   "args": [
+    "2"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "arc72_balanceOf(address)uint256",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000001"
+   ]
+  },
+  {
+   "method": "arc72_balanceOf(address)uint256",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "arc72_totalSupply()uint256",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000001"
+   ]
+  },
+  {
+   "method": "arc72_tokenByIndex(uint256)uint256",
+   "args": [
+    "0"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000000000000000000000000000000000000000000000000001"
+   ]
+  },
+  {
+   "method": "arc72_tokenByIndex(uint256)uint256",
+   "args": [
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "arc72_tokenURI(uint256)byte[256]",
+   "args": [
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7568747470733a2f2f6578616d706c652e6f72672f3100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "arc72_approve(address,uint256)void",
+   "args": [
+    "\"$other\"",
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x85a2e6e0111111111111111111111111111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333330000000000000000000000000000000000000000000000000000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x61": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "method": "arc72_getApproved(uint256)address",
+   "args": [
+    "1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c753333333333333333333333333333333333333333333333333333333333333333"
+   ]
+  },
+  {
+   "method": "arc72_approve(address,uint256)void",
+   "args": [
+    "\"$other\"",
+    "2"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "arc72_setApprovalForAll(address,bool)void",
+   "args": [
+    "\"$other\"",
+    "true"
+   ],
+   "refs": [
+    "box 177799168 name=0x70b0dcb09af5496e779e60b21109a718475091191efc7a8638b01d51c622fc9128",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x4c4debab1111111111111111111111111111111111111111111111111111111111111111333333333333333333333333333333333333333333333333333333333333333380"
+   ],
+   "state": {
+    "global": {
+     "0x61": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x70b0dcb09af5496e779e60b21109a718475091191efc7a8638b01d51c622fc9128": "0x80"
+    }
+   }
+  },
+  {
+   "method": "arc72_isApprovedForAll(address,address)bool",
+   "args": [
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x70b0dcb09af5496e779e60b21109a718475091191efc7a8638b01d51c622fc9128"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "arc72_isApprovedForAll(address,address)bool",
+   "args": [
+    "\"$other\"",
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x70244e187d66340d964785a7b4605977097042509b4004101ecbab99971e8d02cd"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "arc72_transferFrom(address,address,uint256)void",
+   "args": [
+    "\"$user\"",
+    "\"$other\"",
+    "1"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0xd808d4f4111111111111111111111111111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333330000000000000000000000000000000000000000000000000000000000000001"
+   ],
+   "state": {
+    "global": {
+     "0x6f": "0x3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "boxes": {
+     "0x70b0dcb09af5496e779e60b21109a718475091191efc7a8638b01d51c622fc9128": "0x80"
+    }
+   }
+  },
+  {
+   "method": "arc72_transferFrom(address,address,uint256)void",
+   "args": [
+    "\"$user\"",
+    "\"$other\"",
+    "1"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "supportsInterface(byte[4])bool",
+   "args": [
+    "0x4e22a3ba"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "supportsInterface(byte[4])bool",
+   "args": [
+    "0x53f02a40"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "supportsInterface(byte[4])bool",
+   "args": [
+    "0xffffffff"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+/artifacts/
+/.tealgo/
+.env
+.env.*
+!.env.template
+.claude/settings.local.json

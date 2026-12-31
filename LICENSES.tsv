@@ -1,0 +1,359 @@
+# The license of every file and of every linked Go module: pattern, license,
+# file with its text. A star stays within one directory.
+LICENSES.tsv	MIT	LICENSE
+README.md	MIT	LICENSE
+AGENTS.md	MIT	LICENSE
+skills/tealgo/SKILL.md	MIT	LICENSE
+.claude-plugin/plugin.json	MIT	LICENSE
+.claude-plugin/marketplace.json	MIT	LICENSE
+.lsp.json	MIT	LICENSE
+skills/tealgo/references/*.md	MIT	LICENSE
+licenses_test.go	MIT	LICENSE
+.gitignore	MIT	LICENSE
+.gitattributes	MIT	LICENSE
+CHANGELOG.md	MIT	LICENSE
+CONTRIBUTING.md	MIT	LICENSE
+SECURITY.md	MIT	LICENSE
+check.sh	MIT	LICENSE
+copier.yaml	MIT	LICENSE
+release/archive.sh	MIT	LICENSE
+.github/workflows/ci.yml	MIT	LICENSE
+LICENSE	MIT	LICENSE
+go.mod	MIT	LICENSE
+go.sum	MIT	LICENSE
+cmd/tealgo/*	MIT	LICENSE
+cmd/tealgo-lsp/*	MIT	LICENSE
+algopy/*.go	MIT	LICENSE
+algopy/go.*	MIT	LICENSE
+algopy/check/*	MIT	LICENSE
+algopy/check/decl/*	MIT	LICENSE
+algopy/lower/*	MIT	LICENSE
+algopy/syntax/*	MIT	LICENSE
+algopy/tealgo-py/*	MIT	LICENSE
+algopy/testdata/*	MIT	LICENSE
+algopy/testdata/shared/*	MIT	LICENSE
+algopy/testdata/shared/deep/*	MIT	LICENSE
+kit/*	MIT	LICENSE
+kit/cmd/tealgokit/*	MIT	LICENSE
+kit/cmd/tealgokit/testdata/*	MIT	LICENSE
+kit/cmd/tealgokit/testdata/clients/*	MIT	LICENSE
+kit/internal/*/*	MIT	LICENSE
+kit/internal/deploy/deploytest/*	MIT	LICENSE
+kit/internal/keys/keystest/*	MIT	LICENSE
+editor/vscode/*	MIT	LICENSE
+editor/vscode/src/*	MIT	LICENSE
+editor/vscode/syntaxes/*	MIT	LICENSE
+editor/vscode/test/*	MIT	LICENSE
+editor/vscode/test/editor/*	MIT	LICENSE
+kit/template/*	MIT	LICENSE
+kit/template/*/*	MIT	LICENSE
+kit/template/*/*/*	MIT	LICENSE
+kit/template/*/.github/workflows/*	MIT	LICENSE
+fill/*	MIT	LICENSE
+internal/account/*	MIT	LICENSE
+internal/cli/*	MIT	LICENSE
+internal/fix/*	MIT	LICENSE
+internal/get/*	MIT	LICENSE
+internal/get/gettest/*	MIT	LICENSE
+internal/laters/*	MIT	LICENSE
+internal/nofallback/*	MIT	LICENSE
+compiler/*.go	MIT	LICENSE
+compiler/*/*	MIT	LICENSE
+compiler/*/gen/*	MIT	LICENSE
+compiler/*/testdata/*	MIT	LICENSE
+compiler/testdata/*/*	MIT	LICENSE
+compiler/testdata/promise/*/*	MIT	LICENSE
+compiler/testdata/promise/*/*/*	MIT	LICENSE
+compiler/testdata/promise/*/*/*/*	MIT	LICENSE
+compiler/testdata/promise/*/*/*/*/*/*	MIT	LICENSE
+compiler/testdata/promise/*/*/*/*/*/*/*	MIT	LICENSE
+stdlib/embed.go	MIT	LICENSE
+stdlib/LICENSE	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/node_mutants.sh	MIT	LICENSE
+stdlib/broken.sh	MIT	LICENSE
+stdlib/mutants.sh	MIT	LICENSE
+stdlib/_src/access.go	MIT	LICENSE
+stdlib/_src/arc200.go	MIT	LICENSE
+stdlib/_src/arcs.go	MIT	LICENSE
+stdlib/_src/bin.go	MIT	LICENSE
+stdlib/_src/closing.go	MIT	LICENSE
+stdlib/_src/fixed.go	MIT	LICENSE
+stdlib/_src/guard.go	MIT	LICENSE
+stdlib/_src/ledger.go	MIT	LICENSE
+stdlib/_src/lsig.go	MIT	LICENSE
+stdlib/_src/math.go	MIT	LICENSE
+stdlib/_src/smartasa.go	MIT	LICENSE
+stdlib/_src/smartasaclient.go	MIT	LICENSE
+stdlib/_src/send.go	MIT	LICENSE
+stdlib/_src/accounts.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/asa.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/bits.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/crypto.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/globals.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/group.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/scratch.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/_src/tx.go	MIT, Algorand Foundation	stdlib/LICENSE
+stdlib/testdata/constants.go	MIT	LICENSE
+stdlib/testdata/exercise.go	MIT	LICENSE
+stdlib/testdata/shared.go	MIT	LICENSE
+stdlib/testdata/signature.go	MIT	LICENSE
+stdlib/testdata/signer.go	MIT	LICENSE
+stdlib/testdata/smartasa.go	MIT	LICENSE
+stdlib/testdata/smartvault.go	MIT	LICENSE
+stdlib/testdata/till.go	MIT	LICENSE
+stdlib/testdata/token.go	MIT	LICENSE
+stdlib/testdata/wallet.go	MIT	LICENSE
+tealtest/*	MIT	LICENSE
+tealtest/devnode/*	MIT	LICENSE
+tealtest/devnode/devnodetest/*	MIT	LICENSE
+tealtest/testdata/*	MIT	LICENSE
+starter/*	MIT	LICENSE
+starter/testdata/*	MIT	LICENSE
+tealtest/clients/bun.lock	MIT	LICENSE
+tealtest/clients/fill.ts	MIT	LICENSE
+tealtest/clients/package.json	MIT	LICENSE
+tealtest/clients/requirements.txt	MIT	LICENSE
+tealtest/clients/stations.py	MIT	LICENSE
+tealtest/clients/stations.ts	MIT	LICENSE
+docs/embed.go	MIT	LICENSE
+docs/playground/*.go	MIT	LICENSE
+docs/playground/index.html	MIT	LICENSE
+docs/playground/style.css	MIT	LICENSE
+docs/playground/theme.css	MIT	LICENSE
+docs/playground/theme.html	MIT	LICENSE
+docs/playground/theme.js	MIT	LICENSE
+docs/playground/app.js	MIT	LICENSE
+docs/playground/worker.js	MIT	LICENSE
+docs/ASSEMBLER.md	MIT	LICENSE
+docs/AVM14.md	MIT	LICENSE
+docs/BUILD.md	MIT	LICENSE
+docs/ACCESS-LISTS.md	MIT	LICENSE
+docs/CLIENTS.md	MIT	LICENSE
+docs/EDITOR.md	MIT	LICENSE
+docs/GUIDE.md	MIT	LICENSE
+docs/INTRINSICS.md	MIT	LICENSE
+docs/ALGOKIT.md	MIT	LICENSE
+docs/KIT.md	MIT	LICENSE
+docs/PYTHON.md	MIT	LICENSE
+docs/LEDGER.md	MIT	LICENSE
+docs/STDLIB.md	MIT	LICENSE
+docs/TealGo.md	MIT	LICENSE
+docs/VET.md	MIT	LICENSE
+docs/examples/testdata/oracle.go	MIT	LICENSE
+examples/testdata/depositaddress.go	MIT	LICENSE
+examples/testdata/exchange.go	MIT	LICENSE
+examples/testdata/labels.go	MIT	LICENSE
+examples/testdata/pledges.go	MIT	LICENSE
+examples/testdata/stations.go	MIT	LICENSE
+examples/testdata/subscription.go	MIT	LICENSE
+examples/golden/README.md	MIT	LICENSE
+examples/golden/files.go	MIT	LICENSE
+examples/golden/compatibility_test.go	MIT	LICENSE
+examples/golden/interfaces/*.json	MIT	LICENSE
+examples/golden/profile.tsv	MIT	LICENSE
+examples/golden/testdata/beginner/*.go	MIT	LICENSE
+examples/golden/testdata/intermediate/*.go	MIT	LICENSE
+examples/golden/testdata/advanced/*.go	MIT	LICENSE
+tealtest/golden/*.go	MIT	LICENSE
+m0/ledger_test.go	MIT	LICENSE
+m0/matrix_test.go	MIT	LICENSE
+m1/arrays_test.go	MIT	LICENSE
+m1/boxes_test.go	MIT	LICENSE
+m1/budget_test.go	MIT	LICENSE
+m1/codec_test.go	MIT	LICENSE
+m1/conformance_test.go	MIT	LICENSE
+m1/context_test.go	MIT	LICENSE
+m1/curves_test.go	MIT	LICENSE
+m1/declarations_test.go	MIT	LICENSE
+m1/encoder_test.go	MIT	LICENSE
+m1/examples_test.go	MIT	LICENSE
+m1/factory_test.go	MIT	LICENSE
+m1/fields_test.go	MIT	LICENSE
+m1/fixtures_test.go	MIT	LICENSE
+m1/forms_test.go	MIT	LICENSE
+m1/later_test.go	MIT	LICENSE
+m1/growing_test.go	MIT	LICENSE
+m1/harness_test.go	MIT	LICENSE
+m1/inner_test.go	MIT	LICENSE
+m1/labels_test.go	MIT	LICENSE
+m1/limits_test.go	MIT	LICENSE
+m1/literals_test.go	MIT	LICENSE
+m1/logged_test.go	MIT	LICENSE
+m1/loops_test.go	MIT	LICENSE
+m1/maps_test.go	MIT	LICENSE
+m1/math_test.go	MIT	LICENSE
+m1/numbers_test.go	MIT	LICENSE
+m1/otherbox_test.go	MIT	LICENSE
+m1/parts_test.go	MIT	LICENSE
+m1/plain_test.go	MIT	LICENSE
+m1/proofs_model_test.go	MIT	LICENSE
+m1/proofs_test.go	MIT	LICENSE
+m1/random_test.go	MIT	LICENSE
+m1/raw_test.go	MIT	LICENSE
+m1/receivers_test.go	MIT	LICENSE
+m1/remote_test.go	MIT	LICENSE
+m1/routers_test.go	MIT	LICENSE
+m1/rsa_test.go	MIT	LICENSE
+m1/savings_test.go	MIT	LICENSE
+m1/shapes_test.go	MIT	LICENSE
+m1/shared_test.go	MIT	LICENSE
+m1/shrink_test.go	MIT	LICENSE
+m1/signature_test.go	MIT	LICENSE
+m1/slices_test.go	MIT	LICENSE
+m1/statements_test.go	MIT	LICENSE
+m1/templates_test.go	MIT	LICENSE
+m1/usage_test.go	MIT	LICENSE
+m1/watch_test.go	MIT	LICENSE
+m1/widths_test.go	MIT	LICENSE
+m1/build.sh	MIT	LICENSE
+m1/fetch.sh	MIT	LICENSE
+m1/ledger.sh	MIT	LICENSE
+m1/ledger.txt	MIT	LICENSE
+m1/node.tsv	MIT	LICENSE
+m1/fields.awk	MIT	LICENSE
+m1/setters.awk	MIT	LICENSE
+m1/arc56/*	MIT	LICENSE
+m1/routers/*	MIT	LICENSE
+m1/widths/*	MIT	LICENSE
+m1/arc56/testdata/*	MIT, Algorand Foundation	m1/arc56/testdata/SOURCE.txt
+m1/corpus/*	MIT	LICENSE
+m1/random/*	MIT	LICENSE
+m1/shapes/*	MIT	LICENSE
+m1/testdata/argkinds.go	MIT	LICENSE
+m1/testdata/arrays.go	MIT	LICENSE
+m1/testdata/board.go	MIT	LICENSE
+m1/testdata/boxes.go	MIT	LICENSE
+m1/testdata/budget.go	MIT	LICENSE
+m1/testdata/codec.go	MIT	LICENSE
+m1/testdata/conformance.go	MIT	LICENSE
+m1/testdata/context.go	MIT	LICENSE
+m1/testdata/counter.go	MIT	LICENSE
+m1/testdata/curves.go	MIT	LICENSE
+m1/testdata/declarations.go	MIT	LICENSE
+m1/testdata/dispatch.go	MIT	LICENSE
+m1/testdata/embedded/better.go	MIT	LICENSE
+m1/testdata/embedded/counter.go	MIT	LICENSE
+m1/testdata/embedded/digits.go	MIT	LICENSE
+m1/testdata/embedded/escrow.go	MIT	LICENSE
+m1/testdata/escrow.go	MIT	LICENSE
+m1/testdata/everyday.go	MIT	LICENSE
+m1/testdata/events.go	MIT	LICENSE
+m1/testdata/expanded.go	MIT	LICENSE
+m1/testdata/factory.go	MIT	LICENSE
+m1/testdata/falcon512.go	MIT	LICENSE
+m1/testdata/fixed.go	MIT	LICENSE
+m1/testdata/fixedkey.go	MIT	LICENSE
+m1/testdata/forms.go	MIT	LICENSE
+m1/testdata/literals.go	MIT	LICENSE
+m1/testdata/logged.go	MIT	LICENSE
+m1/testdata/parts.go	MIT	LICENSE
+m1/testdata/growing.go	MIT	LICENSE
+m1/testdata/headeronly.go	MIT	LICENSE
+m1/testdata/inner.go	MIT	LICENSE
+m1/testdata/late.go	MIT	LICENSE
+m1/testdata/later.go	MIT	LICENSE
+m1/testdata/later.json	MIT	LICENSE
+m1/testdata/lifecycle.go	MIT	LICENSE
+m1/testdata/limits.go	MIT	LICENSE
+m1/testdata/loops.go	MIT	LICENSE
+m1/testdata/maps.go	MIT	LICENSE
+m1/testdata/math.go	MIT	LICENSE
+m1/testdata/nesting.go	MIT	LICENSE
+m1/testdata/numbers.go	MIT	LICENSE
+m1/testdata/otherbox.go	MIT	LICENSE
+m1/testdata/parity.go	MIT	LICENSE
+m1/testdata/pieces.go	MIT	LICENSE
+m1/testdata/proofs.go	MIT	LICENSE
+m1/testdata/quantum.go	MIT	LICENSE
+m1/testdata/raw.go	MIT	LICENSE
+m1/testdata/receivers.go	MIT	LICENSE
+m1/testdata/remote.go	MIT	LICENSE
+m1/testdata/savings.go	MIT	LICENSE
+m1/testdata/shared/fees/fees.go	MIT	LICENSE
+m1/testdata/shared/gate/gate.go	MIT	LICENSE
+m1/testdata/shared/owner/events.go	MIT	LICENSE
+m1/testdata/shared/owner/owner.go	MIT	LICENSE
+m1/testdata/shared/pause/pause.go	MIT	LICENSE
+m1/testdata/shrink.go	MIT	LICENSE
+m1/testdata/signatures.go	MIT	LICENSE
+m1/testdata/slices.go	MIT	LICENSE
+m1/testdata/stamps.go	MIT	LICENSE
+m1/testdata/statements.go	MIT	LICENSE
+m1/testdata/swap.go	MIT	LICENSE
+m1/testdata/templates/tariff.go	MIT	LICENSE
+m1/testdata/timestamp.go	MIT	LICENSE
+m1/testdata/timestamp.teal	MIT	LICENSE
+m1/testdata/usage.go	MIT	LICENSE
+m1/testdata/values.go	MIT	LICENSE
+m1/testdata/vault.go	MIT	LICENSE
+m1/testdata/work.go	MIT	LICENSE
+go filippo.io/edwards25519	BSD-3-Clause	-
+go github.com/lucasb-eyer/go-colorful	MIT	-
+go github.com/mattn/go-runewidth	MIT	-
+go github.com/rivo/uniseg	MIT	-
+go github.com/rogpeppe/go-internal	BSD-3-Clause	-
+go github.com/gorilla/websocket	BSD-2-Clause	-
+go github.com/owenrumney/go-lsp	MIT	-
+go github.com/algorand/go-algorand-sdk/v2	MIT	-
+go github.com/google/go-dap	Apache-2.0	-
+go github.com/algorand/avm-abi	MIT	-
+go github.com/algorand/falcon	MIT, named in its sources	-
+go github.com/algorand/go-codec/codec	MIT	-
+go github.com/google/go-querystring	BSD-3-Clause	-
+go golang.org/x/crypto	BSD-3-Clause	-
+go golang.org/x/mod	BSD-3-Clause	-
+go golang.org/x/sync	BSD-3-Clause	-
+go golang.org/x/sys	BSD-3-Clause	-
+go github.com/santhosh-tekuri/jsonschema/v6	Apache-2.0	-
+go golang.org/x/text	BSD-3-Clause	-
+go github.com/algorand/go-algorand	AGPL-3.0-or-later, linked only by the ledger tests	-
+go github.com/atotto/clipboard	BSD-3-Clause	-
+go github.com/aymanbagabas/go-osc52/v2	MIT	-
+go github.com/BurntSushi/toml	MIT	-
+go github.com/catppuccin/go	MIT	-
+go github.com/charmbracelet/bubbles	MIT	-
+go github.com/charmbracelet/bubbletea	MIT	-
+go github.com/charmbracelet/colorprofile	MIT	-
+go github.com/charmbracelet/huh	MIT	-
+go github.com/cli/browser	BSD-2-Clause	-
+go github.com/creachadair/tomledit	MIT	-
+go github.com/charmbracelet/lipgloss	MIT	-
+go github.com/charmbracelet/x/ansi	MIT	-
+go github.com/charmbracelet/x/cellbuf	MIT	-
+go github.com/charmbracelet/x/exp/strings	MIT	-
+go github.com/charmbracelet/x/term	MIT	-
+go github.com/dustin/go-humanize	MIT	-
+go github.com/erikgeiser/coninput	MIT	-
+go github.com/fatih/color	MIT	-
+go github.com/inconshreveable/mousetrap	Apache-2.0	-
+go github.com/joho/godotenv	MIT	-
+go github.com/kballard/go-shellquote	MIT	-
+go github.com/mattn/go-colorable	MIT	-
+go github.com/mattn/go-isatty	MIT	-
+go github.com/mattn/go-localereader	MIT, named in its README	-
+go github.com/mitchellh/hashstructure/v2	MIT	-
+go github.com/muesli/ansi	MIT	-
+go github.com/muesli/cancelreader	MIT	-
+go github.com/muesli/termenv	MIT	-
+go github.com/spf13/cobra	Apache-2.0	-
+go github.com/spf13/pflag	BSD-3-Clause	-
+go github.com/tamnd/gopapy	MIT	-
+go github.com/xo/terminfo	MIT	-
+go github.com/mitsuhiko/minijinja/minijinja-go/v2	Apache-2.0	-
+go github.com/tailscale/hujson	BSD-3-Clause	-
+go github.com/creack/pty	MIT	-
+go github.com/danieljoos/wincred	MIT	-
+go github.com/godbus/dbus/v5	BSD-2-Clause	-
+go github.com/zalando/go-keyring	MIT	-
+go github.com/ipfs/go-cid	MIT	-
+go github.com/klauspost/cpuid/v2	MIT	-
+go github.com/minio/sha256-simd	Apache-2.0	-
+go github.com/mr-tron/base58	MIT	-
+go github.com/multiformats/go-base32	BSD-3-Clause	-
+go github.com/multiformats/go-base36	MIT and Apache-2.0	-
+go github.com/multiformats/go-multibase	MIT	-
+go github.com/multiformats/go-multihash	MIT	-
+go github.com/multiformats/go-varint	MIT	-
+go github.com/spaolacci/murmur3	BSD-3-Clause	-
+go lukechampine.com/blake3	MIT	-
+go go.yaml.in/yaml/v3	MIT and Apache-2.0	-

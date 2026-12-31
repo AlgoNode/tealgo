@@ -1,0 +1,189 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "two",
+          "type": "address"
+        },
+        {
+          "name": "three",
+          "type": "address"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        },
+        {
+          "name": "value",
+          "type": "uint64"
+        }
+      ],
+      "name": "report",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "maxAge",
+          "type": "uint64"
+        }
+      ],
+      "name": "read",
+      "readonly": true,
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "oracle",
+  "slots": [
+    {
+      "keyHex": "62",
+      "name": "b",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "63",
+      "name": "c",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "65706f6368",
+      "name": "epoch",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "6669727374",
+      "name": "first",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7365636f6e64",
+      "name": "second",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7365656e",
+      "name": "seen",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7072696365",
+      "name": "price",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "75706461746564",
+      "name": "updated",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "a20974d239d39331b319808ffc765a745adaf99d07ce45d2df62a3bc53783800",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "b": {
+          "key": "Yg==",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "c": {
+          "key": "Yw==",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "epoch": {
+          "key": "ZXBvY2g=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "first": {
+          "key": "Zmlyc3Q=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "price": {
+          "key": "cHJpY2U=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "second": {
+          "key": "c2Vjb25k",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "seen": {
+          "key": "c2Vlbg==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "updated": {
+          "key": "dXBkYXRlZA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 2,
+        "ints": 6
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

@@ -1,0 +1,482 @@
+{
+ "node": "the ledger checks its transaction",
+ "manifest": {
+  "allow": [
+   "rekey",
+   "close",
+   "asset-close",
+   "fee",
+   "group"
+  ],
+  "allowance": 1000,
+  "arguments": [
+   {
+    "encoding": "uint64",
+    "name": "which",
+    "type": "uint64"
+   },
+   {
+    "encoding": "address",
+    "name": "to",
+    "type": "address"
+   }
+  ],
+  "errors": [
+   {
+    "message": "closes the asset holding",
+    "name": "ErrAssetClose",
+    "package": "tealgo/lsig"
+   },
+   {
+    "message": "closes the account",
+    "name": "ErrClose",
+    "package": "tealgo/lsig"
+   },
+   {
+    "message": "fee too high",
+    "name": "ErrFee",
+    "package": "tealgo/lsig"
+   },
+   {
+    "message": "first in the group",
+    "name": "ErrFirst",
+    "package": "tealgo/lsig"
+   },
+   {
+    "message": "rekeys the account",
+    "name": "ErrRekey",
+    "package": "tealgo/lsig"
+   }
+  ],
+  "format": 1,
+  "kind": "signature",
+  "signs": "any",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Receiver": "$user",
+    "RekeyTo": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Fee": "9000",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "2000",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "2001",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "RekeyTo": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000002",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "0",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000002",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "1",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Receiver": "$user",
+    "RekeyTo": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "RekeyTo": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "AssetCloseTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "AssetReceiver": "$user",
+    "Receiver": "$user",
+    "TypeEnum": "4",
+    "XferAsset": "$asset1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005",
+    "0x4444444444444444444444444444444444444444444444444444444444444444"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005",
+    "0x5555555555555555555555555555555555555555555555555555555555555555"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000006",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000006",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "AssetCloseTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "AssetReceiver": "$user",
+    "Receiver": "$user",
+    "TypeEnum": "4",
+    "XferAsset": "$asset1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000006",
+    "0x5555555555555555555555555555555555555555555555555555555555555555"
+   ],
+   "fields": {
+    "AssetCloseTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "AssetReceiver": "$user",
+    "Receiver": "$user",
+    "TypeEnum": "4",
+    "XferAsset": "$asset1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "0",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "CloseRemainderTo": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "Fee": "0",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    },
+    {
+     "Amount": "1",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "0",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "1",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000007",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Fee": "0",
+    "Receiver": "$user",
+    "RekeyTo": "$user",
+    "TypeEnum": "1"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Fee": "3000",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000008",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Amount": "5",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000008",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Amount": "6",
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000009",
+    "0x0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "fields": {
+    "Receiver": "$user",
+    "TypeEnum": "1"
+   },
+   "outcome": "refuse"
+  }
+ ]
+}

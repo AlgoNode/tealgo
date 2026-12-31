@@ -1,0 +1,135 @@
+{
+ "node": "the ledger checks its transaction",
+ "peers": [
+  "embedded/open.go"
+ ],
+ "manifest": {
+  "allow": [
+   "fee"
+  ],
+  "allowance": 1000,
+  "arguments": [
+   {
+    "encoding": "uint64",
+    "name": "limit",
+    "type": "uint64"
+   }
+  ],
+  "format": 1,
+  "kind": "signature",
+  "signs": "appl",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x0000000000000005",
+    "ApplicationID": "$app1",
+    "TypeEnum": "6"
+   },
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x0000000000000006",
+    "ApplicationID": "$app1",
+    "TypeEnum": "6"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed",
+    "ApplicationID": "$app1",
+    "TypeEnum": "6"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x12345678 0x0000000000000005",
+    "ApplicationID": "$app1",
+    "TypeEnum": "6"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x0000000000000005",
+    "ApplicationID": "$app1",
+    "OnCompletion": "1",
+    "TypeEnum": "6"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x05",
+    "ApplicationID": "$app1",
+    "TypeEnum": "6"
+   },
+   "outcome": "fail"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x0000000000000005",
+    "ApplicationID": "$app1",
+    "Fee": "20000",
+    "TypeEnum": "6"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "ApplicationArgs": "0x386f21ed 0x0000000000000005",
+    "ApplicationID": "$app1",
+    "RekeyTo": "$user",
+    "TypeEnum": "6"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "fields": {
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  }
+ ]
+}

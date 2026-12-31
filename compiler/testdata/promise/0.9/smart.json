@@ -1,0 +1,1994 @@
+{
+ "node": "it needs a ledger with assets and other applications",
+ "interface": {
+  "arcs": [
+   20,
+   22,
+   28,
+   62
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package smart is a Smart ASA by the package smartasa: an asset whose every\ntransfer goes through this contract. The methods are those of ARC-20.",
+  "events": [
+   {
+    "args": [
+     {
+      "name": "asset",
+      "type": "uint64"
+     },
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "frozen",
+      "type": "bool"
+     }
+    ],
+    "name": "AccountFrozen"
+   },
+   {
+    "args": [
+     {
+      "name": "asset",
+      "type": "uint64"
+     },
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "manager",
+      "type": "address"
+     },
+     {
+      "name": "reserve",
+      "type": "address"
+     },
+     {
+      "name": "freeze",
+      "type": "address"
+     },
+     {
+      "name": "clawback",
+      "type": "address"
+     }
+    ],
+    "name": "AssetConfigured"
+   },
+   {
+    "args": [
+     {
+      "name": "asset",
+      "type": "uint64"
+     },
+     {
+      "name": "frozen",
+      "type": "bool"
+     }
+    ],
+    "name": "AssetFrozen"
+   },
+   {
+    "args": [
+     {
+      "name": "asset",
+      "type": "uint64"
+     },
+     {
+      "name": "caller",
+      "type": "address"
+     },
+     {
+      "name": "sender",
+      "type": "address"
+     },
+     {
+      "name": "receiver",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "name": "AssetTransferred"
+   }
+  ],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "decimals",
+      "type": "uint32"
+     },
+     {
+      "name": "default_frozen",
+      "type": "bool"
+     },
+     {
+      "name": "unit_name",
+      "type": "string"
+     },
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "url",
+      "type": "string"
+     },
+     {
+      "name": "metadata_hash",
+      "type": "byte[]"
+     },
+     {
+      "name": "manager_addr",
+      "type": "address"
+     },
+     {
+      "name": "reserve_addr",
+      "type": "address"
+     },
+     {
+      "name": "freeze_addr",
+      "type": "address"
+     },
+     {
+      "name": "clawback_addr",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "asset",
+        "type": "uint64"
+       },
+       {
+        "name": "total",
+        "type": "uint64"
+       },
+       {
+        "name": "manager",
+        "type": "address"
+       },
+       {
+        "name": "reserve",
+        "type": "address"
+       },
+       {
+        "name": "freeze",
+        "type": "address"
+       },
+       {
+        "name": "clawback",
+        "type": "address"
+       }
+      ],
+      "name": "AssetConfigured"
+     }
+    ],
+    "name": "asset_create",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "config_asset",
+      "type": "asset"
+     },
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "decimals",
+      "type": "uint32"
+     },
+     {
+      "name": "default_frozen",
+      "type": "bool"
+     },
+     {
+      "name": "unit_name",
+      "type": "string"
+     },
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "url",
+      "type": "string"
+     },
+     {
+      "name": "metadata_hash",
+      "type": "byte[]"
+     },
+     {
+      "name": "manager_addr",
+      "type": "address"
+     },
+     {
+      "name": "reserve_addr",
+      "type": "address"
+     },
+     {
+      "name": "freeze_addr",
+      "type": "address"
+     },
+     {
+      "name": "clawback_addr",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "asset",
+        "type": "uint64"
+       },
+       {
+        "name": "total",
+        "type": "uint64"
+       },
+       {
+        "name": "manager",
+        "type": "address"
+       },
+       {
+        "name": "reserve",
+        "type": "address"
+       },
+       {
+        "name": "freeze",
+        "type": "address"
+       },
+       {
+        "name": "clawback",
+        "type": "address"
+       }
+      ],
+      "name": "AssetConfigured"
+     }
+    ],
+    "name": "asset_config",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "asset"
+     }
+    ],
+    "name": "get_asset_config",
+    "readonly": true,
+    "returns": {
+     "struct": "Config",
+     "type": "(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "xfer_asset",
+      "type": "asset"
+     },
+     {
+      "name": "asset_amount",
+      "type": "uint64"
+     },
+     {
+      "name": "asset_sender",
+      "type": "account"
+     },
+     {
+      "name": "asset_receiver",
+      "type": "account"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "asset",
+        "type": "uint64"
+       },
+       {
+        "name": "caller",
+        "type": "address"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       },
+       {
+        "name": "receiver",
+        "type": "address"
+       },
+       {
+        "name": "amount",
+        "type": "uint64"
+       }
+      ],
+      "name": "AssetTransferred"
+     }
+    ],
+    "name": "asset_transfer",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "freeze_asset",
+      "type": "asset"
+     },
+     {
+      "name": "asset_frozen",
+      "type": "bool"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "asset",
+        "type": "uint64"
+       },
+       {
+        "name": "frozen",
+        "type": "bool"
+       }
+      ],
+      "name": "AssetFrozen"
+     }
+    ],
+    "name": "asset_freeze",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "freeze_asset",
+      "type": "asset"
+     },
+     {
+      "name": "freeze_account",
+      "type": "account"
+     },
+     {
+      "name": "asset_frozen",
+      "type": "bool"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "asset",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       },
+       {
+        "name": "frozen",
+        "type": "bool"
+       }
+      ],
+      "name": "AccountFrozen"
+     }
+    ],
+    "name": "account_freeze",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "freeze_asset",
+      "type": "asset"
+     }
+    ],
+    "name": "get_asset_is_frozen",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "freeze_asset",
+      "type": "asset"
+     },
+     {
+      "name": "freeze_account",
+      "type": "account"
+     }
+    ],
+    "name": "get_account_is_frozen",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "destroy_asset",
+      "type": "asset"
+     }
+    ],
+    "name": "asset_destroy",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "asset"
+     }
+    ],
+    "name": "get_circulating_supply",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "asset_id",
+      "type": "uint64"
+     }
+    ],
+    "name": "arc62_get_circulating_supply",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "desc": "binding is the text by which wallets find this contract, and whether an\naccount is the reserve.",
+    "name": "binding",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool)"
+    }
+   }
+  ],
+  "name": "smart",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "assetID": {
+      "key": "YXNzZXQ=",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "clawback": {
+      "key": "Y2xhd2JhY2tfYWRkcg==",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "decimals": {
+      "key": "ZGVjaW1hbHM=",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "defaultFrozen": {
+      "key": "ZGVmYXVsdF9mcm96ZW4=",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "freezer": {
+      "key": "ZnJlZXplX2FkZHI=",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "frozen": {
+      "key": "ZnJvemVu",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "manager": {
+      "key": "bWFuYWdlcl9hZGRy",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "metadataHash": {
+      "key": "bWV0YWRhdGFfaGFzaA==",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     },
+     "name": {
+      "key": "bmFtZQ==",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     },
+     "reserve": {
+      "key": "cmVzZXJ2ZV9hZGRy",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "total": {
+      "key": "dG90YWw=",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "unitName": {
+      "key": "dW5pdF9uYW1l",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     },
+     "url": {
+      "key": "dXJs",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {
+     "marked": {
+      "desc": "Accounts whose state is not the default.",
+      "keyType": "address",
+      "prefix": "ZnJvemVu",
+      "valueType": "bool"
+     }
+    },
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 8,
+     "ints": 6
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Config": [
+    {
+     "name": "Total",
+     "type": "uint64"
+    },
+    {
+     "name": "Decimals",
+     "type": "uint32"
+    },
+    {
+     "name": "DefaultFrozen",
+     "type": "bool"
+    },
+    {
+     "name": "UnitName",
+     "type": "string"
+    },
+    {
+     "name": "Name",
+     "type": "string"
+    },
+    {
+     "name": "URL",
+     "type": "string"
+    },
+    {
+     "name": "MetadataHash",
+     "type": "byte[]"
+    },
+    {
+     "name": "Manager",
+     "type": "address"
+    },
+    {
+     "name": "Reserve",
+     "type": "address"
+    },
+    {
+     "name": "Freeze",
+     "type": "address"
+    },
+    {
+     "name": "Clawback",
+     "type": "address"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "log": "ERR:Asset",
+    "message": "not the asset of this application",
+    "name": "ErrAsset",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Config",
+    "message": "a field is too long or out of range",
+    "name": "ErrConfig",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Default",
+    "message": "default_frozen cannot change",
+    "name": "ErrDefault",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Exists",
+    "message": "the application had an asset already",
+    "name": "ErrExists",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Freezer",
+    "message": "only the freeze address",
+    "name": "ErrFreezer",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Frozen",
+    "message": "the asset or an account is frozen",
+    "name": "ErrFrozen",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Issued",
+    "message": "units are still issued",
+    "name": "ErrIssued",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Manager",
+    "message": "only the manager",
+    "name": "ErrManager",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Reserve",
+    "message": "only the reserve issues and redeems",
+    "name": "ErrReserve",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:GivenUp",
+    "message": "a role that was given up stays empty",
+    "name": "ErrRole",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Sender",
+    "message": "only the sender or the clawback address",
+    "name": "ErrSender",
+    "package": "tealgo/smartasa"
+   },
+   {
+    "log": "ERR:Total",
+    "message": "more units than the total",
+    "name": "ErrTotal",
+    "package": "tealgo/smartasa"
+   }
+  ],
+  "events": [
+   {
+    "selector": "938ede91",
+    "signature": "AccountFrozen(uint64,address,bool)"
+   },
+   {
+    "selector": "42dba5c5",
+    "signature": "AssetConfigured(uint64,uint64,address,address,address,address)"
+   },
+   {
+    "selector": "39c37659",
+    "signature": "AssetFrozen(uint64,bool)"
+   },
+   {
+    "selector": "e924493c",
+    "signature": "AssetTransferred(uint64,address,address,address,uint64)"
+   }
+  ],
+  "extraPages": 2,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e7ecd5a8",
+    "signature": "asset_create(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "ee6a84aa",
+    "signature": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": true,
+    "selector": "ce2f05f3",
+    "signature": "get_asset_config(asset)(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Accounts",
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "2fc743a8",
+    "signature": "asset_transfer(asset,uint64,account,account)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "15cf2ba3",
+    "signature": "asset_freeze(asset,bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Accounts",
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "7b351ce5",
+    "signature": "account_freeze(asset,account,bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": true,
+    "selector": "127fb717",
+    "signature": "get_asset_is_frozen(asset)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Accounts",
+     "Assets"
+    ],
+    "readonly": true,
+    "selector": "026f8a9d",
+    "signature": "get_account_is_frozen(asset,account)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": false,
+    "selector": "4b17bf20",
+    "signature": "asset_destroy(asset)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "foreignArrays": [
+     "Assets"
+    ],
+    "readonly": true,
+    "selector": "e97483bf",
+    "signature": "get_circulating_supply(asset)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5cc2c535",
+    "signature": "arc62_get_circulating_supply(uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "ec9544bf",
+    "signature": "binding(address)(bool,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 8,
+     "uint": 5
+    },
+    "reserved": {
+     "bytes": 8,
+     "uint": 6
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6173736574",
+    "name": "assetID",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "746f74616c",
+    "name": "total",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "646563696d616c73",
+    "name": "decimals",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "64656661756c745f66726f7a656e",
+    "name": "defaultFrozen",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "66726f7a656e",
+    "name": "frozen",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "756e69745f6e616d65",
+    "name": "unitName",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "6e616d65",
+    "name": "name",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "75726c",
+    "name": "url",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "6d657461646174615f68617368",
+    "name": "metadataHash",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "6d616e616765725f61646472",
+    "name": "manager",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "726573657276655f61646472",
+    "name": "reserve",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "667265657a655f61646472",
+    "name": "freezer",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "636c61776261636b5f61646472",
+    "name": "clawback",
+    "package": "tealgo/smartasa",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "66726f7a656e",
+    "keyType": "address",
+    "name": "marked",
+    "package": "tealgo/smartasa",
+    "scope": "box",
+    "type": "bool"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "asset_create(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)uint64",
+   "args": [
+    "1000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x42dba5c5000000000a55e70100000000000003e81111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333",
+    "0x151f7c75000000000a55e701"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetDecimals=2 ConfigAssetDefaultFrozen=1 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x4e616d65 ConfigAssetReserve=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetTotal=18446744073709551615 ConfigAssetURL=0x626f756e64 ConfigAssetUnitName=0x554e Fee=0 TypeEnum=3"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "1000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "asset_create(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)uint64",
+   "args": [
+    "1000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "outcome": "fail",
+   "said": "ERR:Exists"
+  },
+  {
+   "method": "binding(address)(bool,bool)",
+   "args": [
+    "\"$user\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c0"
+   ]
+  },
+  {
+   "method": "binding(address)(bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "get_asset_config(asset)(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003e8000000020000950099009f00a411111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333330002554e00044e616d65000375726c00200505050505050505050505050505050505050505050505050505050505050505"
+   ]
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x42dba5c5000000000a55e70100000000000007d01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1",
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Manager"
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "true",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Default"
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"TOOLONGNAME\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Config"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    },
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$user",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "100",
+    "0x02",
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e7011111111111111111111111111111111111111111111111111111111111111111222222222222222222222222222222222222222222222222222222222222222211111111111111111111111111111111111111111111111111111111111111110000000000000064"
+   ],
+   "sent": [
+    "AssetAmount=100 AssetReceiver=0x1111111111111111111111111111111111111111111111111111111111111111 AssetSender=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "1901",
+    "0x02",
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Total"
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "100",
+    "0x02",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1",
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Reserve"
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "30",
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111",
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e701111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333000000000000001e"
+   ],
+   "sent": [
+    "AssetAmount=30 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 AssetSender=0x1111111111111111111111111111111111111111111111111111111111111111 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "5",
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1",
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e7013333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333330000000000000005"
+   ],
+   "sent": [
+    "AssetAmount=5 AssetReceiver=0x3333333333333333333333333333333333333333333333333333333333333333 AssetSender=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "5",
+    "0x01",
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Sender"
+  },
+  {
+   "method": "get_circulating_supply(asset)uint64",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000064"
+   ]
+  },
+  {
+   "method": "arc62_get_circulating_supply(uint64)uint64",
+   "args": [
+    "$asset1"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000064"
+   ]
+  },
+  {
+   "method": "asset_freeze(asset,bool)void",
+   "args": [
+    "0x00",
+    "true"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x39c37659000000000a55e70180"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "1",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "get_asset_is_frozen(asset)bool",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "1",
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Frozen"
+  },
+  {
+   "method": "asset_freeze(asset,bool)void",
+   "args": [
+    "0x00",
+    "false"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1",
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Freezer"
+  },
+  {
+   "method": "asset_freeze(asset,bool)void",
+   "args": [
+    "0x00",
+    "false"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x39c37659000000000a55e70100"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "account_freeze(asset,account,bool)void",
+   "args": [
+    "0x00",
+    "0x01",
+    "true"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x938ede91000000000a55e701333333333333333333333333333333333333333333333333333333333333333380"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    },
+    "boxes": {
+     "0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "get_account_is_frozen(asset,account)bool",
+   "args": [
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "1",
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111",
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Frozen"
+  },
+  {
+   "method": "account_freeze(asset,account,bool)void",
+   "args": [
+    "0x00",
+    "0x01",
+    "false"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x938ede91000000000a55e701333333333333333333333333333333333333333333333333333333333333333300"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "get_account_is_frozen(asset,account)bool",
+   "args": [
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "10",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Total"
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x42dba5c5000000000a55e70100000000000007d01111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "173401857",
+     "0x636c61776261636b5f61646472": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$other\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:GivenUp"
+  },
+  {
+   "method": "asset_config(asset,uint64,uint32,bool,string,string,string,byte[],address,address,address,address)void",
+   "args": [
+    "0x00",
+    "2000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\""
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:GivenUp"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "get_asset_is_frozen(asset)bool",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset2"
+   },
+   "outcome": "fail",
+   "said": "ERR:Asset"
+  },
+  {
+   "method": "asset_destroy(asset)void",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Issued"
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "30",
+    "0x00",
+    "0x01"
+   ],
+   "fields": {
+    "Accounts": "$user $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1",
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111",
+    "box 177799168 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e701333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333331111111111111111111111111111111111111111111111111111111111111111000000000000001e"
+   ],
+   "sent": [
+    "AssetAmount=30 AssetReceiver=0x1111111111111111111111111111111111111111111111111111111111111111 AssetSender=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "100",
+    "0x00",
+    "0x02"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799168 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e7011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111122222222222222222222222222222222222222222222222222222222222222220000000000000064"
+   ],
+   "sent": [
+    "AssetAmount=100 AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 AssetSender=0x1111111111111111111111111111111111111111111111111111111111111111 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "get_circulating_supply(asset)uint64",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "asset_destroy(asset)void",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "approve",
+   "sent": [
+    "ConfigAsset=173401857 Fee=0 TypeEnum=3"
+   ],
+   "state": {
+    "global": {
+     "0x6173736574": "0",
+     "0x636c61776261636b5f61646472": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x646563696d616c73": "2",
+     "0x64656661756c745f66726f7a656e": "0",
+     "0x667265657a655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x66726f7a656e": "0",
+     "0x6d616e616765725f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x6d657461646174615f68617368": "0x0505050505050505050505050505050505050505050505050505050505050505",
+     "0x6e616d65": "0x4e616d65",
+     "0x726573657276655f61646472": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x746f74616c": "2000",
+     "0x756e69745f6e616d65": "0x554e",
+     "0x75726c": "0x75726c"
+    }
+   }
+  },
+  {
+   "method": "get_asset_config(asset)(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Accounts": "$other $account0",
+    "Applications": "$app0",
+    "Assets": "$asset1"
+   },
+   "outcome": "fail",
+   "said": "ERR:Asset"
+  }
+ ]
+}

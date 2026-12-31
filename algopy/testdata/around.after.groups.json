@@ -1,0 +1,4 @@
+[
+	[{"other": true, "app": 1012, "fee": 2000}, {"other": true, "amount": 7, "fee": 1000}, {"amount": 3, "fee": 1000, "signature": ["0000000000000007"]}],
+	[{"other": true, "app": 1012, "fee": 1000}, {"other": true, "fee": 1000}, {"fee": 2000, "signature": ["0000000000000000"]}]
+]

@@ -1,0 +1,124 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "to",
+          "type": "address"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        },
+        {
+          "name": "delay",
+          "type": "uint64"
+        }
+      ],
+      "name": "lock",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "release",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "timelock",
+  "slots": [
+    {
+      "keyHex": "7061796565",
+      "name": "payee",
+      "scope": "global",
+      "type": "address"
+    },
+    {
+      "keyHex": "756e6c6f636b",
+      "name": "unlock",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "616d6f756e74",
+      "name": "amount",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "dc30d4080d3497a75fec6cf7893cb027a695039814420a5f2ffc663ec93325f1",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "amount": {
+          "key": "YW1vdW50",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "payee": {
+          "key": "cGF5ZWU=",
+          "keyType": "AVMString",
+          "valueType": "address"
+        },
+        "unlock": {
+          "key": "dW5sb2Nr",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 1,
+        "ints": 2
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

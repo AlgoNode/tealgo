@@ -1,0 +1,511 @@
+{
+ "interface": {
+  "arcs": [
+   22,
+   28
+  ],
+  "bareActions": {
+   "call": [
+    "OptIn"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package events logs ARC-28 events.",
+  "events": [
+   {
+    "args": [
+     {
+      "name": "Who",
+      "type": "address"
+     }
+    ],
+    "desc": "Left is only logged when an account leaves.",
+    "name": "Left"
+   },
+   {
+    "args": [
+     {
+      "name": "On",
+      "type": "bool"
+     },
+     {
+      "name": "Off",
+      "type": "bool"
+     },
+     {
+      "name": "Name",
+      "type": "string"
+     },
+     {
+      "name": "At",
+      "struct": "Point",
+      "type": "(uint16,uint16)"
+     },
+     {
+      "name": "Trail",
+      "type": "(uint16,uint16)[]"
+     },
+     {
+      "name": "Who",
+      "type": "address"
+     },
+     {
+      "name": "Data",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "Moved has members of every kind.",
+    "name": "Moved"
+   },
+   {
+    "args": [
+     {
+      "name": "A",
+      "type": "uint64"
+     },
+     {
+      "name": "B",
+      "type": "uint64"
+     }
+    ],
+    "desc": "Swapped is the example of ARC-28.",
+    "name": "Swapped"
+   }
+  ],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "A",
+        "type": "uint64"
+       },
+       {
+        "name": "B",
+        "type": "uint64"
+       }
+      ],
+      "desc": "Swapped is the example of ARC-28.",
+      "name": "Swapped"
+     }
+    ],
+    "name": "swap",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "m",
+      "struct": "Moved",
+      "type": "(bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[])"
+     }
+    ],
+    "desc": "move logs two events and then its result.",
+    "events": [
+     {
+      "args": [
+       {
+        "name": "On",
+        "type": "bool"
+       },
+       {
+        "name": "Off",
+        "type": "bool"
+       },
+       {
+        "name": "Name",
+        "type": "string"
+       },
+       {
+        "name": "At",
+        "struct": "Point",
+        "type": "(uint16,uint16)"
+       },
+       {
+        "name": "Trail",
+        "type": "(uint16,uint16)[]"
+       },
+       {
+        "name": "Who",
+        "type": "address"
+       },
+       {
+        "name": "Data",
+        "type": "byte[]"
+       }
+      ],
+      "desc": "Moved has members of every kind.",
+      "name": "Moved"
+     },
+     {
+      "args": [
+       {
+        "name": "A",
+        "type": "uint64"
+       },
+       {
+        "name": "B",
+        "type": "uint64"
+       }
+      ],
+      "desc": "Swapped is the example of ARC-28.",
+      "name": "Swapped"
+     }
+    ],
+    "name": "move",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "size",
+      "type": "uint64"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "On",
+        "type": "bool"
+       },
+       {
+        "name": "Off",
+        "type": "bool"
+       },
+       {
+        "name": "Name",
+        "type": "string"
+       },
+       {
+        "name": "At",
+        "struct": "Point",
+        "type": "(uint16,uint16)"
+       },
+       {
+        "name": "Trail",
+        "type": "(uint16,uint16)[]"
+       },
+       {
+        "name": "Who",
+        "type": "address"
+       },
+       {
+        "name": "Data",
+        "type": "byte[]"
+       }
+      ],
+      "desc": "Moved has members of every kind.",
+      "name": "Moved"
+     }
+    ],
+    "name": "fill",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "plain",
+    "returns": {
+     "type": "void"
+    }
+   }
+  ],
+  "name": "events",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Moved": [
+    {
+     "name": "On",
+     "type": "bool"
+    },
+    {
+     "name": "Off",
+     "type": "bool"
+    },
+    {
+     "name": "Name",
+     "type": "string"
+    },
+    {
+     "name": "At",
+     "type": "Point"
+    },
+    {
+     "name": "Trail",
+     "type": "(uint16,uint16)[]"
+    },
+    {
+     "name": "Who",
+     "type": "address"
+    },
+    {
+     "name": "Data",
+     "type": "byte[]"
+    }
+   ],
+   "Point": [
+    {
+     "name": "X",
+     "type": "uint16"
+    },
+    {
+     "name": "Y",
+     "type": "uint16"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "events": [
+   {
+    "selector": "d02eaff8",
+    "signature": "Left(address)"
+   },
+   {
+    "selector": "d3d9af6b",
+    "signature": "Moved(bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[])"
+   },
+   {
+    "selector": "1ccbd925",
+    "signature": "Swapped(uint64,uint64)"
+   }
+  ],
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [
+     "OptIn"
+    ],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "af507524",
+    "signature": "swap(uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "f7a5d701",
+    "signature": "move((bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[]))uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "df9f14bc",
+    "signature": "fill(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b782bd79",
+    "signature": "plain()void",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {}
+    }
+   }
+  },
+  {
+   "method": "swap(uint64,uint64)void",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000002"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x1ccbd92500000000000000010000000000000002"
+   ]
+  },
+  {
+   "method": "move((bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[]))uint64",
+   "args": [
+    "0x80002b0003000400303333333333333333333333333333333333333333333333333333333333333333003a000361626300020005000600070008000378797a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xd3d9af6b80002b0003000400303333333333333333333333333333333333333333333333333333333333333333003a000361626300020005000600070008000378797a",
+    "0x1ccbd92500000000000000030000000000000007",
+    "0x151f7c750000000000000002"
+   ]
+  },
+  {
+   "method": "move((bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[]))uint64",
+   "args": [
+    "0x80002b000300040030333333333333333333333333333333333333333333333333333333333333333300320003616263000000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "move((bool,bool,string,(uint16,uint16),(uint16,uint16)[],address,byte[]))uint64",
+   "args": [
+    "0x40002b00000000002d0000000000000000000000000000000000000000000000000000000000000000002f000000000000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xd3d9af6b40002b00000000002d0000000000000000000000000000000000000000000000000000000000000000002f000000000000",
+    "0x1ccbd92500000000000000000000000000000007",
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "fill(uint64)void",
+   "args": [
+    "0x000000000000000a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xd3d9af6b80002b00010002002d0000000000000000000000000000000000000000000000000000000000000000002f00000000000a00000000000000000000"
+   ]
+  },
+  {
+   "method": "plain()void",
+   "outcome": "approve",
+   "logs": [
+    "0x6e6f206576656e74"
+   ]
+  },
+  {
+   "action": "ClearState",
+   "outcome": "approve",
+   "logs": [
+    "0xd02eaff81111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {}
+  }
+ ]
+}

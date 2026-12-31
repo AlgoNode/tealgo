@@ -1,0 +1,464 @@
+{
+ "node": "it calls another application that controls an asset",
+ "peers": [
+  "smart.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package custody holds units of a Smart ASA that another application controls,\nsmart.go here, by the package smartasaclient.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "controller",
+      "type": "uint64"
+     }
+    ],
+    "name": "open",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "held",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "controller",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     }
+    ],
+    "name": "payOut",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "controller",
+      "type": "uint64"
+     }
+    ],
+    "name": "ask",
+    "returns": {
+     "type": "(string,uint64,bool,bool)"
+    }
+   }
+  ],
+  "name": "custody",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "log": "ERR:Bypass",
+    "message": "another account can bypass the application",
+    "name": "ErrBypass",
+    "package": "tealgo/smartasaclient"
+   },
+   {
+    "log": "ERR:Controller",
+    "message": "the application does not control the asset",
+    "name": "ErrController",
+    "package": "tealgo/smartasaclient"
+   }
+  ],
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "44e8f206",
+    "signature": "open(uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "9d623bfc",
+    "signature": "held(uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "a22efa3f",
+    "signature": "payOut(uint64,uint64,uint64,address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "6cf243ac",
+    "signature": "ask(uint64,uint64)(string,uint64,bool,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "app": "$app1",
+   "method": "asset_create(uint64,uint32,bool,string,string,string,byte[],address,address,address,address)uint64",
+   "args": [
+    "1000",
+    "2",
+    "false",
+    "\"UN\"",
+    "\"Name\"",
+    "\"url\"",
+    "hex:0505050505050505050505050505050505050505050505050505050505050505",
+    "\"$user\"",
+    "\"$user\"",
+    "\"$user\"",
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x42dba5c5000000000a55e70100000000000003e81111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+    "0x151f7c75000000000a55e701"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 ConfigAssetDecimals=2 ConfigAssetDefaultFrozen=1 ConfigAssetFreeze=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 ConfigAssetManager=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 ConfigAssetName=0x4e616d65 ConfigAssetReserve=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 ConfigAssetTotal=18446744073709551615 ConfigAssetURL=0x626f756e64 ConfigAssetUnitName=0x554e Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "open(uint64,uint64)void",
+   "args": [
+    "$asset1",
+    "$app0"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Controller"
+  },
+  {
+   "method": "held(uint64)uint64",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "open(uint64,uint64)void",
+   "args": [
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "app": "$app1",
+   "method": "asset_transfer(asset,uint64,account,account)void",
+   "args": [
+    "0x00",
+    "50",
+    "0x01",
+    "0x02"
+   ],
+   "fields": {
+    "Accounts": "$account1 $account0",
+    "Applications": "$app1",
+    "Assets": "$asset1"
+   },
+   "refs": [
+    "box 177799169 name=0x66726f7a656e1111111111111111111111111111111111111111111111111111111111111111",
+    "box 177799169 name=0x66726f7a656e2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xe924493c000000000a55e7011111111111111111111111111111111111111111111111111111111111111111a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a90122222222222222222222222222222222222222222222222222222222222222220000000000000032"
+   ],
+   "sent": [
+    "AssetAmount=50 AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 AssetSender=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "held(uint64)uint64",
+   "args": [
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000032"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "payOut(uint64,uint64,uint64,address)void",
+   "args": [
+    "$asset1",
+    "$app1",
+    "20",
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857",
+    "box 177799169 name=0x66726f7a656e2222222222222222222222222222222222222222222222222222222222222222",
+    "box 177799169 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Accounts=0x2222222222222222222222222222222222222222222222222222222222222222 Accounts=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x2fc743a8 ApplicationArgs=0x00 ApplicationArgs=0x0000000000000014 ApplicationArgs=0x01 ApplicationArgs=0x02 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "payOut(uint64,uint64,uint64,address)void",
+   "args": [
+    "$asset1",
+    "$app1",
+    "31",
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857",
+    "box 177799169 name=0x66726f7a656e2222222222222222222222222222222222222222222222222222222222222222",
+    "box 177799169 name=0x66726f7a656e3333333333333333333333333333333333333333333333333333333333333333",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "ask(uint64,uint64)(string,uint64,bool,bool)",
+   "args": [
+    "$asset1",
+    "$app1"
+   ],
+   "refs": [
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "box 177799169 name=0x66726f7a656e2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000b00000000000000320000044e616d65"
+   ],
+   "sent": [
+    "ApplicationArgs=0xce2f05f3 ApplicationArgs=0x00 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0xe97483bf ApplicationArgs=0x00 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x127fb717 ApplicationArgs=0x00 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6",
+    "Accounts=0x2222222222222222222222222222222222222222222222222222222222222222 ApplicationArgs=0x026f8a9d ApplicationArgs=0x00 ApplicationArgs=0x01 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetClawback": "$account1",
+     "ConfigAssetDefaultFrozen": "1",
+     "ConfigAssetManager": "$user",
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "open(uint64,uint64)void",
+   "args": [
+    "$asset2",
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169",
+    "asset 173401858"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Bypass"
+  }
+ ]
+}

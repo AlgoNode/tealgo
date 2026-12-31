@@ -1,0 +1,859 @@
+{
+ "node": "it calls other applications",
+ "peers": [
+  "embedded/peer.go",
+  "embedded/open.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package calls uses the methods of other applications by an interface. Those\nare embedded/peer.go and embedded/counter.go.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "uint64"
+     },
+     {
+      "name": "y",
+      "type": "uint64"
+     }
+    ],
+    "name": "askSum",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "askQuote",
+    "returns": {
+     "type": "(bool,string,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "row",
+      "struct": "Mark",
+      "type": "(uint32,bool,string)"
+     },
+     {
+      "name": "list",
+      "type": "(uint32,bool,string)[]"
+     }
+    ],
+    "name": "askPut",
+    "returns": {
+     "type": "((uint32,bool,string),(uint32,bool,string)[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "text",
+      "type": "string"
+     }
+    ],
+    "name": "askNote",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     },
+     {
+      "name": "memo",
+      "type": "string"
+     }
+    ],
+    "desc": "askDeposit logs each operand before its step, transactions first.",
+    "name": "askDeposit",
+    "returns": {
+     "type": "(uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "other",
+      "type": "address"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     }
+    ],
+    "desc": "askLookup adds references of its own in front of those of the arguments.",
+    "name": "askLookup",
+    "returns": {
+     "type": "(address,uint64,address,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "desc": "askHold sends the transactions that a literal cannot make as explicit ones.",
+    "name": "askHold",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "text",
+      "type": "string"
+     },
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "desc": "askWide calls a method with 15 arguments and one with more, which share the last.",
+    "name": "askWide",
+    "returns": {
+     "type": "(string,uint64,string,bool,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "mode",
+      "type": "uint64"
+     }
+    ],
+    "desc": "askSilly takes only an answer of the right form.",
+    "name": "askSilly",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "start",
+      "type": "uint64"
+     }
+    ],
+    "desc": "life creates an application, uses, updates and deletes it.",
+    "name": "life",
+    "returns": {
+     "type": "(uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "digest",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   }
+  ],
+  "name": "calls",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Mark": [
+    {
+     "name": "ID",
+     "type": "uint32"
+    },
+    {
+     "name": "On",
+     "type": "bool"
+    },
+    {
+     "name": "Note",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "902fcf55",
+    "signature": "askSum(uint64,uint64,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "266f3414",
+    "signature": "askQuote(uint64,uint64)(bool,string,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d0937ed0",
+    "signature": "askPut(uint64,(uint32,bool,string),(uint32,bool,string)[])((uint32,bool,string),(uint32,bool,string)[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "82d4cff2",
+    "signature": "askNote(uint64,string)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "c10364b2",
+    "signature": "askDeposit(uint64,uint64,uint64,string)(uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "acdc5954",
+    "signature": "askLookup(uint64,address,address,uint64)(address,uint64,address,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "68dc27c7",
+    "signature": "askHold(uint64,uint64,address)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "82599c5a",
+    "signature": "askWide(uint64,uint64,string,bool)(string,uint64,string,bool,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "626becfe",
+    "signature": "askSilly(uint64,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e4f057b3",
+    "signature": "life(uint64)(uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "e63f7f66",
+    "signature": "digest()bool",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetTotal": "1000",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "askNote(uint64,string)void",
+   "args": [
+    "$app1",
+    "\"hello\""
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ApplicationArgs=0xfa798f29 ApplicationArgs=0x000568656c6c6f ApplicationID=177799169 Fee=0 Note=0x746f6c64 RejectVersion=9 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askSum(uint64,uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "3",
+    "4"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000023"
+   ],
+   "sent": [
+    "ApplicationArgs=0x705dd1ff ApplicationArgs=0x0000000000000003 ApplicationArgs=0x0000000000000004 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x705dd1ff ApplicationArgs=0x0000000000000004 ApplicationArgs=0x0000000000000001 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askSum(uint64,uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "9223372036854775808",
+    "9223372036854775808"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "askSum(uint64,uint64,uint64)uint64",
+   "args": [
+    "$app2",
+    "3",
+    "4"
+   ],
+   "refs": [
+    "app 177799170"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "askSum(uint64,uint64,uint64)uint64",
+   "args": [
+    "0",
+    "3",
+    "4"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "askWide(uint64,uint64,string,bool)(string,uint64,string,bool,uint64)",
+   "args": [
+    "$app1",
+    "1",
+    "\"wide\"",
+    "true"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500150000000000000579001b80000000000000058a000477696465000477696465"
+   ],
+   "sent": [
+    "ApplicationArgs=0x5bc438e7 ApplicationArgs=0x0000000000000001 ApplicationArgs=0x0000000000000002 ApplicationArgs=0x0000000000000003 ApplicationArgs=0x0000000000000004 ApplicationArgs=0x0000000000000005 ApplicationArgs=0x0000000000000006 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000008 ApplicationArgs=0x0000000000000009 ApplicationArgs=0x000000000000000a ApplicationArgs=0x000000000000000b ApplicationArgs=0x000000000000000c ApplicationArgs=0x000000000000000d ApplicationArgs=0x000000000000000e ApplicationArgs=0x000477696465 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x4dc868a2 ApplicationArgs=0x0000000000000001 ApplicationArgs=0x0000000000000002 ApplicationArgs=0x0000000000000003 ApplicationArgs=0x0000000000000004 ApplicationArgs=0x0000000000000005 ApplicationArgs=0x0000000000000006 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000008 ApplicationArgs=0x0000000000000009 ApplicationArgs=0x000000000000000a ApplicationArgs=0x000000000000000b ApplicationArgs=0x000000000000000c ApplicationArgs=0x000000000000000d ApplicationArgs=0x000000000000000e ApplicationArgs=0x000b800000000000000011000477696465 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askWide(uint64,uint64,string,bool)(string,uint64,string,bool,uint64)",
+   "args": [
+    "$app1",
+    "7",
+    "\"\"",
+    "false"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750015000000000000057f001700000000000000059000000000"
+   ],
+   "sent": [
+    "ApplicationArgs=0x5bc438e7 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000002 ApplicationArgs=0x0000000000000003 ApplicationArgs=0x0000000000000004 ApplicationArgs=0x0000000000000005 ApplicationArgs=0x0000000000000006 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000008 ApplicationArgs=0x0000000000000009 ApplicationArgs=0x000000000000000a ApplicationArgs=0x000000000000000b ApplicationArgs=0x000000000000000c ApplicationArgs=0x000000000000000d ApplicationArgs=0x000000000000000e ApplicationArgs=0x0000 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x4dc868a2 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000002 ApplicationArgs=0x0000000000000003 ApplicationArgs=0x0000000000000004 ApplicationArgs=0x0000000000000005 ApplicationArgs=0x0000000000000006 ApplicationArgs=0x0000000000000007 ApplicationArgs=0x0000000000000008 ApplicationArgs=0x0000000000000009 ApplicationArgs=0x000000000000000a ApplicationArgs=0x000000000000000b ApplicationArgs=0x000000000000000c ApplicationArgs=0x000000000000000d ApplicationArgs=0x000000000000000e ApplicationArgs=0x000b0000000000000000110000 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askQuote(uint64,uint64)(bool,string,uint64)",
+   "args": [
+    "$app1",
+    "9"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580000b0000000000000012000671756f746564"
+   ],
+   "sent": [
+    "ApplicationArgs=0xf06426e5 ApplicationArgs=0x0000000000000009 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x5db5eb57 ApplicationArgs=0x80 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askQuote(uint64,uint64)(bool,string,uint64)",
+   "args": [
+    "$app1",
+    "3"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x736d616c6c",
+    "0x151f7c7500000b0000000000000006000671756f746564"
+   ],
+   "sent": [
+    "ApplicationArgs=0xf06426e5 ApplicationArgs=0x0000000000000003 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x5db5eb57 ApplicationArgs=0x00 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askPut(uint64,(uint32,bool,string),(uint32,bool,string)[])((uint32,bool,string),(uint32,bool,string)[])",
+   "args": [
+    "$app1",
+    "[5,true,\"hi\"]",
+    "[[1,false,\"\"],[2,true,\"é\"]]"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750004001000000005800007000368692100020004000d000000010000070000000000028000070002c3a9"
+   ],
+   "sent": [
+    "ApplicationArgs=0x02b4551e ApplicationArgs=0x0000000580000700026869 ApplicationArgs=0x00020004000d000000010000070000000000028000070002c3a9 ApplicationArgs=0x01020304 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askPut(uint64,(uint32,bool,string),(uint32,bool,string)[])((uint32,bool,string),(uint32,bool,string)[])",
+   "args": [
+    "$app1",
+    "[5,true,\"hi\"]",
+    "[]"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000400100000000580000700036869210000"
+   ],
+   "sent": [
+    "ApplicationArgs=0x02b4551e ApplicationArgs=0x0000000580000700026869 ApplicationArgs=0x0000 ApplicationArgs=0x01020304 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askDeposit(uint64,uint64,uint64,string)(uint64,uint64)",
+   "args": [
+    "$app1",
+    "$asset1",
+    "50",
+    "\"memo\""
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000001",
+    "0x0000000000000000",
+    "0x0000000000000000",
+    "0x151f7c7500000000000000330000000000000036"
+   ],
+   "sent": [
+    "Amount=51 Fee=0 Receiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 TypeEnum=1; AssetReceiver=0x2222222222222222222222222222222222222222222222222222222222222222 Fee=0 TypeEnum=4 XferAsset=173401857; ApplicationArgs=0x8f22ca6b ApplicationArgs=0x00046d656d6f ApplicationArgs=0x000000000a55e701 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askLookup(uint64,address,address,uint64)(address,uint64,address,uint64)",
+   "args": [
+    "$app1",
+    "\"$user\"",
+    "\"$other\"",
+    "$asset1"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000a55e7013333333333333333333333333333333333333333333333333333333333333333000000000a990001"
+   ],
+   "sent": [
+    "Accounts=0x3333333333333333333333333333333333333333333333333333333333333333 Accounts=0x2222222222222222222222222222222222222222222222222222222222222222 Accounts=0x1111111111111111111111111111111111111111111111111111111111111111 Accounts=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x6fdaead3 ApplicationArgs=0x03 ApplicationArgs=0x01 ApplicationArgs=0x04 ApplicationArgs=0x01 ApplicationID=177799169 Applications=177799169 Assets=173401857 Assets=173401857 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askHold(uint64,uint64,address)uint64",
+   "args": [
+    "$app1",
+    "$asset1",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of="
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetFreeze": "$account0",
+     "ConfigAssetTotal": "10",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "askHold(uint64,uint64,address)uint64",
+   "args": [
+    "$app1",
+    "$asset2",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "asset 173401858",
+    "holding 173401858 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000208"
+   ],
+   "sent": [
+    "ConfigAssetTotal=5 Fee=0 TypeEnum=3; Fee=0 FreezeAsset=173401858 FreezeAssetAccount=0x1111111111111111111111111111111111111111111111111111111111111111 TypeEnum=5; Fee=0 TypeEnum=2; ApplicationID=177799169 Fee=0 TypeEnum=6; ApplicationArgs=0x101b07a3 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askSilly(uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "0"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ],
+   "sent": [
+    "ApplicationArgs=0x837b8a00 ApplicationArgs=0x0000000000000000 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askSilly(uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "7"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000007"
+   ],
+   "sent": [
+    "ApplicationArgs=0x837b8a00 ApplicationArgs=0x0000000000000007 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "askSilly(uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "1"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "life(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "5"
+   ],
+   "fields": {
+    "Fee": "300000"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a990003000000000000000a000000000000000b"
+   ],
+   "sent": [
+    "ApplicationArgs=0x43464101 ApplicationArgs=0x0000000000000005 ApprovalProgram=bytes ClearStateProgram=bytes ExtraProgramPages=2 Fee=0 GlobalNumByteSlice=2 GlobalNumUint=2 LocalNumUint=1 TypeEnum=6",
+    "ApplicationArgs=0xff9a73d6 ApplicationArgs=0x0000000000000003 ApplicationID=177799171 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0xa0e81872 ApplicationID=177799171 ApprovalProgram=bytes ClearStateProgram=bytes ExtraProgramPages=3 Fee=0 GlobalNumByteSlice=2 GlobalNumUint=4 OnCompletion=4 TypeEnum=6",
+    "ApplicationArgs=0xb96d73f2 ApplicationID=177799171 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "life(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "1001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "digest()bool",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  }
+ ]
+}

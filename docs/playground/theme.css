@@ -1,0 +1,97 @@
+/* Shared by the documentation and the single-file playground. */
+:root {
+  color-scheme: light;
+  --focus: #0867bd;
+  --surface: #fff;
+  --soft: #f3f8f6;
+  --hover: #e9f3f0;
+  --action: #00685d;
+  --action-hover: #004940;
+  --on-action: white;
+  --corner: 6.5rem;
+  --ribbon: .65rem;
+}
+:root.dark {
+  color-scheme: dark;
+  --focus: #92cdff;
+  --ink: #e4f2f1;
+  --muted: #a4bdc1;
+  --line: #30474e;
+  --surface: #10232b;
+  --soft: #162e36;
+  --hover: #203c43;
+  --wash: #183e3c;
+  --teal: #78ebc6;
+  --accent: var(--teal);
+  --action: #78ebc6;
+  --action-hover: #a1f3d9;
+  --on-action: #062b29;
+}
+#theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  cursor: pointer;
+}
+#theme:hover { background: var(--hover) }
+#theme[hidden], .dark #theme .moon, :root:not(.dark) #theme .sun { display: none }
+.preview {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: var(--corner);
+  height: var(--corner);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.preview span {
+  position: absolute;
+  top: 40%;
+  left: 60%;
+  width: 150%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  text-align: center;
+  font: 800 var(--ribbon)/2 var(--sans);
+  letter-spacing: .075em;
+  background: #ffcd70;
+  color: #38230b;
+  box-shadow: 0 2px 6px #091c2733;
+}
+/* Scale the layout with the reader's text size as well as browser zoom. */
+body { container-type: inline-size }
+@container (max-width: 33rem) {
+  header { --corner: 5.25rem; --ribbon: .55rem }
+}
+@container (max-width: 20rem) {
+  header { --corner: 84px; --ribbon: calc(var(--corner) * .105) }
+  header #theme { width: 36px; height: 36px }
+}
+.skip {
+  position: fixed;
+  z-index: 4;
+  top: .5rem;
+  left: .5rem;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  color: var(--on-action);
+  background: var(--action);
+  font: 600 var(--body)/1.5 var(--sans);
+  transform: translateY(-150%);
+}
+.skip:focus { transform: none; outline-offset: 2px }
+main:focus-visible, #page-outline:focus-visible, .table-scroll:focus-visible { outline-offset: -3px }
+.table-scroll { overflow: auto }
+.table-hint { color: var(--muted); font-size: var(--label); margin: .45rem 0 }
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight }
+  [aria-current], [aria-pressed=true] { text-decoration: underline }
+}

@@ -1,0 +1,161 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "target",
+          "type": "uint64"
+        },
+        {
+          "name": "rounds",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "pledge",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "collect",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "refund",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "crowdfunding",
+  "slots": [
+    {
+      "keyHex": "676f616c",
+      "name": "goal",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "656e64",
+      "name": "end",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "726169736564",
+      "name": "raised",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "70616964",
+      "name": "paid",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "70",
+      "keyType": "address",
+      "name": "pledges",
+      "scope": "box",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "dbb3477c68ba050f83b12a6ce0e2065c0e7cf08e4904f326786791285ae6337b",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "end": {
+          "key": "ZW5k",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "goal": {
+          "key": "Z29hbA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "paid": {
+          "key": "cGFpZA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "raised": {
+          "key": "cmFpc2Vk",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {
+        "pledges": {
+          "keyType": "address",
+          "prefix": "cA==",
+          "valueType": "uint64"
+        }
+      },
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 4
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

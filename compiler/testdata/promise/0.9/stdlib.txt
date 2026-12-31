@@ -1,0 +1,273 @@
+access: ErrNext = errors.Logged("Next", "only the next owner")
+access: ErrNoRole = errors.Logged("NoRole", "a role is a number from 1 on")
+access: ErrOwner = errors.Logged("Owner", "only the owner")
+access: ErrPaused = errors.Logged("Paused", "the application is paused")
+access: ErrRole = errors.Logged("Role", "the caller does not have the role")
+access: ErrStarted = errors.Logged("Started", "there is an owner already")
+access: ErrZero = errors.Logged("Zero", "the zero address")
+access: OwnerChanged struct { previous address owner address }
+access: OwnerOffered struct { owner address next address }
+access: PauseChanged struct { paused bool sender address }
+access: Pauser Role = 18_446_744_073_709_551_615
+access: Role uint64
+access: RoleGranted struct { role uint64 account address }
+access: RoleRevoked struct { role uint64 account address sender address }
+access: func Accept()
+access: func GiveUp(role Role)
+access: func Grant(role Role, who address)
+access: func Has(role Role, who address) bool
+access: func Next() address
+access: func Offer(to address)
+access: func Only(role Role)
+access: func OnlyOwner()
+access: func Owner() address
+access: func Paused() bool
+access: func Revoke(role Role, who address)
+access: func Running()
+access: func SetPaused(on bool)
+access: func Start(first address)
+access: holders = BoxMap[holder, bool]("role_")
+access: next = Global[address]("next_owner")
+access: owner = Global[address]("owner")
+access: paused = Global[uint64]("paused")
+accounts: func Balance(who address) uint64
+accounts: func MinBalance(who address) uint64
+accounts: func Resolve(who address) address
+arc200: ErrAllowance = errors.New("allowance too low")
+arc200: ErrBalance = errors.New("balance too low")
+arc200: ErrReceiver = errors.Logged("Receiver", "only Burn sends to the zero address")
+arc200: ErrSupply = errors.New("supply above uint256")
+arc200: Token interface { Arc200_name() [32]byte Arc200_symbol() [8]byte Arc200_decimals() uint8 Arc200_totalSupply() uint256 Arc200_balanceOf(owner address) uint256 Arc200_transfer(to address, value uint256) bool Arc200_transferFrom(from address, to address, value uint256) bool Arc200_approve(spender address, value uint256) bool Arc200_allowance(owner address, spender address) uint256 }
+arc200: allowances = BoxMap[[32]byte, uint256]("arc200_a")
+arc200: balances = BoxMap[address, uint256]("arc200_b")
+arc200: func Allowance(owner, spender address) uint256
+arc200: func Approve(spender address, value uint256) bool
+arc200: func BalanceOf(owner address) uint256
+arc200: func Burn(from address, value uint256)
+arc200: func Mint(to address, value uint256)
+arc200: func Move(from, to address, value uint256)
+arc200: func TotalSupply() uint256
+arc200: func Transfer(to address, value uint256) bool
+arc200: func TransferFrom(from, to address, value uint256) bool
+arc200: supply = Global[bytes]("arc200_s")
+arcs: Beacon interface { Get(round uint64, user_data bytes) bytes Must_get(round uint64, user_data bytes) bytes }
+arcs: BeaconMainNet uint64 = 1_615_566_206
+arcs: BeaconTestNet uint64 = 600_011_887
+arcs: BurnMainNet uint64 = 1_257_620_981
+arcs: BurnTestNet uint64 = 497_806_551
+arcs: Burner interface { Arc54_optIntoASA(asa asset) }
+arcs: ErrAsset = errors.Logged("NoAsset", "no such asset")
+arcs: ErrClawback = errors.Logged("Revocable", "an asset with a clawback address cannot be burned")
+arcs: ErrDigest = errors.Logged("NoDigest", "a digest of zeros would remove the reserve address")
+arcs: ErrReserve = errors.Logged("NoReserve", "the asset has no reserve address and can never get one")
+arcs: Inbox interface { Arc59_optRouterIn(asa uint64) Arc59_getOrCreateInbox(receiver address) address Arc59_getSendAssetInfo(receiver address, asset uint64) SendAssetInfo Arc59_sendAsset(transfer axfer, receiver address, additionalReceiverFunds uint64) address Arc59_claim(asa uint64) Arc59_reject(asa uint64) Arc59_getInbox(receiver address) address Arc59_claimAlgo() }
+arcs: InboxMainNet uint64 = 2_449_590_623
+arcs: InboxTestNet uint64 = 643_020_148
+arcs: SendAssetInfo struct { ItxnCount uint64 MBR uint64 RouterOptedIn bool ReceiverOptedIn bool ReceiverNeedsForClaim uint64 ReceiverNeedsForWorstCase uint64 }
+arcs: Supply interface { Arc62_get_circulating_supply(asset_id uint64) uint64 }
+arcs: SupplyMainNet uint64 = 3_749_374_065
+arcs: SupplyTestNet uint64 = 774_666_409
+arcs: URLDirectory bytes = "template-ipfs://{ipfscid:1:dag-pb:reserve:sha2-256}"
+arcs: URLDirectoryV0 bytes = "template-ipfs://{ipfscid:0:dag-pb:reserve:sha2-256}"
+arcs: URLRaw bytes = "template-ipfs://{ipfscid:1:raw:reserve:sha2-256}"
+arcs: func Burn(burner, id, amount uint64)
+arcs: func CirculatingSupply(supply, id uint64) uint64
+arcs: func ExtraMetadataHash(json, extra bytes) bytes
+arcs: func MetadataHash(json bytes) bytes
+arcs: func Random(beacon, round uint64, data bytes) bytes
+arcs: func Repoint(id uint64, digest [32]byte)
+arcs: func SendOrInbox(router, id, amount uint64, to address, extra uint64) address
+asa: func Balance(holder address, id uint64) uint64
+asa: func Create(total uint64, decimals uint8, name, symbol string) uint64
+asa: func CreateWithDefaultFrozen(total uint64, decimals uint8, name, symbol string, frozen bool) uint64
+asa: func Decimals(id uint64) uint8
+asa: func Destroy(id uint64)
+asa: func Freeze(id uint64, holder address, frozen bool)
+asa: func Name(id uint64) string
+asa: func OptIn(id uint64)
+asa: func TotalSupply(id uint64) uint64
+asa: func Transfer(id uint64, from, to address, amount uint64)
+asa: func UnitName(id uint64) string
+bin: func ExtractUint16(data bytes, at uint64) uint64
+bin: func ExtractUint32(data bytes, at uint64) uint64
+bin: func ExtractUint64(data bytes, at uint64) uint64
+bin: func PadLeft(data bytes, width uint64) bytes
+bin: func PadRight(data bytes, width uint64) bytes
+bits: func BitLength(x uint256) uint64
+closing: ErrReceiver = errors.New("closes to the zero address")
+closing: func Account(to address, fee uint64)
+closing: func Asset(id uint64, to address, fee uint64)
+crypto: func Ed25519VerifyBare(data, signature, key bytes) bool
+crypto: func FalconVerify(data, signature, key bytes) bool
+crypto: func SHA3_256(data bytes) bytes
+crypto: func SHA512_256(data bytes) bytes
+crypto: func VRFVerify(message, proof, key bytes) (bytes, bool)
+fixed: Ceil
+fixed: ErrRounding = errors.New("unknown rounding")
+fixed: ErrScale = errors.New("the scale is zero")
+fixed: Floor Rounding = iota
+fixed: Nearest
+fixed: Rounding uint64
+fixed: func DivCeil(a, b, scale uint64) uint64
+fixed: func DivFloor(a, b, scale uint64) uint64
+fixed: func MulCeil(a, b, scale uint64) uint64
+fixed: func MulFloor(a, b, scale uint64) uint64
+fixed: func Rescale(x, from, to uint64, round Rounding) uint64
+globals: func CallerApplicationID() uint64
+globals: func CreatorAddress() address
+globals: func CurrentApplicationAddress() address
+globals: func CurrentApplicationID() uint64
+globals: func GroupID() bytes
+globals: func LatestTimestamp() uint64
+globals: func OpcodeBudget() uint64
+globals: func Round() uint64
+group: func Size() uint64
+group: func TxnAmount(i uint64) uint64
+group: func TxnApplicationID(i uint64) uint64
+group: func TxnAssetAmount(i uint64) uint64
+group: func TxnAssetCloseTo(i uint64) address
+group: func TxnAssetID(i uint64) uint64
+group: func TxnAssetReceiver(i uint64) address
+group: func TxnCloseRemainderTo(i uint64) address
+group: func TxnFee(i uint64) uint64
+group: func TxnReceiver(i uint64) address
+group: func TxnRekeyTo(i uint64) address
+group: func TxnSender(i uint64) address
+group: func TxnTypeEnum(i uint64) uint64
+guard: ErrAmount = errors.New("wrong amount")
+guard: ErrAsset = errors.New("wrong asset")
+guard: ErrClawback = errors.New("is a clawback")
+guard: ErrClose = errors.New("closes the account or holding")
+guard: ErrKind = errors.New("wrong kind of transaction")
+guard: ErrReceiver = errors.New("wrong receiver")
+guard: ErrRekey = errors.New("rekeys the sender")
+guard: ErrSender = errors.New("wrong sender")
+guard: func AssetTransfer(member txn, from, to address, id, amount uint64)
+guard: func NoRekey(member txn)
+guard: func Payment(member txn, from, to address, amount uint64)
+ledger: Day uint64 = 86_400
+ledger: ErrApp = errors.New("no such application")
+ledger: Hour uint64 = 3_600
+ledger: Minute uint64 = 60
+ledger: Week uint64 = 604_800
+ledger: Year uint64 = 31_536_000
+ledger: func AccountOf(id uint64) address
+ledger: func BlockTime() uint64
+ledger: func Bonus() uint64
+ledger: func FeeSink() address
+ledger: func HeaderRound() uint64
+ledger: func HoldsAsset(who address, id uint64) bool
+ledger: func Proposer() address
+ledger: func Spendable(who address) uint64
+lsig: ErrAssetClose = errors.New("closes the asset holding")
+lsig: ErrClose = errors.New("closes the account")
+lsig: ErrFee = errors.New("fee too high")
+lsig: ErrFirst = errors.New("first in the group")
+lsig: ErrRekey = errors.New("rekeys the account")
+lsig: func AssetCloseOnlyTo(to address)
+lsig: func CloseOnlyTo(to address)
+lsig: func MaxFee(most uint64)
+lsig: func NoAssetClose()
+lsig: func NoClose()
+lsig: func NoRekey()
+lsig: func SponsoredNoRekey()
+math: func AbsDiff[T ~uint64](a, b T) T
+math: func Average(a, b uint64) uint64
+math: func Clamp[T number](x, low, high T) T
+math: func DivCeil(a, d uint64) uint64
+math: func GCD(a, b uint64) uint64
+math: func Log2(n uint64) uint64
+math: func Max[T number](a, b T) T
+math: func Min[T number](a, b T) T
+math: func MulDivCeil(a, b, d uint64) uint64
+math: func MulDivRound(a, b, d uint64) uint64
+math: func Pow10(n uint64) uint64
+math: func SqrtCeil(n uint64) uint64
+scratch: func Load(i, slot uint64) uint64
+scratch: func LoadBytes(i, slot uint64) bytes
+scratch: func LoadBytesSelf(slot uint64) bytes
+scratch: func LoadSelf(slot uint64) uint64
+scratch: func Store(slot uint64, value uint64)
+scratch: func StoreBytes(slot uint64, value bytes)
+send: func Asset(id uint64, to address, amount, fee uint64)
+send: func Payment(to address, amount, fee uint64)
+smartasa: AccountFrozen struct { asset uint64 account address frozen bool }
+smartasa: AssetConfigured struct { asset uint64 total uint64 manager address reserve address freeze address clawback address }
+smartasa: AssetFrozen struct { asset uint64 frozen bool }
+smartasa: AssetTransferred struct { asset uint64 caller address sender address receiver address amount uint64 }
+smartasa: Config struct { Total uint64 Decimals uint32 DefaultFrozen bool UnitName string Name string URL string MetadataHash bytes Manager address Reserve address Freeze address Clawback address }
+smartasa: ErrAsset = errors.Logged("Asset", "not the asset of this application")
+smartasa: ErrConfig = errors.Logged("Config", "a field is too long or out of range")
+smartasa: ErrDefault = errors.Logged("Default", "default_frozen cannot change")
+smartasa: ErrExists = errors.Logged("Exists", "the application had an asset already")
+smartasa: ErrFreezer = errors.Logged("Freezer", "only the freeze address")
+smartasa: ErrFrozen = errors.Logged("Frozen", "the asset or an account is frozen")
+smartasa: ErrIssued = errors.Logged("Issued", "units are still issued")
+smartasa: ErrManager = errors.Logged("Manager", "only the manager")
+smartasa: ErrReserve = errors.Logged("Reserve", "only the reserve issues and redeems")
+smartasa: ErrRole = errors.Logged("GivenUp", "a role that was given up stays empty")
+smartasa: ErrSender = errors.Logged("Sender", "only the sender or the clawback address")
+smartasa: ErrTotal = errors.Logged("Total", "more units than the total")
+smartasa: assetID = Global[uint64]("asset")
+smartasa: clawback = Global[address]("clawback_addr")
+smartasa: decimals = Global[uint64]("decimals")
+smartasa: defaultFrozen = Global[uint64]("default_frozen")
+smartasa: freezer = Global[address]("freeze_addr")
+smartasa: frozen = Global[uint64]("frozen")
+smartasa: func Binding() string
+smartasa: func Configure(id uint64, c Config)
+smartasa: func Create(c Config, binding string) uint64
+smartasa: func Current(id uint64) Config
+smartasa: func Destroy(id uint64)
+smartasa: func IsAccountFrozen(id uint64, who address) bool
+smartasa: func IsFrozen(id uint64) bool
+smartasa: func IsReserve(who address) bool
+smartasa: func Issued() uint64
+smartasa: func Only(id uint64)
+smartasa: func SetAccountFrozen(id uint64, who address, on bool)
+smartasa: func SetFrozen(id uint64, on bool)
+smartasa: func Transfer(id, amount uint64, from, to address)
+smartasa: manager = Global[address]("manager_addr")
+smartasa: marked = BoxMap[address, bool]("frozen")
+smartasa: metadataHash = Global[bytes]("metadata_hash")
+smartasa: name = Global[bytes]("name")
+smartasa: reserve = Global[address]("reserve_addr")
+smartasa: total = Global[uint64]("total")
+smartasa: unitName = Global[bytes]("unit_name")
+smartasa: url = Global[bytes]("url")
+smartasaclient: Controller interface { Asset_transfer(xfer_asset asset, asset_amount uint64, asset_sender, asset_receiver account) Get_asset_config(asset asset) ReportedConfig Get_asset_is_frozen(freeze_asset asset) bool Get_account_is_frozen(freeze_asset asset, freeze_account account) bool Get_circulating_supply(asset asset) uint64 }
+smartasaclient: ErrBypass = errors.Logged("Bypass", "another account can bypass the application")
+smartasaclient: ErrController = errors.Logged("Controller", "the application does not control the asset")
+smartasaclient: ReportedConfig struct { Total uint64 Decimals uint32 DefaultFrozen bool UnitName string Name string URL string MetadataHash bytes Manager address Reserve address Freeze address Clawback address }
+smartasaclient: func Held(id uint64) uint64
+smartasaclient: func OptIn(id uint64)
+smartasaclient: func Send(id, controller, amount uint64, to address)
+smartasaclient: func Verify(id, controller uint64)
+tx: ActionClearState uint64 = 3
+tx: ActionCloseOut uint64 = 2
+tx: ActionDeleteApplication uint64 = 5
+tx: ActionNoOp uint64 = 0
+tx: ActionOptIn uint64 = 1
+tx: ActionUpdateApplication uint64 = 4
+tx: KindApplicationCall uint64 = 6
+tx: KindAssetConfig uint64 = 3
+tx: KindAssetFreeze uint64 = 5
+tx: KindAssetTransfer uint64 = 4
+tx: KindKeyRegistration uint64 = 2
+tx: KindPayment uint64 = 1
+tx: func AppArg(i uint64) bytes
+tx: func ApplicationID() uint64
+tx: func AssetCloseTo() address
+tx: func CloseRemainderTo() address
+tx: func Fee() uint64
+tx: func FirstValid() uint64
+tx: func GroupIndex() uint64
+tx: func ID() bytes
+tx: func LastValid() uint64
+tx: func Lease() bytes
+tx: func Note() bytes
+tx: func NumAppArgs() uint64
+tx: func OnCompletion() uint64
+tx: func RekeyTo() address
+tx: func Sender() address
+tx: func TypeEnum() uint64

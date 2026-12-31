@@ -1,0 +1,753 @@
+# op opcode mode inputs outputs immediates cost; field op name number type mode cost
+op	err	00	3	-	-	-	1
+op	sha256	01	3	[]byte	[32]byte	-	35
+op	keccak256	02	3	[]byte	[32]byte	-	130
+op	sha512_256	03	3	[]byte	[32]byte	-	45
+op	ed25519verify	04	3	[]byte,[64]byte,[32]byte	bool	-	1900
+op	ecdsa_verify	05	3	[32]byte,[32]byte,[32]byte,[32]byte,[32]byte	bool	field	field
+field	ecdsa_verify	Secp256k1	0		0	1700
+field	ecdsa_verify	Secp256r1	1		0	2500
+op	ecdsa_pk_decompress	06	3	[33]byte	[32]byte,[32]byte	field	field
+field	ecdsa_pk_decompress	Secp256k1	0		0	650
+field	ecdsa_pk_decompress	Secp256r1	1		0	2400
+op	ecdsa_pk_recover	07	3	[32]byte,uint64,[32]byte,[32]byte	[32]byte,[32]byte	field	2000
+field	ecdsa_pk_recover	Secp256k1	0		0	
+field	ecdsa_pk_recover	Secp256r1	1		0	
+op	+	08	3	uint64,uint64	uint64	-	1
+op	-	09	3	uint64,uint64	uint64	-	1
+op	/	0a	3	uint64,uint64	uint64	-	1
+op	*	0b	3	uint64,uint64	uint64	-	1
+op	<	0c	3	uint64,uint64	bool	-	1
+op	>	0d	3	uint64,uint64	bool	-	1
+op	<=	0e	3	uint64,uint64	bool	-	1
+op	>=	0f	3	uint64,uint64	bool	-	1
+op	&&	10	3	uint64,uint64	bool	-	1
+op	||	11	3	uint64,uint64	bool	-	1
+op	==	12	3	any,any	bool	-	1
+op	!=	13	3	any,any	bool	-	1
+op	!	14	3	uint64	uint64	-	1
+op	len	15	3	[]byte	uint64	-	1
+op	itob	16	3	uint64	[8]byte	-	1
+op	btoi	17	3	[]byte	uint64	-	1
+op	%	18	3	uint64,uint64	uint64	-	1
+op	|	19	3	uint64,uint64	uint64	-	1
+op	&	1a	3	uint64,uint64	uint64	-	1
+op	^	1b	3	uint64,uint64	uint64	-	1
+op	~	1c	3	uint64	uint64	-	1
+op	mulw	1d	3	uint64,uint64	uint64,uint64	-	1
+op	addw	1e	3	uint64,uint64	uint64,uint64	-	1
+op	divmodw	1f	3	uint64,uint64,uint64,uint64	uint64,uint64,uint64,uint64	-	20
+op	intcblock	20	3	-	-	varuint_count_[varuint_...]	1
+op	intc	21	3	-	uint64	uint8	1
+op	intc_0	22	3	-	uint64	-	1
+op	intc_1	23	3	-	uint64	-	1
+op	intc_2	24	3	-	uint64	-	1
+op	intc_3	25	3	-	uint64	-	1
+op	bytecblock	26	3	-	-	varuint_count_[varuint_length_bytes_...]	1
+op	bytec	27	3	-	[]byte	uint8	1
+op	bytec_0	28	3	-	[]byte	-	1
+op	bytec_1	29	3	-	[]byte	-	1
+op	bytec_2	2a	3	-	[]byte	-	1
+op	bytec_3	2b	3	-	[]byte	-	1
+op	arg	2c	1	-	[]byte	uint8	1
+op	arg_0	2d	1	-	[]byte	-	1
+op	arg_1	2e	1	-	[]byte	-	1
+op	arg_2	2f	1	-	[]byte	-	1
+op	arg_3	30	1	-	[]byte	-	1
+op	txn	31	3	-	any	field	1
+field	txn	Sender	0	address	0	
+field	txn	Fee	1	uint64	0	
+field	txn	FirstValid	2	uint64	0	
+field	txn	FirstValidTime	3	uint64	0	
+field	txn	LastValid	4	uint64	0	
+field	txn	Note	5	[]byte	0	
+field	txn	Lease	6	[32]byte	0	
+field	txn	Receiver	7	address	0	
+field	txn	Amount	8	uint64	0	
+field	txn	CloseRemainderTo	9	address	0	
+field	txn	VotePK	10	[32]byte	0	
+field	txn	SelectionPK	11	[32]byte	0	
+field	txn	VoteFirst	12	uint64	0	
+field	txn	VoteLast	13	uint64	0	
+field	txn	VoteKeyDilution	14	uint64	0	
+field	txn	Type	15	[]byte	0	
+field	txn	TypeEnum	16	uint64	0	
+field	txn	XferAsset	17	uint64	0	
+field	txn	AssetAmount	18	uint64	0	
+field	txn	AssetSender	19	address	0	
+field	txn	AssetReceiver	20	address	0	
+field	txn	AssetCloseTo	21	address	0	
+field	txn	GroupIndex	22	uint64	0	
+field	txn	TxID	23	[32]byte	0	
+field	txn	ApplicationID	24	uint64	0	
+field	txn	OnCompletion	25	uint64	0	
+field	txn	NumAppArgs	27	uint64	0	
+field	txn	NumAccounts	29	uint64	0	
+field	txn	ApprovalProgram	30	[]byte	0	
+field	txn	ClearStateProgram	31	[]byte	0	
+field	txn	RekeyTo	32	address	0	
+field	txn	ConfigAsset	33	uint64	0	
+field	txn	ConfigAssetTotal	34	uint64	0	
+field	txn	ConfigAssetDecimals	35	uint64	0	
+field	txn	ConfigAssetDefaultFrozen	36	bool	0	
+field	txn	ConfigAssetUnitName	37	[]byte	0	
+field	txn	ConfigAssetName	38	[]byte	0	
+field	txn	ConfigAssetURL	39	[]byte	0	
+field	txn	ConfigAssetMetadataHash	40	[32]byte	0	
+field	txn	ConfigAssetManager	41	address	0	
+field	txn	ConfigAssetReserve	42	address	0	
+field	txn	ConfigAssetFreeze	43	address	0	
+field	txn	ConfigAssetClawback	44	address	0	
+field	txn	FreezeAsset	45	uint64	0	
+field	txn	FreezeAssetAccount	46	address	0	
+field	txn	FreezeAssetFrozen	47	bool	0	
+field	txn	NumAssets	49	uint64	0	
+field	txn	NumApplications	51	uint64	0	
+field	txn	GlobalNumUint	52	uint64	0	
+field	txn	GlobalNumByteSlice	53	uint64	0	
+field	txn	LocalNumUint	54	uint64	0	
+field	txn	LocalNumByteSlice	55	uint64	0	
+field	txn	ExtraProgramPages	56	uint64	0	
+field	txn	Nonparticipation	57	bool	0	
+field	txn	NumLogs	59	uint64	2	
+field	txn	CreatedAssetID	60	uint64	2	
+field	txn	CreatedApplicationID	61	uint64	2	
+field	txn	LastLog	62	[]byte	2	
+field	txn	StateProofPK	63	[64]byte	0	
+field	txn	NumApprovalProgramPages	65	uint64	0	
+field	txn	NumClearStateProgramPages	67	uint64	0	
+field	txn	RejectVersion	68	uint64	0	
+op	global	32	3	-	any	field	1
+field	global	MinTxnFee	0	uint64	0	
+field	global	MinBalance	1	uint64	0	
+field	global	MaxTxnLife	2	uint64	0	
+field	global	ZeroAddress	3	address	0	
+field	global	GroupSize	4	uint64	0	
+field	global	LogicSigVersion	5	uint64	0	
+field	global	Round	6	uint64	2	
+field	global	LatestTimestamp	7	uint64	2	
+field	global	CurrentApplicationID	8	uint64	2	
+field	global	CreatorAddress	9	address	2	
+field	global	CurrentApplicationAddress	10	address	2	
+field	global	GroupID	11	[32]byte	0	
+field	global	OpcodeBudget	12	uint64	0	
+field	global	CallerApplicationID	13	uint64	2	
+field	global	CallerApplicationAddress	14	address	2	
+field	global	AssetCreateMinBalance	15	uint64	0	
+field	global	AssetOptInMinBalance	16	uint64	0	
+field	global	GenesisHash	17	[32]byte	0	
+field	global	PayoutsEnabled	18	bool	0	
+field	global	PayoutsGoOnlineFee	19	uint64	0	
+field	global	PayoutsPercent	20	uint64	0	
+field	global	PayoutsMinBalance	21	uint64	0	
+field	global	PayoutsMaxBalance	22	uint64	0	
+op	gtxn	33	3	-	any	uint8,field	1
+field	gtxn	Sender	0	address	0	
+field	gtxn	Fee	1	uint64	0	
+field	gtxn	FirstValid	2	uint64	0	
+field	gtxn	FirstValidTime	3	uint64	0	
+field	gtxn	LastValid	4	uint64	0	
+field	gtxn	Note	5	[]byte	0	
+field	gtxn	Lease	6	[32]byte	0	
+field	gtxn	Receiver	7	address	0	
+field	gtxn	Amount	8	uint64	0	
+field	gtxn	CloseRemainderTo	9	address	0	
+field	gtxn	VotePK	10	[32]byte	0	
+field	gtxn	SelectionPK	11	[32]byte	0	
+field	gtxn	VoteFirst	12	uint64	0	
+field	gtxn	VoteLast	13	uint64	0	
+field	gtxn	VoteKeyDilution	14	uint64	0	
+field	gtxn	Type	15	[]byte	0	
+field	gtxn	TypeEnum	16	uint64	0	
+field	gtxn	XferAsset	17	uint64	0	
+field	gtxn	AssetAmount	18	uint64	0	
+field	gtxn	AssetSender	19	address	0	
+field	gtxn	AssetReceiver	20	address	0	
+field	gtxn	AssetCloseTo	21	address	0	
+field	gtxn	GroupIndex	22	uint64	0	
+field	gtxn	TxID	23	[32]byte	0	
+field	gtxn	ApplicationID	24	uint64	0	
+field	gtxn	OnCompletion	25	uint64	0	
+field	gtxn	NumAppArgs	27	uint64	0	
+field	gtxn	NumAccounts	29	uint64	0	
+field	gtxn	ApprovalProgram	30	[]byte	0	
+field	gtxn	ClearStateProgram	31	[]byte	0	
+field	gtxn	RekeyTo	32	address	0	
+field	gtxn	ConfigAsset	33	uint64	0	
+field	gtxn	ConfigAssetTotal	34	uint64	0	
+field	gtxn	ConfigAssetDecimals	35	uint64	0	
+field	gtxn	ConfigAssetDefaultFrozen	36	bool	0	
+field	gtxn	ConfigAssetUnitName	37	[]byte	0	
+field	gtxn	ConfigAssetName	38	[]byte	0	
+field	gtxn	ConfigAssetURL	39	[]byte	0	
+field	gtxn	ConfigAssetMetadataHash	40	[32]byte	0	
+field	gtxn	ConfigAssetManager	41	address	0	
+field	gtxn	ConfigAssetReserve	42	address	0	
+field	gtxn	ConfigAssetFreeze	43	address	0	
+field	gtxn	ConfigAssetClawback	44	address	0	
+field	gtxn	FreezeAsset	45	uint64	0	
+field	gtxn	FreezeAssetAccount	46	address	0	
+field	gtxn	FreezeAssetFrozen	47	bool	0	
+field	gtxn	NumAssets	49	uint64	0	
+field	gtxn	NumApplications	51	uint64	0	
+field	gtxn	GlobalNumUint	52	uint64	0	
+field	gtxn	GlobalNumByteSlice	53	uint64	0	
+field	gtxn	LocalNumUint	54	uint64	0	
+field	gtxn	LocalNumByteSlice	55	uint64	0	
+field	gtxn	ExtraProgramPages	56	uint64	0	
+field	gtxn	Nonparticipation	57	bool	0	
+field	gtxn	NumLogs	59	uint64	2	
+field	gtxn	CreatedAssetID	60	uint64	2	
+field	gtxn	CreatedApplicationID	61	uint64	2	
+field	gtxn	LastLog	62	[]byte	2	
+field	gtxn	StateProofPK	63	[64]byte	0	
+field	gtxn	NumApprovalProgramPages	65	uint64	0	
+field	gtxn	NumClearStateProgramPages	67	uint64	0	
+field	gtxn	RejectVersion	68	uint64	0	
+op	load	34	3	-	any	uint8	1
+op	store	35	3	any	-	uint8	1
+op	txna	36	3	-	any	field,uint8	1
+field	txna	ApplicationArgs	26	[]byte	0	
+field	txna	Accounts	28	address	0	
+field	txna	Assets	48	uint64	0	
+field	txna	Applications	50	uint64	0	
+field	txna	Logs	58	[]byte	2	
+field	txna	ApprovalProgramPages	64	[]byte	0	
+field	txna	ClearStateProgramPages	66	[]byte	0	
+op	gtxna	37	3	-	any	uint8,field,uint8	1
+field	gtxna	ApplicationArgs	26	[]byte	0	
+field	gtxna	Accounts	28	address	0	
+field	gtxna	Assets	48	uint64	0	
+field	gtxna	Applications	50	uint64	0	
+field	gtxna	Logs	58	[]byte	2	
+field	gtxna	ApprovalProgramPages	64	[]byte	0	
+field	gtxna	ClearStateProgramPages	66	[]byte	0	
+op	gtxns	38	3	uint64	any	field	1
+field	gtxns	Sender	0	address	0	
+field	gtxns	Fee	1	uint64	0	
+field	gtxns	FirstValid	2	uint64	0	
+field	gtxns	FirstValidTime	3	uint64	0	
+field	gtxns	LastValid	4	uint64	0	
+field	gtxns	Note	5	[]byte	0	
+field	gtxns	Lease	6	[32]byte	0	
+field	gtxns	Receiver	7	address	0	
+field	gtxns	Amount	8	uint64	0	
+field	gtxns	CloseRemainderTo	9	address	0	
+field	gtxns	VotePK	10	[32]byte	0	
+field	gtxns	SelectionPK	11	[32]byte	0	
+field	gtxns	VoteFirst	12	uint64	0	
+field	gtxns	VoteLast	13	uint64	0	
+field	gtxns	VoteKeyDilution	14	uint64	0	
+field	gtxns	Type	15	[]byte	0	
+field	gtxns	TypeEnum	16	uint64	0	
+field	gtxns	XferAsset	17	uint64	0	
+field	gtxns	AssetAmount	18	uint64	0	
+field	gtxns	AssetSender	19	address	0	
+field	gtxns	AssetReceiver	20	address	0	
+field	gtxns	AssetCloseTo	21	address	0	
+field	gtxns	GroupIndex	22	uint64	0	
+field	gtxns	TxID	23	[32]byte	0	
+field	gtxns	ApplicationID	24	uint64	0	
+field	gtxns	OnCompletion	25	uint64	0	
+field	gtxns	NumAppArgs	27	uint64	0	
+field	gtxns	NumAccounts	29	uint64	0	
+field	gtxns	ApprovalProgram	30	[]byte	0	
+field	gtxns	ClearStateProgram	31	[]byte	0	
+field	gtxns	RekeyTo	32	address	0	
+field	gtxns	ConfigAsset	33	uint64	0	
+field	gtxns	ConfigAssetTotal	34	uint64	0	
+field	gtxns	ConfigAssetDecimals	35	uint64	0	
+field	gtxns	ConfigAssetDefaultFrozen	36	bool	0	
+field	gtxns	ConfigAssetUnitName	37	[]byte	0	
+field	gtxns	ConfigAssetName	38	[]byte	0	
+field	gtxns	ConfigAssetURL	39	[]byte	0	
+field	gtxns	ConfigAssetMetadataHash	40	[32]byte	0	
+field	gtxns	ConfigAssetManager	41	address	0	
+field	gtxns	ConfigAssetReserve	42	address	0	
+field	gtxns	ConfigAssetFreeze	43	address	0	
+field	gtxns	ConfigAssetClawback	44	address	0	
+field	gtxns	FreezeAsset	45	uint64	0	
+field	gtxns	FreezeAssetAccount	46	address	0	
+field	gtxns	FreezeAssetFrozen	47	bool	0	
+field	gtxns	NumAssets	49	uint64	0	
+field	gtxns	NumApplications	51	uint64	0	
+field	gtxns	GlobalNumUint	52	uint64	0	
+field	gtxns	GlobalNumByteSlice	53	uint64	0	
+field	gtxns	LocalNumUint	54	uint64	0	
+field	gtxns	LocalNumByteSlice	55	uint64	0	
+field	gtxns	ExtraProgramPages	56	uint64	0	
+field	gtxns	Nonparticipation	57	bool	0	
+field	gtxns	NumLogs	59	uint64	2	
+field	gtxns	CreatedAssetID	60	uint64	2	
+field	gtxns	CreatedApplicationID	61	uint64	2	
+field	gtxns	LastLog	62	[]byte	2	
+field	gtxns	StateProofPK	63	[64]byte	0	
+field	gtxns	NumApprovalProgramPages	65	uint64	0	
+field	gtxns	NumClearStateProgramPages	67	uint64	0	
+field	gtxns	RejectVersion	68	uint64	0	
+op	gtxnsa	39	3	uint64	any	field,uint8	1
+field	gtxnsa	ApplicationArgs	26	[]byte	0	
+field	gtxnsa	Accounts	28	address	0	
+field	gtxnsa	Assets	48	uint64	0	
+field	gtxnsa	Applications	50	uint64	0	
+field	gtxnsa	Logs	58	[]byte	2	
+field	gtxnsa	ApprovalProgramPages	64	[]byte	0	
+field	gtxnsa	ClearStateProgramPages	66	[]byte	0	
+op	gload	3a	2	-	any	uint8,uint8	1
+op	gloads	3b	2	uint64	any	uint8	1
+op	gaid	3c	2	-	uint64	uint8	1
+op	gaids	3d	2	uint64	uint64	-	1
+op	loads	3e	3	uint64	any	-	1
+op	stores	3f	3	uint64,any	-	-	1
+op	bnz	40	3	uint64	-	varint_(zigzag)	1
+op	bz	41	3	uint64	-	varint_(zigzag)	1
+op	b	42	3	-	-	varint_(zigzag)	1
+op	return	43	3	uint64	-	-	1
+op	assert	44	3	uint64	-	-	1
+op	bury	45	3	any	-	uint8	1
+op	popn	46	3	-	-	uint8	1
+op	dupn	47	3	any	-	uint8	1
+op	pop	48	3	any	-	-	1
+op	dup	49	3	any	any,any	-	1
+op	dup2	4a	3	any,any	any,any,any,any	-	1
+op	dig	4b	3	any	any,any	uint8	1
+op	swap	4c	3	any,any	any,any	-	1
+op	select	4d	3	any,any,uint64	any	-	1
+op	cover	4e	3	any	any	uint8	1
+op	uncover	4f	3	any	any	uint8	1
+op	concat	50	3	[]byte,[]byte	[]byte	-	1
+op	substring	51	3	[]byte	[]byte	uint8,uint8	1
+op	substring3	52	3	[]byte,uint64,uint64	[]byte	-	1
+op	getbit	53	3	any,uint64	uint64	-	1
+op	setbit	54	3	any,uint64,uint64	any	-	1
+op	getbyte	55	3	[]byte,uint64	uint64	-	1
+op	setbyte	56	3	[]byte,uint64,uint64	[]byte	-	1
+op	extract	57	3	[]byte	[]byte	uint8,uint8	1
+op	extract3	58	3	[]byte,uint64,uint64	[]byte	-	1
+op	extract_uint16	59	3	[]byte,uint64	uint64	-	1
+op	extract_uint32	5a	3	[]byte,uint64	uint64	-	1
+op	extract_uint64	5b	3	[]byte,uint64	uint64	-	1
+op	replace2	5c	3	[]byte,[]byte	[]byte	uint8	1
+op	replace3	5d	3	[]byte,uint64,[]byte	[]byte	-	1
+op	base64_decode	5e	3	[]byte	[]byte	field	1+1/16:A
+field	base64_decode	URLEncoding	0	any	0	
+field	base64_decode	StdEncoding	1	any	0	
+op	json_ref	5f	3	[]byte,[]byte	any	field	25+2/7:A
+field	json_ref	JSONString	0	[]byte	0	
+field	json_ref	JSONUint64	1	uint64	0	
+field	json_ref	JSONObject	2	[]byte	0	
+op	balance	60	2	any	uint64	-	1
+op	app_opted_in	61	2	any,uint64	bool	-	1
+op	app_local_get	62	2	any,stateKey	any	-	1
+op	app_local_get_ex	63	2	any,uint64,stateKey	any,bool	-	1
+op	app_global_get	64	2	stateKey	any	-	1
+op	app_global_get_ex	65	2	uint64,stateKey	any,bool	-	1
+op	app_local_put	66	2	any,stateKey,any	-	-	1
+op	app_global_put	67	2	stateKey,any	-	-	1
+op	app_local_del	68	2	any,stateKey	-	-	1
+op	app_global_del	69	2	stateKey	-	-	1
+op	asset_holding_get	70	2	any,uint64	any,bool	field	1
+field	asset_holding_get	AssetBalance	0	uint64	0	
+field	asset_holding_get	AssetFrozen	1	bool	0	
+op	asset_params_get	71	2	uint64	any,bool	field	1
+field	asset_params_get	AssetTotal	0	uint64	0	
+field	asset_params_get	AssetDecimals	1	uint64	0	
+field	asset_params_get	AssetDefaultFrozen	2	bool	0	
+field	asset_params_get	AssetUnitName	3	[]byte	0	
+field	asset_params_get	AssetName	4	[]byte	0	
+field	asset_params_get	AssetURL	5	[]byte	0	
+field	asset_params_get	AssetMetadataHash	6	[32]byte	0	
+field	asset_params_get	AssetManager	7	address	0	
+field	asset_params_get	AssetReserve	8	address	0	
+field	asset_params_get	AssetFreeze	9	address	0	
+field	asset_params_get	AssetClawback	10	address	0	
+field	asset_params_get	AssetCreator	11	address	0	
+op	app_params_get	72	2	uint64	any,bool	field	1
+field	app_params_get	AppApprovalProgram	0	[]byte	0	
+field	app_params_get	AppClearStateProgram	1	[]byte	0	
+field	app_params_get	AppGlobalNumUint	2	uint64	0	
+field	app_params_get	AppGlobalNumByteSlice	3	uint64	0	
+field	app_params_get	AppLocalNumUint	4	uint64	0	
+field	app_params_get	AppLocalNumByteSlice	5	uint64	0	
+field	app_params_get	AppExtraProgramPages	6	uint64	0	
+field	app_params_get	AppCreator	7	address	0	
+field	app_params_get	AppAddress	8	address	0	
+field	app_params_get	AppVersion	9	uint64	0	
+field	app_params_get	AppSizeSponsor	10	address	0	
+field	app_params_get	AppForeignBoxReads	11	bool	0	
+field	app_params_get	AppFamilyBoxAccess	12	bool	0	
+op	acct_params_get	73	2	any	any,bool	field	1
+field	acct_params_get	AcctBalance	0	uint64	0	
+field	acct_params_get	AcctMinBalance	1	uint64	0	
+field	acct_params_get	AcctAuthAddr	2	address	0	
+field	acct_params_get	AcctTotalNumUint	3	uint64	0	
+field	acct_params_get	AcctTotalNumByteSlice	4	uint64	0	
+field	acct_params_get	AcctTotalExtraAppPages	5	uint64	0	
+field	acct_params_get	AcctTotalAppsCreated	6	uint64	0	
+field	acct_params_get	AcctTotalAppsOptedIn	7	uint64	0	
+field	acct_params_get	AcctTotalAssetsCreated	8	uint64	0	
+field	acct_params_get	AcctTotalAssets	9	uint64	0	
+field	acct_params_get	AcctTotalBoxes	10	uint64	0	
+field	acct_params_get	AcctTotalBoxBytes	11	uint64	0	
+field	acct_params_get	AcctIncentiveEligible	12	bool	0	
+field	acct_params_get	AcctLastProposed	13	uint64	0	
+field	acct_params_get	AcctLastHeartbeat	14	uint64	0	
+op	voter_params_get	74	2	any	any,bool	field	1
+field	voter_params_get	VoterBalance	0	uint64	0	
+field	voter_params_get	VoterIncentiveEligible	1	bool	0	
+op	online_stake	75	2	-	uint64	-	1
+op	app_params_set	76	2	uint64	-	field	1
+field	app_params_set	AppForeignBoxReads	11	bool	0	
+field	app_params_set	AppFamilyBoxAccess	12	bool	0	
+op	min_balance	78	2	any	uint64	-	1
+op	pushbytes	80	3	-	[]byte	varuint_length_bytes	1
+op	pushint	81	3	-	uint64	varuint	1
+op	pushbytess	82	3	-	-	varuint_count_[varuint_length_bytes_...]	1
+op	pushints	83	3	-	-	varuint_count_[varuint_...]	1
+op	ed25519verify_bare	84	3	[]byte,[64]byte,[32]byte	bool	-	1900
+op	falcon_verify	85	3	[]byte,[]byte,[1793]byte	bool	-	1700
+op	sha512	87	3	[]byte	[64]byte	-	15+2/32:A
+op	callsub	88	3	-	-	varint_(zigzag)	1
+op	retsub	89	3	-	-	-	1
+op	proto	8a	3	-	-	uint8,uint8	1
+op	frame_dig	8b	3	-	any	int8	1
+op	frame_bury	8c	3	any	-	int8	1
+op	switch	8d	3	uint64	-	varuint_count_[int16_(big-endian)_...]	1
+op	match	8e	3	any	-	varuint_count_[int16_(big-endian)_...]	1
+op	shl	90	3	uint64,uint64	uint64	-	1
+op	shr	91	3	uint64,uint64	uint64	-	1
+op	sqrt	92	3	uint64	uint64	-	4
+op	bitlen	93	3	any	uint64	-	1
+op	exp	94	3	uint64,uint64	uint64	-	1
+op	expw	95	3	uint64,uint64	uint64,uint64	-	10
+op	bsqrt	96	3	bigint	bigint	-	40
+op	divw	97	3	uint64,uint64,uint64	uint64	-	1
+op	sha3_256	98	3	[]byte	[32]byte	-	130
+op	b+	a0	3	bigint,bigint	[]byte	-	10
+op	b-	a1	3	bigint,bigint	bigint	-	10
+op	b/	a2	3	bigint,bigint	bigint	-	20
+op	b*	a3	3	bigint,bigint	[]byte	-	20
+op	b<	a4	3	bigint,bigint	bool	-	1
+op	b>	a5	3	bigint,bigint	bool	-	1
+op	b<=	a6	3	bigint,bigint	bool	-	1
+op	b>=	a7	3	bigint,bigint	bool	-	1
+op	b==	a8	3	bigint,bigint	bool	-	1
+op	b!=	a9	3	bigint,bigint	bool	-	1
+op	b%	aa	3	bigint,bigint	bigint	-	20
+op	b|	ab	3	[]byte,[]byte	[]byte	-	6
+op	b&	ac	3	[]byte,[]byte	[]byte	-	6
+op	b^	ad	3	[]byte,[]byte	[]byte	-	6
+op	b~	ae	3	[]byte	[]byte	-	4
+op	bzero	af	3	uint64	[]byte	-	1
+op	log	b0	2	[]byte	-	-	1
+op	itxn_begin	b1	2	-	-	-	1
+op	itxn_field	b2	2	any	-	field	1
+field	itxn_field	Sender	0	address	0	
+field	itxn_field	Fee	1	uint64	0	
+field	itxn_field	Note	5	[]byte	0	
+field	itxn_field	Receiver	7	address	0	
+field	itxn_field	Amount	8	uint64	0	
+field	itxn_field	CloseRemainderTo	9	address	0	
+field	itxn_field	VotePK	10	[32]byte	0	
+field	itxn_field	SelectionPK	11	[32]byte	0	
+field	itxn_field	VoteFirst	12	uint64	0	
+field	itxn_field	VoteLast	13	uint64	0	
+field	itxn_field	VoteKeyDilution	14	uint64	0	
+field	itxn_field	Type	15	[]byte	0	
+field	itxn_field	TypeEnum	16	uint64	0	
+field	itxn_field	XferAsset	17	uint64	0	
+field	itxn_field	AssetAmount	18	uint64	0	
+field	itxn_field	AssetSender	19	address	0	
+field	itxn_field	AssetReceiver	20	address	0	
+field	itxn_field	AssetCloseTo	21	address	0	
+field	itxn_field	ApplicationID	24	uint64	0	
+field	itxn_field	OnCompletion	25	uint64	0	
+field	itxn_field	ApplicationArgs	26	[]byte	0	
+field	itxn_field	Accounts	28	address	0	
+field	itxn_field	ApprovalProgram	30	[]byte	0	
+field	itxn_field	ClearStateProgram	31	[]byte	0	
+field	itxn_field	RekeyTo	32	address	0	
+field	itxn_field	ConfigAsset	33	uint64	0	
+field	itxn_field	ConfigAssetTotal	34	uint64	0	
+field	itxn_field	ConfigAssetDecimals	35	uint64	0	
+field	itxn_field	ConfigAssetDefaultFrozen	36	bool	0	
+field	itxn_field	ConfigAssetUnitName	37	[]byte	0	
+field	itxn_field	ConfigAssetName	38	[]byte	0	
+field	itxn_field	ConfigAssetURL	39	[]byte	0	
+field	itxn_field	ConfigAssetMetadataHash	40	[32]byte	0	
+field	itxn_field	ConfigAssetManager	41	address	0	
+field	itxn_field	ConfigAssetReserve	42	address	0	
+field	itxn_field	ConfigAssetFreeze	43	address	0	
+field	itxn_field	ConfigAssetClawback	44	address	0	
+field	itxn_field	FreezeAsset	45	uint64	0	
+field	itxn_field	FreezeAssetAccount	46	address	0	
+field	itxn_field	FreezeAssetFrozen	47	bool	0	
+field	itxn_field	Assets	48	uint64	0	
+field	itxn_field	Applications	50	uint64	0	
+field	itxn_field	GlobalNumUint	52	uint64	0	
+field	itxn_field	GlobalNumByteSlice	53	uint64	0	
+field	itxn_field	LocalNumUint	54	uint64	0	
+field	itxn_field	LocalNumByteSlice	55	uint64	0	
+field	itxn_field	ExtraProgramPages	56	uint64	0	
+field	itxn_field	Nonparticipation	57	bool	0	
+field	itxn_field	StateProofPK	63	[64]byte	0	
+field	itxn_field	ApprovalProgramPages	64	[]byte	0	
+field	itxn_field	ClearStateProgramPages	66	[]byte	0	
+field	itxn_field	RejectVersion	68	uint64	0	
+op	itxn_submit	b3	2	-	-	-	1
+op	itxn	b4	2	-	any	field	1
+field	itxn	Sender	0	address	0	
+field	itxn	Fee	1	uint64	0	
+field	itxn	FirstValid	2	uint64	0	
+field	itxn	FirstValidTime	3	uint64	0	
+field	itxn	LastValid	4	uint64	0	
+field	itxn	Note	5	[]byte	0	
+field	itxn	Lease	6	[32]byte	0	
+field	itxn	Receiver	7	address	0	
+field	itxn	Amount	8	uint64	0	
+field	itxn	CloseRemainderTo	9	address	0	
+field	itxn	VotePK	10	[32]byte	0	
+field	itxn	SelectionPK	11	[32]byte	0	
+field	itxn	VoteFirst	12	uint64	0	
+field	itxn	VoteLast	13	uint64	0	
+field	itxn	VoteKeyDilution	14	uint64	0	
+field	itxn	Type	15	[]byte	0	
+field	itxn	TypeEnum	16	uint64	0	
+field	itxn	XferAsset	17	uint64	0	
+field	itxn	AssetAmount	18	uint64	0	
+field	itxn	AssetSender	19	address	0	
+field	itxn	AssetReceiver	20	address	0	
+field	itxn	AssetCloseTo	21	address	0	
+field	itxn	GroupIndex	22	uint64	0	
+field	itxn	TxID	23	[32]byte	0	
+field	itxn	ApplicationID	24	uint64	0	
+field	itxn	OnCompletion	25	uint64	0	
+field	itxn	NumAppArgs	27	uint64	0	
+field	itxn	NumAccounts	29	uint64	0	
+field	itxn	ApprovalProgram	30	[]byte	0	
+field	itxn	ClearStateProgram	31	[]byte	0	
+field	itxn	RekeyTo	32	address	0	
+field	itxn	ConfigAsset	33	uint64	0	
+field	itxn	ConfigAssetTotal	34	uint64	0	
+field	itxn	ConfigAssetDecimals	35	uint64	0	
+field	itxn	ConfigAssetDefaultFrozen	36	bool	0	
+field	itxn	ConfigAssetUnitName	37	[]byte	0	
+field	itxn	ConfigAssetName	38	[]byte	0	
+field	itxn	ConfigAssetURL	39	[]byte	0	
+field	itxn	ConfigAssetMetadataHash	40	[32]byte	0	
+field	itxn	ConfigAssetManager	41	address	0	
+field	itxn	ConfigAssetReserve	42	address	0	
+field	itxn	ConfigAssetFreeze	43	address	0	
+field	itxn	ConfigAssetClawback	44	address	0	
+field	itxn	FreezeAsset	45	uint64	0	
+field	itxn	FreezeAssetAccount	46	address	0	
+field	itxn	FreezeAssetFrozen	47	bool	0	
+field	itxn	NumAssets	49	uint64	0	
+field	itxn	NumApplications	51	uint64	0	
+field	itxn	GlobalNumUint	52	uint64	0	
+field	itxn	GlobalNumByteSlice	53	uint64	0	
+field	itxn	LocalNumUint	54	uint64	0	
+field	itxn	LocalNumByteSlice	55	uint64	0	
+field	itxn	ExtraProgramPages	56	uint64	0	
+field	itxn	Nonparticipation	57	bool	0	
+field	itxn	NumLogs	59	uint64	0	
+field	itxn	CreatedAssetID	60	uint64	0	
+field	itxn	CreatedApplicationID	61	uint64	0	
+field	itxn	LastLog	62	[]byte	0	
+field	itxn	StateProofPK	63	[64]byte	0	
+field	itxn	NumApprovalProgramPages	65	uint64	0	
+field	itxn	NumClearStateProgramPages	67	uint64	0	
+field	itxn	RejectVersion	68	uint64	0	
+op	itxna	b5	2	-	any	field,uint8	1
+field	itxna	ApplicationArgs	26	[]byte	0	
+field	itxna	Accounts	28	address	0	
+field	itxna	Assets	48	uint64	0	
+field	itxna	Applications	50	uint64	0	
+field	itxna	Logs	58	[]byte	0	
+field	itxna	ApprovalProgramPages	64	[]byte	0	
+field	itxna	ClearStateProgramPages	66	[]byte	0	
+op	itxn_next	b6	2	-	-	-	1
+op	gitxn	b7	2	-	any	uint8,field	1
+field	gitxn	Sender	0	address	0	
+field	gitxn	Fee	1	uint64	0	
+field	gitxn	FirstValid	2	uint64	0	
+field	gitxn	FirstValidTime	3	uint64	0	
+field	gitxn	LastValid	4	uint64	0	
+field	gitxn	Note	5	[]byte	0	
+field	gitxn	Lease	6	[32]byte	0	
+field	gitxn	Receiver	7	address	0	
+field	gitxn	Amount	8	uint64	0	
+field	gitxn	CloseRemainderTo	9	address	0	
+field	gitxn	VotePK	10	[32]byte	0	
+field	gitxn	SelectionPK	11	[32]byte	0	
+field	gitxn	VoteFirst	12	uint64	0	
+field	gitxn	VoteLast	13	uint64	0	
+field	gitxn	VoteKeyDilution	14	uint64	0	
+field	gitxn	Type	15	[]byte	0	
+field	gitxn	TypeEnum	16	uint64	0	
+field	gitxn	XferAsset	17	uint64	0	
+field	gitxn	AssetAmount	18	uint64	0	
+field	gitxn	AssetSender	19	address	0	
+field	gitxn	AssetReceiver	20	address	0	
+field	gitxn	AssetCloseTo	21	address	0	
+field	gitxn	GroupIndex	22	uint64	0	
+field	gitxn	TxID	23	[32]byte	0	
+field	gitxn	ApplicationID	24	uint64	0	
+field	gitxn	OnCompletion	25	uint64	0	
+field	gitxn	NumAppArgs	27	uint64	0	
+field	gitxn	NumAccounts	29	uint64	0	
+field	gitxn	ApprovalProgram	30	[]byte	0	
+field	gitxn	ClearStateProgram	31	[]byte	0	
+field	gitxn	RekeyTo	32	address	0	
+field	gitxn	ConfigAsset	33	uint64	0	
+field	gitxn	ConfigAssetTotal	34	uint64	0	
+field	gitxn	ConfigAssetDecimals	35	uint64	0	
+field	gitxn	ConfigAssetDefaultFrozen	36	bool	0	
+field	gitxn	ConfigAssetUnitName	37	[]byte	0	
+field	gitxn	ConfigAssetName	38	[]byte	0	
+field	gitxn	ConfigAssetURL	39	[]byte	0	
+field	gitxn	ConfigAssetMetadataHash	40	[32]byte	0	
+field	gitxn	ConfigAssetManager	41	address	0	
+field	gitxn	ConfigAssetReserve	42	address	0	
+field	gitxn	ConfigAssetFreeze	43	address	0	
+field	gitxn	ConfigAssetClawback	44	address	0	
+field	gitxn	FreezeAsset	45	uint64	0	
+field	gitxn	FreezeAssetAccount	46	address	0	
+field	gitxn	FreezeAssetFrozen	47	bool	0	
+field	gitxn	NumAssets	49	uint64	0	
+field	gitxn	NumApplications	51	uint64	0	
+field	gitxn	GlobalNumUint	52	uint64	0	
+field	gitxn	GlobalNumByteSlice	53	uint64	0	
+field	gitxn	LocalNumUint	54	uint64	0	
+field	gitxn	LocalNumByteSlice	55	uint64	0	
+field	gitxn	ExtraProgramPages	56	uint64	0	
+field	gitxn	Nonparticipation	57	bool	0	
+field	gitxn	NumLogs	59	uint64	0	
+field	gitxn	CreatedAssetID	60	uint64	0	
+field	gitxn	CreatedApplicationID	61	uint64	0	
+field	gitxn	LastLog	62	[]byte	0	
+field	gitxn	StateProofPK	63	[64]byte	0	
+field	gitxn	NumApprovalProgramPages	65	uint64	0	
+field	gitxn	NumClearStateProgramPages	67	uint64	0	
+field	gitxn	RejectVersion	68	uint64	0	
+op	gitxna	b8	2	-	any	uint8,field,uint8	1
+field	gitxna	ApplicationArgs	26	[]byte	0	
+field	gitxna	Accounts	28	address	0	
+field	gitxna	Assets	48	uint64	0	
+field	gitxna	Applications	50	uint64	0	
+field	gitxna	Logs	58	[]byte	0	
+field	gitxna	ApprovalProgramPages	64	[]byte	0	
+field	gitxna	ClearStateProgramPages	66	[]byte	0	
+op	box_create	b9	2	boxName,uint64	bool	-	1
+op	box_extract	ba	2	boxName,uint64,uint64	[]byte	-	1
+op	box_replace	bb	2	boxName,uint64,[]byte	-	-	1
+op	box_del	bc	2	boxName	bool	-	1
+op	box_len	bd	2	boxName	uint64,bool	-	1
+op	box_get	be	2	boxName	[]byte,bool	-	1
+op	box_put	bf	2	boxName,[]byte	-	-	1
+op	txnas	c0	3	uint64	any	field	1
+field	txnas	ApplicationArgs	26	[]byte	0	
+field	txnas	Accounts	28	address	0	
+field	txnas	Assets	48	uint64	0	
+field	txnas	Applications	50	uint64	0	
+field	txnas	Logs	58	[]byte	2	
+field	txnas	ApprovalProgramPages	64	[]byte	0	
+field	txnas	ClearStateProgramPages	66	[]byte	0	
+op	gtxnas	c1	3	uint64	any	uint8,field	1
+field	gtxnas	ApplicationArgs	26	[]byte	0	
+field	gtxnas	Accounts	28	address	0	
+field	gtxnas	Assets	48	uint64	0	
+field	gtxnas	Applications	50	uint64	0	
+field	gtxnas	Logs	58	[]byte	2	
+field	gtxnas	ApprovalProgramPages	64	[]byte	0	
+field	gtxnas	ClearStateProgramPages	66	[]byte	0	
+op	gtxnsas	c2	3	uint64,uint64	any	field	1
+field	gtxnsas	ApplicationArgs	26	[]byte	0	
+field	gtxnsas	Accounts	28	address	0	
+field	gtxnsas	Assets	48	uint64	0	
+field	gtxnsas	Applications	50	uint64	0	
+field	gtxnsas	Logs	58	[]byte	2	
+field	gtxnsas	ApprovalProgramPages	64	[]byte	0	
+field	gtxnsas	ClearStateProgramPages	66	[]byte	0	
+op	args	c3	1	uint64	[]byte	-	1
+op	gloadss	c4	2	uint64,uint64	any	-	1
+op	itxnas	c5	2	uint64	any	field	1
+field	itxnas	ApplicationArgs	26	[]byte	0	
+field	itxnas	Accounts	28	address	0	
+field	itxnas	Assets	48	uint64	0	
+field	itxnas	Applications	50	uint64	0	
+field	itxnas	Logs	58	[]byte	0	
+field	itxnas	ApprovalProgramPages	64	[]byte	0	
+field	itxnas	ClearStateProgramPages	66	[]byte	0	
+op	gitxnas	c6	2	uint64	any	uint8,field	1
+field	gitxnas	ApplicationArgs	26	[]byte	0	
+field	gitxnas	Accounts	28	address	0	
+field	gitxnas	Assets	48	uint64	0	
+field	gitxnas	Applications	50	uint64	0	
+field	gitxnas	Logs	58	[]byte	0	
+field	gitxnas	ApprovalProgramPages	64	[]byte	0	
+field	gitxnas	ClearStateProgramPages	66	[]byte	0	
+op	vrf_verify	d0	3	[]byte,[80]byte,[32]byte	[64]byte,bool	field	5700
+field	vrf_verify	VrfAlgorand	0		0	
+op	block	d1	3	uint64	any	field	1
+field	block	BlkSeed	0	[32]byte	0	
+field	block	BlkTimestamp	1	uint64	0	
+field	block	BlkProposer	2	address	0	
+field	block	BlkFeesCollected	3	uint64	0	
+field	block	BlkBonus	4	uint64	0	
+field	block	BlkBranch	5	[32]byte	0	
+field	block	BlkFeeSink	6	address	0	
+field	block	BlkProtocol	7	[]byte	0	
+field	block	BlkTxnCounter	8	uint64	0	
+field	block	BlkProposerPayout	9	uint64	0	
+field	block	BlkBranch512	10	[64]byte	0	
+field	block	BlkSha512_256TxnCommitment	11	[32]byte	0	
+field	block	BlkSha256TxnCommitment	12	[32]byte	0	
+field	block	BlkSha512TxnCommitment	13	[64]byte	0	
+op	box_splice	d2	2	boxName,uint64,uint64,[]byte	-	-	1
+op	box_resize	d3	2	boxName,uint64	-	-	1
+op	app_box_create	d401	2	uint64,boxName,uint64	bool	-	1
+op	app_box_extract	d402	2	uint64,boxName,uint64,uint64	[]byte	-	1
+op	app_box_replace	d403	2	uint64,boxName,uint64,[]byte	-	-	1
+op	app_box_del	d404	2	uint64,boxName	bool	-	1
+op	app_box_len	d405	2	uint64,boxName	uint64,bool	-	1
+op	app_box_get	d406	2	uint64,boxName	[]byte,bool	-	1
+op	app_box_put	d407	2	uint64,boxName,[]byte	-	-	1
+op	app_box_splice	d408	2	uint64,boxName,uint64,uint64,[]byte	-	-	1
+op	app_box_resize	d409	2	uint64,boxName,uint64	-	-	1
+op	ec_add	e0	3	[]byte,[]byte	[]byte	field	field
+field	ec_add	BN254g1	0		0	125
+field	ec_add	BN254g2	1		0	170
+field	ec_add	BLS12_381g1	2		0	205
+field	ec_add	BLS12_381g2	3		0	290
+op	ec_scalar_mul	e1	3	[]byte,[]byte	[]byte	field	field
+field	ec_scalar_mul	BN254g1	0		0	1810
+field	ec_scalar_mul	BN254g2	1		0	3430
+field	ec_scalar_mul	BLS12_381g1	2		0	2950
+field	ec_scalar_mul	BLS12_381g2	3		0	6530
+op	ec_pairing_check	e2	3	[]byte,[]byte	bool	field	field
+field	ec_pairing_check	BN254g1	0		0	8000+7400/64:B
+field	ec_pairing_check	BN254g2	1		0	8000+7400/128:B
+field	ec_pairing_check	BLS12_381g1	2		0	13000+10000/96:B
+field	ec_pairing_check	BLS12_381g2	3		0	13000+10000/192:B
+op	ec_multi_scalar_mul	e3	3	[]byte,[]byte	[]byte	field	field
+field	ec_multi_scalar_mul	BN254g1	0		0	3600+90/32:B
+field	ec_multi_scalar_mul	BN254g2	1		0	7200+270/32:B
+field	ec_multi_scalar_mul	BLS12_381g1	2		0	6500+95/32:B
+field	ec_multi_scalar_mul	BLS12_381g2	3		0	14850+485/32:B
+op	ec_subgroup_check	e4	3	[]byte	bool	field	field
+field	ec_subgroup_check	BN254g1	0		0	20
+field	ec_subgroup_check	BN254g2	1		0	3100
+field	ec_subgroup_check	BLS12_381g1	2		0	1850
+field	ec_subgroup_check	BLS12_381g2	3		0	2340
+op	ec_map_to	e5	3	[]byte	[]byte	field	field
+field	ec_map_to	BN254g1	0		0	630
+field	ec_map_to	BN254g2	1		0	3300
+field	ec_map_to	BLS12_381g1	2		0	1950
+field	ec_map_to	BLS12_381g2	3		0	8150
+op	mimc	e6	3	[]byte	[32]byte	field	field
+field	mimc	BN254Mp110	0		0	10+550/32:A
+field	mimc	BLS12_381Mp111	1		0	10+550/32:A
+op	poseidon2	e7	3	[]byte	[32]byte	field	field
+field	poseidon2	BN254t2	0		0	7+350/32:A
+field	poseidon2	BLS12_381t2	1		0	7+350/32:A

@@ -1,0 +1,114 @@
+exchange: 359 groups, 1448 + 4 bytes, peak cost 280
+labels: 153 groups, 390 + 4 bytes, peak cost 162
+pledges: 488 groups, 2039 + 26 bytes, peak cost 1374
+stations: 407 groups, 653 + 4 bytes, peak cost 129
+conformance: 5 groups, 1358 + 4 bytes, peak cost 63
+argkinds: 21 groups, 226 bytes, peak cost 222
+arrays: 34 groups, 1438 + 4 bytes, peak cost 551
+2085 programs, 670517 bytes equal to the pinned assembler
+board: 606 groups, 479 + 4 bytes, peak cost 159
+conformance: 29 groups, 1358 + 4 bytes, peak cost 99
+boxes: 52 groups, 1443 + 4 bytes, peak cost 459
+budget: 87 groups, 320 + 4 bytes, peak cost 126
+budget: 11 groups, 320 + 4 bytes, peak cost 108
+budget: 9 groups, 320 + 4 bytes, peak cost 4662
+math: 91 groups, 688 + 4 bytes, peak cost 82
+values: 10 groups, 1251 + 4 bytes, peak cost 155
+codec: 2300 groups, 380 + 26 bytes, peak cost 305
+699 programs, 200 instructions with 559 fields, 1811606 bytes equal to the pinned assembler
+counter: 17 groups, 79 + 4 bytes, peak cost 38
+context: 15 groups, 1700 + 98 bytes, peak cost 189
+declarations: 340 groups, 1120 + 4 bytes, peak cost 254
+signatures: 26 groups, 1177 + 4 bytes, peak cost 388
+dispatch: 11 groups, 81 + 4 bytes, peak cost 31
+conformance: 12 groups, 1358 + 4 bytes, peak cost 49
+curves: 73 groups, 379 + 4 bytes, peak cost 2570
+curves: 61 groups, 379 + 4 bytes, peak cost 1830
+escrow: 17 groups, 172 bytes, peak cost 43
+events: 10 groups, 388 + 14 bytes, peak cost 150
+factory: 713 groups, 5733 + 4 bytes, peak cost 158
+falcon512: 23 groups, 107 + 4 bytes, peak cost 774
+fixed: 704 groups, 767 + 4 bytes, peak cost 191
+fixedkey: 4 groups, 391 + 4 bytes, peak cost 3376
+context: 367 groups, 1700 + 98 bytes, peak cost 104
+forms: 1129 groups, 2415 + 86 bytes, peak cost 1910
+growing: 327 groups, 2867 + 4 bytes, peak cost 3947
+headeronly: 4 groups, 42 + 1 bytes, peak cost 16
+inner: 10 groups, 1824 + 4 bytes, peak cost 179
+inner: 17 groups, 1824 + 4 bytes, peak cost 79
+inner: 16 groups, 1824 + 4 bytes, peak cost 2234
+inner: 30 groups, 1824 + 4 bytes, peak cost 1041
+inner: 18 groups, 1824 + 4 bytes, peak cost 92
+setters: 1008 groups, 98 of them traps, 49 fields set
+inner: 49 groups, 1824 + 4 bytes, peak cost 396
+1038 programs, 3548 methods and 76 events agree with their ARC-56 files
+2 programs, 271 calls
+numbers: 343 groups, 1606 + 4 bytes, peak cost 266
+late: 113 groups, 298 + 4 bytes, peak cost 116
+later: 225 groups, 3520 + 4 bytes, peak cost 3579
+fields: 645 groups, 225 of them traps
+lifecycle: 36 groups, 439 + 44 bytes, peak cost 89
+limits: 190 groups, 910 + 4 bytes, peak cost 4904
+literals: 355 groups, 1414 + 4 bytes, peak cost 161
+conformance: 52 groups, 1358 + 4 bytes, peak cost 84
+logged: 39 groups, 642 + 4 bytes, peak cost 459
+pieces: 6 groups, 1707 + 4 bytes, peak cost 84436
+loops: 167 groups, 439 + 34 bytes, peak cost 483
+maps: 2519 groups, 3350 + 30 bytes, peak cost 236
+math: 331 groups, 688 + 4 bytes, peak cost 88
+nesting: 15 groups, 188 + 4 bytes, peak cost 936
+numbers: 203 groups, 1606 + 4 bytes, peak cost 256
+oracle: 517 groups, 330 + 4 bytes, peak cost 146
+values: 13 groups, 1251 + 4 bytes, peak cost 143
+otherbox: 3064 groups, 1883 + 11 bytes, peak cost 611
+parts: 706 groups, 1599 + 4 bytes, peak cost 688
+pieces: 191 groups, 1707 + 4 bytes, peak cost 10633
+quantum: 8 groups, 56 bytes, peak cost 759
+signatures: 140 groups, 1177 + 4 bytes, peak cost 10601
+600 programs, 3600 calls, 1002 expected traps
+raw: 24 groups, 1265 + 4 bytes, peak cost 322
+conformance: 19 groups, 1358 + 4 bytes, peak cost 85
+receivers: 349 groups, 2767 + 4 bytes, peak cost 3292
+context: 28 groups, 1700 + 98 bytes, peak cost 79
+remote: 84 groups, 3086 + 4 bytes, peak cost 119
+remote: 15 groups, 3086 + 4 bytes, peak cost 970
+remote: 11 groups, 3086 + 4 bytes, peak cost 626
+remote: 10 groups, 3086 + 4 bytes, peak cost 131
+150 programs, 900 calls to random signatures, 102 packed tails, 1284 transaction arguments, 119 answers refused
+savings: 1422 groups, 1306 + 37 bytes, peak cost 277
+context: 29 groups, 1700 + 98 bytes, peak cost 363
+160 programs, 1440 values accepted, 3040 refused, 2636 updates, 1204 out of bounds, 4 over budget
+shrink: 58 groups, 551 + 4 bytes, peak cost 154
+work: 6 groups, 66 bytes, peak cost 39998
+slices: 1132 groups, 1808 + 4 bytes, peak cost 565
+conformance: 15 groups, 1358 + 4 bytes, peak cost 681
+statements: 922 groups, 2262 + 55 bytes, peak cost 3605
+values: 66 groups, 1251 + 4 bytes, peak cost 66
+swap: 13 groups, 129 bytes, peak cost 116
+tariff-low: 9 groups, 214 + 4 bytes, peak cost 82
+tariff-high: 8 groups, 222 + 4 bytes, peak cost 42
+timestamp: 22 groups, 609 bytes, peak cost 10412
+timestamp-control: 22 groups, 654 bytes, peak cost 10450
+fields: 1144 groups, 303 of them traps
+context: 74 groups, 1700 + 98 bytes, peak cost 195
+arrays: 1077 groups, 1438 + 4 bytes, peak cost 667
+usage: 226 groups, 690 + 10 bytes, peak cost 632
+vault: 603 groups, 469 + 4 bytes, peak cost 127
+widths0: 2626 groups, 2745 + 4 bytes, peak cost 98
+values: 210 groups, 1251 + 4 bytes, peak cost 115
+49705 groups behave the same, total cost 8645689 without the optimizer and 7031982 with it
+457418 runs within their bounds, 727 of 906 named routes and programs reach them, 803 by 90 percent
+AVM 13: falcon512.go:12:49: E_TARGET: falcon_verify FalconDet512 is not in AVM 13
+AVM 13: fixedkey.go:13:9: E_TARGET: bmodexp is not in AVM 13
+AVM 13: m1/testdata/timestamp.go:13:9: E_TARGET: bmodexp is not in AVM 13
+AVM 13: numbers.go:26:12: E_TARGET: an operand of b+ can have 4094 bytes, AVM 13 takes 64: assert its length before, or use another type
+AVM 13: quantum.go:13:9: E_TARGET: falcon_verify FalconDet512 is not in AVM 13
+AVM 13: signatures.go:10:9: E_TARGET: bmodexp is not in AVM 13
+AVM 13: timestamp.go:13:9: E_TARGET: bmodexp is not in AVM 13
+AVM 13: work.go:13:12: E_TARGET: sumhash512 is not in AVM 13
+AVM 13: 2072 programs, 664971 bytes equal to the pinned assembler
+AVM 13: 696 programs, 197 instructions with 555 fields, 1811590 bytes equal to the pinned assembler
+AVM 13: 4438 prices of 197 instructions, 4438 of them exact, the others at most 1.00 times too high
+AVM 13: 48947 groups behave the same, total cost 5007574 under AVM 13 and 6422275 under AVM 14
+AVM 13: 453609 runs within their bounds, 744 of 875 named routes and programs reach them, 800 by 90 percent
+3 faults noticed

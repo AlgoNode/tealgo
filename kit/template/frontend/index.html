@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Savings</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Savings</h1>
+      <p>Application <output id="app">none</output>, account <output id="account">none</output></p>
+      <p>Saved: <output id="held">0</output> Algo</p>
+      <form>
+        <label>Algo <input name="amount" type="number" min="0.000001" step="0.000001" value="1" required /></label>
+        <button type="submit" name="deposit">Deposit</button>
+        <button type="submit" name="withdraw">Withdraw</button>
+      </form>
+      <p id="message" role="status">Starting</p>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

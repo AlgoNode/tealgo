@@ -1,0 +1,8 @@
+# What a later version does differently from the entries of an earlier one, and the text for users.
+# A change that is meant takes these steps:
+# 1. Write a ### heading in CHANGELOG.md with three lines below it, which begin with
+#    "- **What changes.** ", "- **How you notice it.** " and "- **What to do.** ".
+# 2. Add a row here: what differs, a tab, and the text of that heading. What differs is one of
+#      0.9/forms                    a whole entry
+#      0.9/stdlib.txt: LINE         one line of stdlib.txt or keys.txt
+# 3. For an entry, write another one of the same name in the directory of the new version.

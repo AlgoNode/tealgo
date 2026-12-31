@@ -1,0 +1,304 @@
+{
+ "interface": {
+  "arcs": [],
+  "bareActions": {
+   "call": [
+    "NoOp"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "v0",
+      "type": "uint64"
+     },
+     {
+      "name": "v1",
+      "type": "uint64"
+     },
+     {
+      "name": "v2",
+      "type": "bool"
+     }
+    ],
+    "name": "run",
+    "returns": {
+     "type": "(uint64,bool)"
+    }
+   }
+  ],
+  "name": "forms",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "note": {
+      "key": "bg==",
+      "keyType": "AVMString",
+      "valueType": "AVMBytes"
+     },
+     "spare": {
+      "key": "cw==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "total": {
+      "key": "dA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {
+     "seats": {
+      "desc": "Entries for the keys 0 to 2.",
+      "keyType": "uint64",
+      "prefix": "bQ==",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 1,
+     "ints": 5
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "log": "ERR:LOW",
+    "message": "the value is low",
+    "name": "ErrLogged"
+   },
+   {
+    "message": "named",
+    "name": "ErrNamed"
+   }
+  ],
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "ff958435",
+    "signature": "run(uint64,uint64,bool)(uint64,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 1,
+     "uint": 3
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 5
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "74",
+    "name": "total",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "73",
+    "name": "spare",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "6e",
+    "name": "note",
+    "scope": "global",
+    "type": "bytes"
+   },
+   {
+    "keyHex": "6d",
+    "keyType": "uint64",
+    "name": "seats",
+    "scope": "global",
+    "type": "uint64"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000000",
+    "0x000000000000037c",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000080"
+   ],
+   "state": {
+    "global": {
+     "0x6e": "0x",
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000001",
+    "0x00419e056335f158",
+    "0x80"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000100"
+   ],
+   "state": {
+    "global": {
+     "0x6d0000000000000000": "0",
+     "0x6e": "0x",
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000002",
+    "0x000000000e51e42c",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000280"
+   ],
+   "state": {
+    "global": {
+     "0x6e": "0x",
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000d87b187553ee",
+    "0x80"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000300"
+   ],
+   "state": {
+    "global": {
+     "0x6d0000000000000000": "0",
+     "0x6e": "0x",
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000002bc6",
+    "0x00"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000480"
+   ]
+  },
+  {
+   "method": "run(uint64,uint64,bool)(uint64,bool)",
+   "args": [
+    "0x0000000000000005",
+    "0x62d43c1551febbef",
+    "0x80"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x000478797a77",
+    "0x0000",
+    "0x151f7c75000000000000000500"
+   ]
+  }
+ ]
+}

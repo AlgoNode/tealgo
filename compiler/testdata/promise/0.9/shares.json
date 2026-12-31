@@ -1,0 +1,809 @@
+{
+ "node": "it calls other applications",
+ "peers": [
+  "embedded/services.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package shares uses the shared applications of the ARCs by the package arcs.\nThose are embedded/services.go here.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "total",
+      "type": "uint64"
+     },
+     {
+      "name": "digest",
+      "type": "byte[32]"
+     },
+     {
+      "name": "clawback",
+      "type": "address"
+     }
+    ],
+    "name": "mint",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "digest",
+      "type": "byte[32]"
+     }
+    ],
+    "name": "repoint",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "burner",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "name": "burn",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "router",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     },
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "extra",
+      "type": "uint64"
+     }
+    ],
+    "name": "send",
+    "returns": {
+     "type": "address"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "counter",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "supply",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "json",
+      "type": "byte[]"
+     },
+     {
+      "name": "extra",
+      "type": "byte[]"
+     }
+    ],
+    "name": "hashes",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "beacon",
+      "type": "uint64"
+     },
+     {
+      "name": "round",
+      "type": "uint64"
+     },
+     {
+      "name": "data",
+      "type": "byte[]"
+     }
+    ],
+    "name": "random",
+    "returns": {
+     "type": "byte[]"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "coin",
+      "type": "uint64"
+     }
+    ],
+    "desc": "direct calls the methods that no function of the package has.",
+    "name": "direct",
+    "returns": {
+     "type": "(byte[],uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "networks",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64[8],byte[],byte[])"
+    }
+   }
+  ],
+  "name": "shares",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "message": "no such application",
+    "name": "ErrApp",
+    "package": "tealgo/ledger"
+   },
+   {
+    "log": "ERR:NoAsset",
+    "message": "no such asset",
+    "name": "ErrAsset",
+    "package": "tealgo/arcs"
+   },
+   {
+    "log": "ERR:Revocable",
+    "message": "an asset with a clawback address cannot be burned",
+    "name": "ErrClawback",
+    "package": "tealgo/arcs"
+   },
+   {
+    "log": "ERR:NoDigest",
+    "message": "a digest of zeros would remove the reserve address",
+    "name": "ErrDigest",
+    "package": "tealgo/arcs"
+   },
+   {
+    "log": "ERR:NoReserve",
+    "message": "the asset has no reserve address and can never get one",
+    "name": "ErrReserve",
+    "package": "tealgo/arcs"
+   }
+  ],
+  "extraPages": 2,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "0cb1b57a",
+    "signature": "mint(uint64,byte[32],address)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "8f47da26",
+    "signature": "repoint(uint64,byte[32])void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e7788116",
+    "signature": "burn(uint64,uint64,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "8fdc2929",
+    "signature": "send(uint64,uint64,uint64,address,uint64)address",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e1ba6495",
+    "signature": "supply(uint64,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "7407548b",
+    "signature": "hashes(byte[],byte[])(byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b298114b",
+    "signature": "random(uint64,uint64,byte[])byte[]",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "a9cc95c8",
+    "signature": "direct(uint64,uint64)(byte[],uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "be7a99c6",
+    "signature": "networks()(uint64[8],byte[],byte[])",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "mint(uint64,byte[32],address)uint64",
+   "args": [
+    "1000",
+    "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a55e701"
+   ],
+   "sent": [
+    "ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x536861726564 ConfigAssetReserve=0x0101010101010101010101010101010101010101010101010101010101010101 ConfigAssetTotal=1000 ConfigAssetURL=0x74656d706c6174652d697066733a2f2f7b697066736369643a313a7261773a726573657276653a736861322d3235367d ConfigAssetUnitName=0x534852 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "mint(uint64,byte[32],address)uint64",
+   "args": [
+    "1000",
+    "[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
+    "\"$other\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a55e702"
+   ],
+   "sent": [
+    "ConfigAssetClawback=0x3333333333333333333333333333333333333333333333333333333333333333 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x536861726564 ConfigAssetReserve=0x0101010101010101010101010101010101010101010101010101010101010101 ConfigAssetTotal=1000 ConfigAssetURL=0x74656d706c6174652d697066733a2f2f7b697066736369643a313a7261773a726573657276653a736861322d3235367d ConfigAssetUnitName=0x534852 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "repoint(uint64,byte[32])void",
+   "args": [
+    "$asset1",
+    "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ConfigAsset=173401857 ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetReserve=0x0202020202020202020202020202020202020202020202020202020202020202 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "repoint(uint64,byte[32])void",
+   "args": [
+    "999999999",
+    "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+   ],
+   "refs": [
+    "asset 999999999"
+   ],
+   "outcome": "fail",
+   "said": "ERR:NoAsset"
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "$app1",
+    "$asset1",
+    "10"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "ApplicationArgs=0x44f8d5de ApplicationArgs=0x00 ApplicationID=177799169 Assets=173401857 Fee=0 TypeEnum=6",
+    "AssetAmount=10 AssetReceiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "$app1",
+    "$asset1",
+    "5"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "AssetAmount=5 AssetReceiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 Fee=0 TypeEnum=4 XferAsset=173401857"
+   ]
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "$app1",
+    "$asset2",
+    "5"
+   ],
+   "refs": [
+    "asset 173401858"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Revocable"
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "$app1",
+    "999999999",
+    "5"
+   ],
+   "refs": [
+    "asset 999999999"
+   ],
+   "outcome": "fail",
+   "said": "ERR:NoAsset"
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "999999999",
+    "$asset1",
+    "5"
+   ],
+   "refs": [
+    "app 999999999",
+    "asset 173401857"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "send(uint64,uint64,uint64,address,uint64)address",
+   "args": [
+    "$app1",
+    "$asset1",
+    "7",
+    "\"$other\"",
+    "3"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "sent": [
+    "ApplicationArgs=0xcab51fc8 ApplicationArgs=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x000000000a55e701 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "Amount=1237 Fee=0 Receiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 TypeEnum=1",
+    "AssetAmount=7 AssetReceiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 Fee=0 TypeEnum=4 XferAsset=173401857; ApplicationArgs=0x08531ed7 ApplicationArgs=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x0000000000000003 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "send(uint64,uint64,uint64,address,uint64)address",
+   "args": [
+    "$app1",
+    "$asset1",
+    "7",
+    "\"$other\"",
+    "0"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401857",
+    "holding 173401857 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401857 of=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "holding 173401857 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "sent": [
+    "ApplicationArgs=0xcab51fc8 ApplicationArgs=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x000000000a55e701 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "Amount=1234 Fee=0 Receiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 TypeEnum=1",
+    "AssetAmount=7 AssetReceiver=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901 Fee=0 TypeEnum=4 XferAsset=173401857; ApplicationArgs=0x08531ed7 ApplicationArgs=0x3333333333333333333333333333333333333333333333333333333333333333 ApplicationArgs=0x0000000000000000 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "AssetAmount": "0",
+     "AssetReceiver": "$other",
+     "Sender": "$other",
+     "TypeEnum": "4",
+     "XferAsset": "$asset2"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "supply(uint64,uint64)uint64",
+   "args": [
+    "$app1",
+    "$asset1"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000004d"
+   ],
+   "sent": [
+    "ApplicationArgs=0x5cc2c535 ApplicationArgs=0x000000000a55e701 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "supply(uint64,uint64)uint64",
+   "args": [
+    "999999999",
+    "$asset1"
+   ],
+   "refs": [
+    "app 999999999"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "hashes(byte[],byte[])(byte[],byte[])",
+   "args": [
+    "hex:7b7d",
+    "hex:6578747261"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500040026002044136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a00200580c92b1554371f7752bebb5754f7a2b54b4f6b7e39b7825c3dd5360ee2f108"
+   ]
+  },
+  {
+   "method": "random(uint64,uint64,byte[])byte[]",
+   "args": [
+    "$app1",
+    "1",
+    "hex:64617461"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750020d027a2c009767f266e2a5edd1a4765aa8e3779ca735abe7e52db51aca87f5f10"
+   ],
+   "sent": [
+    "ApplicationArgs=0x47c20c23 ApplicationArgs=0x0000000000000001 ApplicationArgs=0x000464617461 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "random(uint64,uint64,byte[])byte[]",
+   "args": [
+    "$app1",
+    "1099511627776",
+    "hex:64617461"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "direct(uint64,uint64)(byte[],uint64)",
+   "args": [
+    "$app1",
+    "$asset2"
+   ],
+   "refs": [
+    "account=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "account=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901",
+    "app 177799169",
+    "asset 173401858",
+    "holding 173401858 of=0x2222222222222222222222222222222222222222222222222222222222222222",
+    "holding 173401858 of=0xa9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a901"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000a000000000000004f0020b0e09c8439f5e86260daa6644160c3890758e30fd2f239e3dd2385ea58477081"
+   ],
+   "sent": [
+    "ApplicationArgs=0x44f8d5de ApplicationArgs=0x00 ApplicationID=177799169 Assets=173401858 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x5cc2c535 ApplicationArgs=0x000000000a55e702 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0xcab51fc8 ApplicationArgs=0x2222222222222222222222222222222222222222222222222222222222222222 ApplicationArgs=0x000000000a55e702 ApplicationID=177799169 Fee=0 TypeEnum=6",
+    "ApplicationArgs=0x189392c5 ApplicationArgs=0x0000000000000001 ApplicationArgs=0x000178 ApplicationID=177799169 Fee=0 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "networks()(uint64[8],byte[],byte[])",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000604b957e0000000023c3746f000000004af5c5f5000000001dabecd7000000009201c95f000000002653b57400000000df7ae871000000002e2c78a900440079003374656d706c6174652d697066733a2f2f7b697066736369643a313a6461672d70623a726573657276653a736861322d3235367d003374656d706c6174652d697066733a2f2f7b697066736369643a303a6461672d70623a726573657276653a736861322d3235367d"
+   ]
+  },
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetClawback": "$account0",
+     "ConfigAssetTotal": "10",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "burn(uint64,uint64,uint64)void",
+   "args": [
+    "$app1",
+    "$asset3",
+    "5"
+   ],
+   "refs": [
+    "asset 173401859"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Revocable"
+  },
+  {
+   "method": "mint(uint64,byte[32],address)uint64",
+   "args": [
+    "1000",
+    "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]",
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000a55e704"
+   ],
+   "sent": [
+    "ConfigAssetFreeze=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetManager=0x2222222222222222222222222222222222222222222222222222222222222222 ConfigAssetName=0x536861726564 ConfigAssetTotal=1000 ConfigAssetURL=0x74656d706c6174652d697066733a2f2f7b697066736369643a313a7261773a726573657276653a736861322d3235367d ConfigAssetUnitName=0x534852 Fee=0 TypeEnum=3"
+   ]
+  },
+  {
+   "method": "repoint(uint64,byte[32])void",
+   "args": [
+    "$asset4",
+    "[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]"
+   ],
+   "refs": [
+    "asset 173401860"
+   ],
+   "outcome": "fail",
+   "said": "ERR:NoReserve"
+  },
+  {
+   "method": "repoint(uint64,byte[32])void",
+   "args": [
+    "$asset1",
+    "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+   ],
+   "refs": [
+    "asset 173401857"
+   ],
+   "outcome": "fail",
+   "said": "ERR:NoDigest"
+  }
+ ]
+}

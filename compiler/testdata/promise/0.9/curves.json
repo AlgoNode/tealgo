@@ -1,0 +1,990 @@
+{
+ "node": "it calculates on curves, which the interpreter lacks",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package curves has the hashes, signatures, proofs and curve operations that\nboth AVM versions know.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     }
+    ],
+    "name": "digests",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[],byte[],byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     }
+    ],
+    "name": "fields",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[],byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "sig",
+      "type": "byte[]"
+     },
+     {
+      "name": "key",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "edwards tells whether the key signed the data alone and with the program.",
+    "name": "edwards",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "digest",
+      "type": "byte[]"
+     },
+     {
+      "name": "r",
+      "type": "byte[]"
+     },
+     {
+      "name": "s",
+      "type": "byte[]"
+     },
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "y",
+      "type": "byte[]"
+     }
+    ],
+    "name": "k1",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "digest",
+      "type": "byte[]"
+     },
+     {
+      "name": "r",
+      "type": "byte[]"
+     },
+     {
+      "name": "s",
+      "type": "byte[]"
+     },
+     {
+      "name": "x",
+      "type": "byte[]"
+     },
+     {
+      "name": "y",
+      "type": "byte[]"
+     }
+    ],
+    "name": "r1",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "digest",
+      "type": "byte[]"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "r",
+      "type": "byte[]"
+     },
+     {
+      "name": "s",
+      "type": "byte[]"
+     }
+    ],
+    "name": "recover",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "key",
+      "type": "byte[]"
+     }
+    ],
+    "name": "decompress",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],byte[])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "proof",
+      "type": "byte[]"
+     },
+     {
+      "name": "key",
+      "type": "byte[]"
+     }
+    ],
+    "name": "vrf",
+    "readonly": true,
+    "returns": {
+     "type": "(byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "data",
+      "type": "byte[]"
+     },
+     {
+      "name": "sig",
+      "type": "byte[]"
+     }
+    ],
+    "desc": "falcon takes the key from the call before, because both are too long for one.",
+    "name": "falcon",
+    "readonly": true,
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "bls",
+      "type": "bool"
+     },
+     {
+      "name": "e",
+      "type": "byte[]"
+     },
+     {
+      "name": "f",
+      "type": "byte[]"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "desc": "g1 maps two elements to the group and calculates with the points.",
+    "name": "g1",
+    "returns": {
+     "type": "(byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "bls",
+      "type": "bool"
+     },
+     {
+      "name": "e",
+      "type": "byte[]"
+     },
+     {
+      "name": "f",
+      "type": "byte[]"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "g2",
+    "returns": {
+     "type": "(byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "bls",
+      "type": "bool"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "m",
+      "type": "uint64"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     }
+    ],
+    "desc": "pairs proves that the product of n and m is k, from both sides.",
+    "name": "pairs",
+    "returns": {
+     "type": "(bool,bool)"
+    }
+   }
+  ],
+  "name": "curves",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {}
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "1418bf51",
+    "signature": "digests(byte[])(byte[],byte[],byte[],byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "4e226381",
+    "signature": "fields(byte[])(byte[],byte[],byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "88a001da",
+    "signature": "edwards(byte[],byte[],byte[])(bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "8d81fe04",
+    "signature": "k1(byte[],byte[],byte[],byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "e3d6411e",
+    "signature": "r1(byte[],byte[],byte[],byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "1116ce3f",
+    "signature": "recover(byte[],uint64,byte[],byte[])(byte[],byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "04a860d9",
+    "signature": "decompress(byte[])(byte[],byte[])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "f3e8a5e8",
+    "signature": "vrf(byte[],byte[],byte[])(byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "c07bc706",
+    "signature": "falcon(byte[],byte[])bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "3cf21101",
+    "signature": "g1(bool,byte[],byte[],uint64)(byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "defdc498",
+    "signature": "g2(bool,byte[],byte[],uint64)(byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "7b83e6bc",
+    "signature": "pairs(bool,uint64,uint64,uint64)(bool,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "digests(byte[])(byte[],byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:616263"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000a002c004e007000920020ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad00204e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45002053048e2681941ef99b2e29b76b4c7dabe4c2d0c634fc6d46e0e2f13107e7af2300203a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe245114315320040ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+   ]
+  },
+  {
+   "method": "digests(byte[])(byte[],byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000a002c004e007000920020e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b8550020c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a4700020c672b8d1ef56ed28ab87c3622c5114069bdd3ad7b8f9737498d0c01ecef0967a0020a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a0040cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+   ]
+  },
+  {
+   "method": "fields(byte[])(byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:0000000000000000000000000000000000000000000000000000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750008002a004c006e00200717c7b27fe1c8ad54034f80bc4cd977199c8aa62076779e59ff8a8232d782d000205b85b2c4c99fbb9d4d5428842ffffc19d02124e797b641d0e206c07c496770bb002020170fffa3b24b43c73e1dd2d49cdc7267e272328f11424ed4d0f67a02b5d322002016e7daba00bbaa305de2361e04e19f83bbdd9ec3557eabd2c4b1e2a25900f76d"
+   ]
+  },
+  {
+   "method": "fields(byte[])(byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:00000000000000000000000000000000000000000000000000000000000000050000000000000000000000000000000000000000000000000000000000000006"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750008002a004c006e00202a7b6b6643412f80cd0ffb35d0a99c07b3d591e63f0fa52aa6f74c9e396ef3d200203c52e807248a02bb87238b0b8823c0dcfc49d365b2ac29375b6b1bb85936a30b002019d8c976ff6567b825b05cb12bd677ad2db5dc2fa380844b6b403409e7a612db002024cedb8d15359e9c62820eea532fe676119ae414c08d9115fafe445658c46df9"
+   ]
+  },
+  {
+   "method": "fields(byte[])(byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:05"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "fields(byte[])(byte[],byte[],byte[],byte[])",
+   "args": [
+    "hex:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "edwards(byte[],byte[],byte[])(bool,bool)",
+   "args": [
+    "hex:6d657373616765",
+    "hex:9e46ad095242486ab68b0b6664ade0909c98e02de019d98810c448d7e58d4319c8ae941a474f6ef64ea9dd22106c5c52196e4728f9a3464737bbac84df2fab0a",
+    "hex:ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "edwards(byte[],byte[],byte[])(bool,bool)",
+   "args": [
+    "hex:6f74686572",
+    "hex:9e46ad095242486ab68b0b6664ade0909c98e02de019d98810c448d7e58d4319c8ae941a474f6ef64ea9dd22106c5c52196e4728f9a3464737bbac84df2fab0a",
+    "hex:ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "edwards(byte[],byte[],byte[])(bool,bool)",
+   "args": [
+    "hex:6d657373616765",
+    "hex:46ad095242486ab68b0b6664ade0909c98e02de019d98810c448d7e58d4319c8ae941a474f6ef64ea9dd22106c5c52196e4728f9a3464737bbac84df2fab0a",
+    "hex:ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "r1(byte[],byte[],byte[],byte[],byte[])bool",
+   "args": [
+    "hex:ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1d",
+    "hex:d65bc39c41dd5c64ed6aec7095e6f8da724081932f5368ad35270cd4cf232f44",
+    "hex:57e3b06b4557b3263475337aa9915f13295be2c05fde92c45e18a846ec2c5ab4",
+    "hex:5003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a",
+    "hex:0553dcbb4da845342492582ab09866d2dcc81a3c68834024ffbd8ad4f9800afb"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "r1(byte[],byte[],byte[],byte[],byte[])bool",
+   "args": [
+    "hex:ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1c",
+    "hex:d65bc39c41dd5c64ed6aec7095e6f8da724081932f5368ad35270cd4cf232f44",
+    "hex:57e3b06b4557b3263475337aa9915f13295be2c05fde92c45e18a846ec2c5ab4",
+    "hex:5003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a",
+    "hex:0553dcbb4da845342492582ab09866d2dcc81a3c68834024ffbd8ad4f9800afb"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "r1(byte[],byte[],byte[],byte[],byte[])bool",
+   "args": [
+    "hex:ab530a13e45914982b79f9b7e3fba994cfd1f3fb22f71cea1afbf02b460c6d1d",
+    "hex:d65bc39c41dd5c64ed6aec7095e6f8da724081932f5368ad35270cd4cf232f44",
+    "hex:57e3b06b4557b3263475337aa9915f13295be2c05fde92c45e18a846ec2c5ab4",
+    "hex:5003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a",
+    "hex:0553dcbb4da845342492582ab09866d2dcc81a3c68834024ffbd8ad4f9800afa"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "recover(byte[],uint64,byte[],byte[])(byte[],byte[],bool)",
+   "args": [
+    "hex:18c547e4f7b0f325ad1e56f57e26c745b09a3e503d86e00e5255ff7f715d3d1c",
+    "1",
+    "hex:73b1693892219d736caba55bdb67216e485557ea6b6af75f37096c9aa6a5a75f",
+    "hex:eeb940b1d03b21e36b0e47e79769f095fe2ab855bd91e3a38756b7d75a9c4549"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000500278000203a514176466fa815ed481ffad09110a2d344f6c9b78c1d14afc351c3a51be33d00208072e77939dc03ba44790779b7a1025baf3003f6732430e20cd9b76d953391b3"
+   ]
+  },
+  {
+   "method": "recover(byte[],uint64,byte[],byte[])(byte[],byte[],bool)",
+   "args": [
+    "hex:18c547e4f7b0f325ad1e56f57e26c745b09a3e503d86e00e5255ff7f715d3d1c",
+    "0",
+    "hex:73b1693892219d736caba55bdb67216e485557ea6b6af75f37096c9aa6a5a75f",
+    "hex:eeb940b1d03b21e36b0e47e79769f095fe2ab855bd91e3a38756b7d75a9c4549"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750005002780002081f6a0541e9df6c76a333add01769d3ac2c6ab76590febe65b2d0132ccdffe27002018874084095863b5bf730946898aeaabf5f7a838effa06f5de168748e7cce38c"
+   ]
+  },
+  {
+   "method": "recover(byte[],uint64,byte[],byte[])(byte[],byte[],bool)",
+   "args": [
+    "hex:18c547e4f7b0f325ad1e56f57e26c745b09a3e503d86e00e5255ff7f715d3d1c",
+    "4",
+    "hex:73b1693892219d736caba55bdb67216e485557ea6b6af75f37096c9aa6a5a75f",
+    "hex:eeb940b1d03b21e36b0e47e79769f095fe2ab855bd91e3a38756b7d75a9c4549"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "k1(byte[],byte[],byte[],byte[],byte[])bool",
+   "args": [
+    "hex:18c547e4f7b0f325ad1e56f57e26c745b09a3e503d86e00e5255ff7f715d3d1c",
+    "hex:73b1693892219d736caba55bdb67216e485557ea6b6af75f37096c9aa6a5a75f",
+    "hex:eeb940b1d03b21e36b0e47e79769f095fe2ab855bd91e3a38756b7d75a9c4549",
+    "hex:1111111111111111111111111111111111111111111111111111111111111111",
+    "hex:2222222222222222222222222222222222222222222222222222222222222222"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "decompress(byte[])(byte[],byte[])",
+   "args": [
+    "hex:035003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750004002600205003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a00200553dcbb4da845342492582ab09866d2dcc81a3c68834024ffbd8ad4f9800afb"
+   ]
+  },
+  {
+   "method": "decompress(byte[])(byte[],byte[])",
+   "args": [
+    "hex:055003e0ef64350ee480e7ca2f8937353bab476c245a88541727b92947b576ba5a"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "vrf(byte[],byte[],byte[])(byte[],bool)",
+   "args": [
+    "hex:72",
+    "hex:ae5b66bdf04b4c010bfe32b2fc126ead2107b697634f6f7337b9bff8785ee111200095ece87dde4dbe87343f6df3b107d91798c8a7eb1245d3bb9c5aafb093358c13e6ae1111a55717e895fd15f99f07",
+    "hex:3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000380004094f4487e1b2fec954309ef1289ecb2e15043a2461ecc7b2ae7d4470607ef82eb1cfa97d84991fe4a7bfdfd715606bc27e2967a6c557cfb5875879b671740b7d8"
+   ]
+  },
+  {
+   "method": "vrf(byte[],byte[],byte[])(byte[],bool)",
+   "args": [
+    "hex:73",
+    "hex:ae5b66bdf04b4c010bfe32b2fc126ead2107b697634f6f7337b9bff8785ee111200095ece87dde4dbe87343f6df3b107d91798c8a7eb1245d3bb9c5aafb093358c13e6ae1111a55717e895fd15f99f07",
+    "hex:3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000300004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "vrf(byte[],byte[],byte[])(byte[],bool)",
+   "args": [
+    "hex:73",
+    "hex:5b66bdf04b4c010bfe32b2fc126ead2107b697634f6f7337b9bff8785ee111200095ece87dde4dbe87343f6df3b107d91798c8a7eb1245d3bb9c5aafb093358c13e6ae1111a55717e895fd15f99f07",
+    "hex:3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "falcon(byte[],byte[])bool",
+   "args": [
+    "hex:6d657373616765",
+    "hex:ba000c27145b8cfef979fc68c64b5b4129f9d709569baaceaab70e5639cc5bcd4b37ac332eb7397b8ea28748679995ed1b450eaa63958d6a7f8b86507dbd68f2579ac72e1c9787e30df04a12f78f87cf9418521a92e34cb46a7ca1640eb3c98e6dda6dcb6ae3dc28d7257d2d3595dac4447d1226ab2fc5ba4cf038ef4a9bfe73e6ac3a78f3556982aaf0d044384d9307b2e043da2a2f62b78c46e1dc177f444aae074e2ed3ca8c9424fa57b20c70f53a8f2d4b3dabf5d3f81058031cd95f061d445120b4e8f244494d7bf1f6cb27ed73290698110e5921fa50a116fedcab6ff59b4b791066419a7d7a530d29a362d8ccac3b31aafbcc7069f4f765c6c928c82b753fce687cfdbd16509613c684ce5ed2b81c922eeed318f8bb0c9517a4e75118756f24f727fd4ee2acce6584d7e5524fcee1209395887624e07734ee1bfbbe664725d2cf65506296f27cb6d538f4d1c96669342e6651f3a6c24d83dd5a9deadb96673909b57ed8d43f033fcd453efac6ea6f4d8fb938eead0ea3068f5697336b1feff1eaccb3d19a611ea6de91b86d4f8a0fb47493c60a6b0bea612109ba25ce47960fc7868986ac3710471b0ee7b2d239be69eb4b1a24d2d6d074629c38e14685e1f950dd192aac18debdcb3f4363165d52e532c4b1765f55e541ab44531e133d84682e858be1b9aa322e563e5ed38a8aa0c158a8b866721b056e623d953497e060bbc49dc84618bb024cabff22b3fa120252e7a653a760afabd6c9957251a1d4893b1d9b837a231c9c430575d61262b3313bbc5427e39c176b7244464a66bc9fe009d4ab5ee29cdcac1bcb5341268d3aa3db4224fea514b3b535fc138cb6c5894beae48ecaa4fb509e677325aa2bb76eaa21f0fb4ca27a2e4f055cafcb496ecec4fb43981221999c9cccb860b35939c73b38435fca6af3f6cba80d2d0622a26960bbd6cba149a6b27c36c5386d3db4efb5f77886a2cd4b829a5319d583b451334d5e2598cdc6170c62cf05d26c61e97655313ab52a191dcee4928da368e2697e5ed29bad690ee385515aa1d726b732a829c49ce56570253796bffff4e469d75d95eca48d0f24d96ed26d354cb3b0dc667ef703e6e0ddde231c2a4c09f7aae059bd150108a4c7bb7dd36fe4994c5b8efaa149ac9113e10369a689a5ca1723e576fbb332aacb7767fb8a5e5642cce07e707dc2b6fe5c739f7f75ee1f198928fa5993fdd3f351ee3dd7ab02997835f213dd9ee8a250175fa09a4791753b02eaf0259e92be2c6ee5533739e3a7c9310f5462e306c1393759118acc6db98248fe4f94c7bbae450cd9f3acf723a51f493dbd24b7ac5a09ed401345575da730df6c5e29885468a33ecad8d148e23337e92a3a47865d72d537cd6e35297339f4a11fbc90f896219c7856785e071709b3506e3a297a3514e6d17a3c3199a419c70d98cc4eb9553976447d6cda184cb609f0e525af8a8fc37559198a533f6409499ec75087b3339d6d198c55a14ad7d359a64928a8d6e9523e712b20733b6ff3dcaa5d8cc932671b3dbe4eab78d990bccb5c680bc9dcb72f4f2f91214c6b6ee60450993c4134d9d4f00904aa5fd6152aeb4665e96a66006f381ac64a688d20cdbc8cc3d07c6ccc61abc1b1a8fb32f90dc3190beb4a302d065916afd195a67f7099304d74893194279f4cad3bd933cb215d8c8df5f267f2f04c623dee5e3d8b63769dd48684c72eaec3356586a199194c"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x0a55853574b255c80c3ae84b4447f4ab6931011987765da85594cbaf21b521a6a4635788a81975083dc0c547988d244c9f106901659b3de7d11e95820aef6692ae71f1d26c6dd501a94161fc9a51a3b177ab2c0c7fb7e2cb60e6d57cbef69d82886a52250ab829160b7d4ca67c8434a058573ad330d98114557da5fb7e54ae7568d6c4648c6080e84d5247623f4efaf9c0c2ab1f8706376b6258dc65c4219b1de59cb806d99241abab89419ed0a15d9b755cdec356ac65138aa3588f417374307924dcafc670a544aa11ccc321b4f3603c24996652c0199bedac9908e42497613bb090b680805c0c68ec8bc7cfa5ce3c142c5a67143c75ce90c7a283b948668a86df0d5f278ee7065ae1bf88d6546706443838808b555b211571ac46a3b518ff8889d01a90c167ab7c3b627a2d9007f88a635bd770b945291067a63e29fd2f26cc41369dd95677c2eaa62b3c55db0a0594a209b26b1b09fcac1239c82f4f532d9e8d8347d1a3398d16f1dc4ecf6e51920bc101dd03982977edcf053842229818ea124fb4181a7d1ebe30b187ea19e140bbe49b8a8b9cd2b5a161666066c99a2020799662320b59df016a6bdc454a14d346004505146a028c6524181eed63c9064a70be1ad5a1a69349b51b7bbee07c459c57e0225d2961f9907bc3e52b3c3542986a5424797278da0f4c480a0e61c705e36e8da1b3c8e04f71bbf9e5d3ca56674af1284b160cb480be0974b5c7c00b818457ecd3bd0d4ce89b0354d314f08577ce25502c062ee0a8deec97ca1dd26d273a7b0e93f3cd8d7f984a4452648f665594a9e6cc4e21a37e96a3c82b4a672818e6e3c74f281a3a6bfc5cb796a8025043d2e1a05cf9cbf81ed1347121795f8af489bafca7079b3c9708296b1d8298a494e0ea0cec04938c68b4f5aff00cf9e417ce951e65cc7450d59869243e243b9fd03b8585c29037c6fd40e98aa518073e706d3234568608855648878a0ef94e962b005c92d89abd716448c9f33e62998ad5637181f5d79261de54a1e88306b348d16921e2cb3915b8adc59aa6e341a63416b3db2b836b45960c5b98816610607ed6a959fa72aa6006d39fc819d1b352645cb2bd55e87bbad1f52d75c0db6369d222a93a263c9d0854966b29221d05a3fed3903527fb35d945e601227e95f1f036e7815e332d37b904198ca69cfec8ccd3b187e2252972a3282f2a22fb19dde49dac7957e41f372e5d08094ee1d596c1e918832d8188cd4fa96d560c831862a77e5b4c03d5d993a499c092a99f7a7ac3d52c8280847adb8987f6cf7b56160e7c98fa1b8dd458a9cec6c7e1814239fdf427b34f809ba2d80b5257cc7461156a41870869881e60815b5d5f50328b3c8acc2566eb5230470c4d5d99292dc01230a2fbd93742c9052d5dfa094b107930f8404d5d3051ed61c88199bd8b3540731b4b8f9cb4365175a3458b86a58960cdca69309f613895806dbe91692fe1a558ac52b338db962ae4ff38b0d08aa41e51e5594fd547223560bece8c4911a4f04f445243958249826eb977581e43488f8f01d5845a62c44a4c212a65505e0f3ce23057e6a4c4331181b90c403e8efaa233b8d83b33fad944aa543299f215813228cf494c65baffce52669d60d66d6bbb4e4d099972eeaf1d46d1455ca055136da5c407e5ed32366af96bd0509834ec03c395da5a628c594e844169881d34aa6355add5f9f2aa810095e11d64966c2b6076a69516224f7224a52875969566625380188940911ec36adddd239fdc83a9cbddbf3519f02b37ce398f5d20c3899f13add936148220772745ed70a1907d7035d3a1e9840f95f81c0671a3ca88388db881e3a78cd437a0e01ee8bd211f9073a13d8c69d70a2192b4a46ddd15de958a94f8c0578aaaa88a8ddbebc1470e09a18e74cf46e086007da67828028452bd1423ed9ab6107c829c0d56a99436659d8665a855e4a891d98bb3e626c696ab668dfd8c55451760672885432f1fb31cae8395be991138952de976ade8027c6ccb13a3f223e02ae50321a54de66d9092a9b2b5411ba930a36c6d2efdd28412232959d12831eb8701c9683a656a9db44da1e3e0a54281469805321af10c1402b65610af70b23e18c42af44fc41450d62908bd5164138b642d36f100628ddfcf2e7290c2e0e4da49111a225326e165faf3559763c753328805d1a77ba6dc6a50298a725d2c1e10c49420878cd0920bc84f756d55585adde701c50de37115b5914e6b33a389ab5606593661c9d14e5a0eab9e42f43494b69a5aa4530fe5b193e520fa74096ad2c58a136e0d9735d59dd678b0763baa5dd761981582aa82e141684c80714ea31cf62cb8156d6d5dee54099acb03162eaf65de18da9180f1c7ff4b25bfa415008dde3e339624c8b2d1245ae08e935c168a2f66ec414f411cbab6e4d9cc8c3589cc3219decc5305964543db854a6fa69fc76e02353df2cfb12b84c647a6b2dbbbd15a64f5fef3f848240c104920dadc067f2e7340f31477610179a8ca13997fb417e53c4a4c",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "falcon(byte[],byte[])bool",
+   "args": [
+    "hex:6f74686572",
+    "hex:ba000c27145b8cfef979fc68c64b5b4129f9d709569baaceaab70e5639cc5bcd4b37ac332eb7397b8ea28748679995ed1b450eaa63958d6a7f8b86507dbd68f2579ac72e1c9787e30df04a12f78f87cf9418521a92e34cb46a7ca1640eb3c98e6dda6dcb6ae3dc28d7257d2d3595dac4447d1226ab2fc5ba4cf038ef4a9bfe73e6ac3a78f3556982aaf0d044384d9307b2e043da2a2f62b78c46e1dc177f444aae074e2ed3ca8c9424fa57b20c70f53a8f2d4b3dabf5d3f81058031cd95f061d445120b4e8f244494d7bf1f6cb27ed73290698110e5921fa50a116fedcab6ff59b4b791066419a7d7a530d29a362d8ccac3b31aafbcc7069f4f765c6c928c82b753fce687cfdbd16509613c684ce5ed2b81c922eeed318f8bb0c9517a4e75118756f24f727fd4ee2acce6584d7e5524fcee1209395887624e07734ee1bfbbe664725d2cf65506296f27cb6d538f4d1c96669342e6651f3a6c24d83dd5a9deadb96673909b57ed8d43f033fcd453efac6ea6f4d8fb938eead0ea3068f5697336b1feff1eaccb3d19a611ea6de91b86d4f8a0fb47493c60a6b0bea612109ba25ce47960fc7868986ac3710471b0ee7b2d239be69eb4b1a24d2d6d074629c38e14685e1f950dd192aac18debdcb3f4363165d52e532c4b1765f55e541ab44531e133d84682e858be1b9aa322e563e5ed38a8aa0c158a8b866721b056e623d953497e060bbc49dc84618bb024cabff22b3fa120252e7a653a760afabd6c9957251a1d4893b1d9b837a231c9c430575d61262b3313bbc5427e39c176b7244464a66bc9fe009d4ab5ee29cdcac1bcb5341268d3aa3db4224fea514b3b535fc138cb6c5894beae48ecaa4fb509e677325aa2bb76eaa21f0fb4ca27a2e4f055cafcb496ecec4fb43981221999c9cccb860b35939c73b38435fca6af3f6cba80d2d0622a26960bbd6cba149a6b27c36c5386d3db4efb5f77886a2cd4b829a5319d583b451334d5e2598cdc6170c62cf05d26c61e97655313ab52a191dcee4928da368e2697e5ed29bad690ee385515aa1d726b732a829c49ce56570253796bffff4e469d75d95eca48d0f24d96ed26d354cb3b0dc667ef703e6e0ddde231c2a4c09f7aae059bd150108a4c7bb7dd36fe4994c5b8efaa149ac9113e10369a689a5ca1723e576fbb332aacb7767fb8a5e5642cce07e707dc2b6fe5c739f7f75ee1f198928fa5993fdd3f351ee3dd7ab02997835f213dd9ee8a250175fa09a4791753b02eaf0259e92be2c6ee5533739e3a7c9310f5462e306c1393759118acc6db98248fe4f94c7bbae450cd9f3acf723a51f493dbd24b7ac5a09ed401345575da730df6c5e29885468a33ecad8d148e23337e92a3a47865d72d537cd6e35297339f4a11fbc90f896219c7856785e071709b3506e3a297a3514e6d17a3c3199a419c70d98cc4eb9553976447d6cda184cb609f0e525af8a8fc37559198a533f6409499ec75087b3339d6d198c55a14ad7d359a64928a8d6e9523e712b20733b6ff3dcaa5d8cc932671b3dbe4eab78d990bccb5c680bc9dcb72f4f2f91214c6b6ee60450993c4134d9d4f00904aa5fd6152aeb4665e96a66006f381ac64a688d20cdbc8cc3d07c6ccc61abc1b1a8fb32f90dc3190beb4a302d065916afd195a67f7099304d74893194279f4cad3bd933cb215d8c8df5f267f2f04c623dee5e3d8b63769dd48684c72eaec3356586a199194c"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x0a55853574b255c80c3ae84b4447f4ab6931011987765da85594cbaf21b521a6a4635788a81975083dc0c547988d244c9f106901659b3de7d11e95820aef6692ae71f1d26c6dd501a94161fc9a51a3b177ab2c0c7fb7e2cb60e6d57cbef69d82886a52250ab829160b7d4ca67c8434a058573ad330d98114557da5fb7e54ae7568d6c4648c6080e84d5247623f4efaf9c0c2ab1f8706376b6258dc65c4219b1de59cb806d99241abab89419ed0a15d9b755cdec356ac65138aa3588f417374307924dcafc670a544aa11ccc321b4f3603c24996652c0199bedac9908e42497613bb090b680805c0c68ec8bc7cfa5ce3c142c5a67143c75ce90c7a283b948668a86df0d5f278ee7065ae1bf88d6546706443838808b555b211571ac46a3b518ff8889d01a90c167ab7c3b627a2d9007f88a635bd770b945291067a63e29fd2f26cc41369dd95677c2eaa62b3c55db0a0594a209b26b1b09fcac1239c82f4f532d9e8d8347d1a3398d16f1dc4ecf6e51920bc101dd03982977edcf053842229818ea124fb4181a7d1ebe30b187ea19e140bbe49b8a8b9cd2b5a161666066c99a2020799662320b59df016a6bdc454a14d346004505146a028c6524181eed63c9064a70be1ad5a1a69349b51b7bbee07c459c57e0225d2961f9907bc3e52b3c3542986a5424797278da0f4c480a0e61c705e36e8da1b3c8e04f71bbf9e5d3ca56674af1284b160cb480be0974b5c7c00b818457ecd3bd0d4ce89b0354d314f08577ce25502c062ee0a8deec97ca1dd26d273a7b0e93f3cd8d7f984a4452648f665594a9e6cc4e21a37e96a3c82b4a672818e6e3c74f281a3a6bfc5cb796a8025043d2e1a05cf9cbf81ed1347121795f8af489bafca7079b3c9708296b1d8298a494e0ea0cec04938c68b4f5aff00cf9e417ce951e65cc7450d59869243e243b9fd03b8585c29037c6fd40e98aa518073e706d3234568608855648878a0ef94e962b005c92d89abd716448c9f33e62998ad5637181f5d79261de54a1e88306b348d16921e2cb3915b8adc59aa6e341a63416b3db2b836b45960c5b98816610607ed6a959fa72aa6006d39fc819d1b352645cb2bd55e87bbad1f52d75c0db6369d222a93a263c9d0854966b29221d05a3fed3903527fb35d945e601227e95f1f036e7815e332d37b904198ca69cfec8ccd3b187e2252972a3282f2a22fb19dde49dac7957e41f372e5d08094ee1d596c1e918832d8188cd4fa96d560c831862a77e5b4c03d5d993a499c092a99f7a7ac3d52c8280847adb8987f6cf7b56160e7c98fa1b8dd458a9cec6c7e1814239fdf427b34f809ba2d80b5257cc7461156a41870869881e60815b5d5f50328b3c8acc2566eb5230470c4d5d99292dc01230a2fbd93742c9052d5dfa094b107930f8404d5d3051ed61c88199bd8b3540731b4b8f9cb4365175a3458b86a58960cdca69309f613895806dbe91692fe1a558ac52b338db962ae4ff38b0d08aa41e51e5594fd547223560bece8c4911a4f04f445243958249826eb977581e43488f8f01d5845a62c44a4c212a65505e0f3ce23057e6a4c4331181b90c403e8efaa233b8d83b33fad944aa543299f215813228cf494c65baffce52669d60d66d6bbb4e4d099972eeaf1d46d1455ca055136da5c407e5ed32366af96bd0509834ec03c395da5a628c594e844169881d34aa6355add5f9f2aa810095e11d64966c2b6076a69516224f7224a52875969566625380188940911ec36adddd239fdc83a9cbddbf3519f02b37ce398f5d20c3899f13add936148220772745ed70a1907d7035d3a1e9840f95f81c0671a3ca88388db881e3a78cd437a0e01ee8bd211f9073a13d8c69d70a2192b4a46ddd15de958a94f8c0578aaaa88a8ddbebc1470e09a18e74cf46e086007da67828028452bd1423ed9ab6107c829c0d56a99436659d8665a855e4a891d98bb3e626c696ab668dfd8c55451760672885432f1fb31cae8395be991138952de976ade8027c6ccb13a3f223e02ae50321a54de66d9092a9b2b5411ba930a36c6d2efdd28412232959d12831eb8701c9683a656a9db44da1e3e0a54281469805321af10c1402b65610af70b23e18c42af44fc41450d62908bd5164138b642d36f100628ddfcf2e7290c2e0e4da49111a225326e165faf3559763c753328805d1a77ba6dc6a50298a725d2c1e10c49420878cd0920bc84f756d55585adde701c50de37115b5914e6b33a389ab5606593661c9d14e5a0eab9e42f43494b69a5aa4530fe5b193e520fa74096ad2c58a136e0d9735d59dd678b0763baa5dd761981582aa82e141684c80714ea31cf62cb8156d6d5dee54099acb03162eaf65de18da9180f1c7ff4b25bfa415008dde3e339624c8b2d1245ae08e935c168a2f66ec414f411cbab6e4d9cc8c3589cc3219decc5305964543db854a6fa69fc76e02353df2cfb12b84c647a6b2dbbbd15a64f5fef3f848240c104920dadc067f2e7340f31477610179a8ca13997fb417e53c4a4c",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "falcon(byte[],byte[])bool",
+   "args": [
+    "hex:6d657373616765",
+    "hex:ba000c27145b8cfef979fc68c64b5b4129f9d709569baaceaab70e5639cc5bcd4b37ac332eb7397b8ea28748679995ed1b450eaa63958d6a7f8b86507dbd68f2579ac72e1c9787e30df04a12f78f87cf9418521a92e34cb46a7ca1640eb3c98e6dda6dcb6ae3dc28d7257d2d3595dac4447d1226ab2fc5ba4cf038ef4a9bfe73e6ac3a78f3556982aaf0d044384d9307b2e043da2a2f62b78c46e1dc177f444aae074e2ed3ca8c9424fa57b20c70f53a8f2d4b3dabf5d3f81058031cd95f061d445120b4e8f244494d7bf1f6cb27ed73290698110e5921fa50a116fedcab6ff59b4b791066419a7d7a530d29a362d8ccac3b31aafbcc7069f4f765c6c928c82b753fce687cfdbd16509613c684ce5ed2b81c922eeed318f8bb0c9517a4e75118756f24f727fd4ee2acce6584d7e5524fcee1209395887624e07734ee1bfbbe664725d2cf65506296f27cb6d538f4d1c96669342e6651f3a6c24d83dd5a9deadb96673909b57ed8d43f033fcd453efac6ea6f4d8fb938eead0ea3068f5697336b1feff1eaccb3d19a611ea6de91b86d4f8a0fb47493c60a6b0bea612109ba25ce47960fc7868986ac3710471b0ee7b2d239be69eb4b1a24d2d6d074629c38e14685e1f950dd192aac18debdcb3f4363165d52e532c4b1765f55e541ab44531e133d84682e858be1b9aa322e563e5ed38a8aa0c158a8b866721b056e623d953497e060bbc49dc84618bb024cabff22b3fa120252e7a653a760afabd6c9957251a1d4893b1d9b837a231c9c430575d61262b3313bbc5427e39c176b7244464a66bc9fe009d4ab5ee29cdcac1bcb5341268d3aa3db4224fea514b3b535fc138cb6c5894beae48ecaa4fb509e677325aa2bb76eaa21f0fb4ca27a2e4f055cafcb496ecec4fb43981221999c9cccb860b35939c73b38435fca6af3f6cba80d2d0622a26960bbd6cba149a6b27c36c5386d3db4efb5f77886a2cd4b829a5319d583b451334d5e2598cdc6170c62cf05d26c61e97655313ab52a191dcee4928da368e2697e5ed29bad690ee385515aa1d726b732a829c49ce56570253796bffff4e469d75d95eca48d0f24d96ed26d354cb3b0dc667ef703e6e0ddde231c2a4c09f7aae059bd150108a4c7bb7dd36fe4994c5b8efaa149ac9113e10369a689a5ca1723e576fbb332aacb7767fb8a5e5642cce07e707dc2b6fe5c739f7f75ee1f198928fa5993fdd3f351ee3dd7ab02997835f213dd9ee8a250175fa09a4791753b02eaf0259e92be2c6ee5533739e3a7c9310f5462e306c1393759118acc6db98248fe4f94c7bbae450cd9f3acf723a51f493dbd24b7ac5a09ed401345575da730df6c5e29885468a33ecad8d148e23337e92a3a47865d72d537cd6e35297339f4a11fbc90f896219c7856785e071709b3506e3a297a3514e6d17a3c3199a419c70d98cc4eb9553976447d6cda184cb609f0e525af8a8fc37559198a533f6409499ec75087b3339d6d198c55a14ad7d359a64928a8d6e9523e712b20733b6ff3dcaa5d8cc932671b3dbe4eab78d990bccb5c680bc9dcb72f4f2f91214c6b6ee60450993c4134d9d4f00904aa5fd6152aeb4665e96a66006f381ac64a688d20cdbc8cc3d07c6ccc61abc1b1a8fb32f90dc3190beb4a302d065916afd195a67f7099304d74893194279f4cad3bd933cb215d8c8df5f267f2f04c623dee5e3d8b63769dd48684c72eaec3356586a199194c"
+   ],
+   "group": [
+    {
+     "ApplicationArgs": "0x627f88f4 0x091412beb1b4efa0aa7c032748efbd5371c2b03b403d3504ea9520c9a8567988d1e2ddf4a6b0bb06efe02eb689214003986f2c9a1c64dc6d83882a7f71005acf8ae8d3d51aeffb6d896db30142ab9e35df48f048b5ae362d37576bd916f4a838d5553e4b5a05f5b448c114cc61a7a6a014bce05cda32c20caec0e4e5c15da1b3aa3e56390d127269af5ae2ac46a81ac8d62e657a0e952b66d64aa4bf6a8786e983b817025779956dca8226c7e37483d4160e88720d6ef9a5506ed95a87cb731116853e26a23b4d366b890c54bb5e3248afd69b57a042c45c457b22b99d35fb2e322fba15008913b57e4ca9177ed1e793a0af1becc7a560d84ebb3ec809666e471ae16ab18c5d7d10d090ac5a66f8623201dea5f953c1ea98b42fcd102112af555f65e33296aa22829d3231cd142e75fde16527872373ddb54a39635e722c791a05ed139d62f048c4c49b6c15522a2a5a9c806adde50d199622d20516c8d90e5d19f8a004d87dad26dc5bc9c5a60bd836a1a2c58da634fcc6139c6b6bb56fb38d298e33f0031b745b695656dd872ad439a36c42888a4718521403bab76373b78c96c0e7c27ab2ed19f71461b54d798ed5d66d53b48dccd8bea71d2c75ea1bbc424fbecabc91b6271d6f92598bef99df793ed118624b35b7d0bd66d829309908bf2beb914218863a45a30105576e95d5c8e8722ece56b05dc56b96157293cfc5e528da3c06a8e651015921b6e7e56c313929c377216c1a5aaf47b8c205a2ad6c20db829b0d6673e6ad4146a1d6ea07682b0f2204a331246e9f127c6e835eedabba619ca4726aa74cb181095d11b04f1a36f348af1438e9752717c2af7dc81cb4699c0d4ba480668693ed36dd90059cd4f9b545dd89da6c7bb49a49349986b53ecd1097940ba37ecdb276ae1fce20c504d9261e767fcd7e1516e9bd0d8a784ab500ba2e8a0c59f91fe864423bcb389a483b889c018ed3b635b505b47ca3e0294297550b1f0baad27f84225420729e715a28107c732c57faa34817b700b084cc032c0bc59b6106d95799308dd70528d08d24e5983c966c21a914c0b09f657c484ff254e35b0ed1d8cbecd593888e56d0d19759b94dfb9a3aaa247b543ab295d0584c74c8f2fae9d96dbda57ad8a5d808019015aa16b18a592a34201916044021ba4286176d78badb889e24397c42f2a749a29cc64308450a197fa8c502551ca14e416137cad49437c98b53ef03d9af85113adee5994579a6ebdb14ca99625ca8f063dd",
+     "ApplicationID": "$app1",
+     "TypeEnum": "6"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "g1(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "false",
+    "hex:6f6e65",
+    "hex:74776f",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500038000400ced442b62d275d0646d326764ba5bc41d019a3178ebb26e4d5c75aa9cfbec7721378e42e549b90523ddbac6dc50bf1dbc67523da5625cd8b91361888895f859"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "g1(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "true",
+    "hex:6f6e65",
+    "hex:74776f",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000380006005fc35675b0b85f6f0e1c520e668ea98060f34794f9115092f0f6ccb8fcd42eb13945cbe679b8c490d91036343ad4acd07f251d46fd377efc14763c9e136fe618d686648b063b7a3b0310c921d218dea211ee2b6fa0881829c1b3b163ce3ff1d"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "g1(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "false",
+    "hex:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "hex:74776f",
+    "5"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "g2(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "false",
+    "hex:00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+    "hex:00000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010105",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500038000800106626cffd3470313032ade5fefb83eeff01e5cb668df66677bbf8dea83c6560fe0a0cedcb8f3e078849a2123ea3dbab66fc11b6dc48648a2e7fb4042976d0b236992f5a29af1ad464485db320627973df411c985e8db6a7bd027ecf46e5c291c09028253c752f59aee478a93dde7a0c409de48b743d37dd07528c62772d62e"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "g2(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "true",
+    "hex:000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+    "hex:000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010105",
+    "5"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500038000c014124f70391bc5a0b670833cbd7b850a70e5f6ddf9a1f4c98f7239811d058f7f613978eadeee72d3bc10236a96d8ef2c016c0a491d4537f9325a8e0bd1898d3a11cc517d66904ae7ed84a0b88985bc99caf1bc65a48b14374af10c4a70761645005676f0fca2fe30675a7e6493d95cc74051399dfe261f3c2bcc6baa6f0c157859df6b516f6d67d15dd22693ab3a5c3b07382449576076f64caeb89fc6a444e068c41f418fa416241acbfcb245c42e989ceb89097a31a8e45ef69faf0a76837b"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "g2(bool,byte[],byte[],uint64)(byte[],bool)",
+   "args": [
+    "true",
+    "hex:05",
+    "hex:06",
+    "5"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "pairs(bool,uint64,uint64,uint64)(bool,bool)",
+   "args": [
+    "false",
+    "6",
+    "7",
+    "42"
+   ],
+   "fields": {
+    "Fee": "300000"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c0"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "pairs(bool,uint64,uint64,uint64)(bool,bool)",
+   "args": [
+    "false",
+    "6",
+    "7",
+    "43"
+   ],
+   "fields": {
+    "Fee": "300000"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "pairs(bool,uint64,uint64,uint64)(bool,bool)",
+   "args": [
+    "true",
+    "6",
+    "7",
+    "42"
+   ],
+   "fields": {
+    "Fee": "300000"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75c0"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  },
+  {
+   "method": "pairs(bool,uint64,uint64,uint64)(bool,bool)",
+   "args": [
+    "true",
+    "6",
+    "7",
+    "41"
+   ],
+   "fields": {
+    "Fee": "300000"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ],
+   "sent": [
+    "ApprovalProgram=0x068101 ClearStateProgram=0x068101 Fee=0 OnCompletion=5 TypeEnum=6"
+   ]
+  }
+ ]
+}

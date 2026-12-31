@@ -1,0 +1,151 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "rounds",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "sponsor",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        }
+      ],
+      "name": "stake",
+      "returns": {
+        "type": "uint64"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [],
+      "name": "exit",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "staking",
+  "slots": [
+    {
+      "keyHex": "72657761726473",
+      "name": "rewards",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7465726d",
+      "name": "term",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "73",
+      "keyType": "address",
+      "name": "positions",
+      "scope": "box",
+      "type": "Position"
+    }
+  ],
+  "sourceSHA256": "bfc0e9441af97b8fefd1f37120949fcb258bded96462bb33de873ad7aff74056",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "rewards": {
+          "key": "cmV3YXJkcw==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "term": {
+          "key": "dGVybQ==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {
+        "positions": {
+          "keyType": "address",
+          "prefix": "cw==",
+          "valueType": "Position"
+        }
+      },
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 2
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {
+    "Position": [
+      {
+        "name": "Payout",
+        "type": "uint64"
+      },
+      {
+        "name": "Unlock",
+        "type": "uint64"
+      }
+    ]
+  }
+}

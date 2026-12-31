@@ -1,0 +1,79 @@
+{
+ "node": "the ledger checks its transaction",
+ "manifest": {
+  "allow": [
+   "rekey",
+   "fee",
+   "group"
+  ],
+  "allowance": 1000,
+  "arguments": [],
+  "format": 1,
+  "kind": "signature",
+  "signs": "afrz",
+  "templates": [],
+  "transactions": 1
+ },
+ "calls": [
+  {
+   "action": "group",
+   "group": [
+    {
+     "ConfigAssetFreeze": "$account0",
+     "ConfigAssetTotal": "5",
+     "TypeEnum": "3"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "FreezeAsset": "$asset1",
+    "FreezeAssetAccount": "$user",
+    "TypeEnum": "5"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "FreezeAsset": "$asset1",
+    "FreezeAssetAccount": "$user",
+    "FreezeAssetFrozen": "1",
+    "TypeEnum": "5"
+   },
+   "group": [
+    {
+     "Amount": "0",
+     "Receiver": "$user",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "FreezeAsset": "$asset1",
+    "FreezeAssetAccount": "$user",
+    "TypeEnum": "5"
+   },
+   "outcome": "refuse"
+  },
+  {
+   "action": "sign",
+   "fields": {
+    "TypeEnum": "1"
+   },
+   "outcome": "fail"
+  }
+ ]
+}

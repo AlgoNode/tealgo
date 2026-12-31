@@ -1,0 +1,78 @@
+#pragma version 14
+#pragma autosalt false
+// Written by hand from RFC 8017, sections 8.2.2 and 9.2, as a control for
+// timestamp.go. The comment of a failing instruction is the place that the test
+// expects there.
+txn TypeEnum
+int appl
+==
+assert // func Approve(sig bytes) bool
+arg 0
+store 0
+txn ApplicationID
+int 1002
+==
+txn OnCompletion
+int NoOp
+==
+&&
+assert // call
+txn RekeyTo
+global ZeroAddress
+==
+txn Fee
+int 1000
+<=
+&&
+assert // cost
+load 0
+len
+int 512
+==
+assert // VerifyRSA4096(sha512, txn.ApplicationArgs[0], sig, key)
+byte 0xacc38c4c80b9ae3c5fbea4560b556657e09a92ff038fd030c559e0637075e051329b110a76dd221508bb1c7f3c5fb3cee8250c6d38c76f1e5486ae16def33e0b0ddb0d07f178e58612d2ac138a90ee8cfbc86365cf8996861efacdaa06f99085f887c8e3a7c4969733e177c1c0285dd7169ab182e16ca66c6fc7936b85692924aed838b2918b545bc58474394cbfac4d6be382791cda8b0695adfeac116b6e1ba97722b739d9600aa6eed29c20e8c01f07e144ae50b482be496a55eed5b65358d4bb2aa04daee9ca72bf40b0ace391794f3243618a356b8babf9d3920b3f51882c0768d800433d36601e1a4391aa59f5aef98e1d1ff52e2528ae76f60d612b6f2f3e7b80b17ff7ae01a651547d84221e1f4c87678878f6983f300fa79f8fa918e83ac87a5c696b06e516be5a236b3b31e25e715b6ae7f96b69e5c9455a54663654658b5ff750457d37f3b3fcaf9d7c57546dead94eaf2058f76644ca8fff6a5b3fb37c6b09436436417a602c861dbf4dcb531a2dcf1091490ed80533b34f1ae664ed532e28e6118b49febd974ccefadc7f188df265851b080b08fc9b78cdf561a7b6267ab15bcb4eff4d2038f69054e0de0a26c8c76fb7676e30ebfe79acf3358c2f020e2c7f4d31ad09710fc5ca972d8732d7448d7ecf554a7470a05d753262410f7cbe93e58a359aeb04cf53960f79f6d13aeef4f65b352d83c2b4f0f0023d
+store 1
+// The signature is a number below the modulus.
+load 0
+load 1
+b<
+bz refused
+// EM = 00 01 || 426 times ff || 00 || DigestInfo || SHA-512 of the data
+load 0
+byte 0x010001
+load 1
+bmodexp
+int 512
+bzero
+b| // back to full length
+dup
+extract 0 2
+byte 0x0001
+==
+bz refused
+dup
+int 2
+int 426
+extract3
+int 426
+bzero
+b~
+==
+bz refused
+dup
+int 428
+int 20
+extract3
+byte 0x003051300d060960864801650304020305000440
+==
+bz refused
+int 448
+int 64
+extract3
+txna ApplicationArgs 0
+sha512
+==
+return
+refused:
+int 0
+return

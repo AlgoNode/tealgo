@@ -1,0 +1,1069 @@
+{
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [
+    "OptIn"
+   ],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package savings names storage as Go names variables and maps, and it names\nits errors. The test has the same functions on Go maps and compares results,\nlogs, failures and the whole state.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "on",
+      "type": "uint64"
+     }
+    ],
+    "name": "pause",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "desc": "deposit is the counter that may not exist yet.",
+    "name": "deposit",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "desc": "move fails if there is no entry to take from, and drops an empty one.",
+    "name": "move",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "address"
+     },
+     {
+      "name": "b",
+      "type": "address"
+     }
+    ],
+    "name": "swap",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     }
+    ],
+    "name": "look",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,uint64,bool,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "j",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "uint64"
+     }
+    ],
+    "desc": "climb changes several entries, whose keys and values log their order.",
+    "name": "climb",
+    "returns": {
+     "type": "(uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "k",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "uint64"
+     }
+    ],
+    "desc": "note keeps one number for each account and key. Zero drops it.",
+    "name": "note",
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "i",
+      "type": "uint64"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "desc": "save changes a copy of a goal and writes it back.",
+    "name": "save",
+    "returns": {
+     "type": "(uint64,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "desc": "drop fails where the entry that it has just read is missing.",
+    "name": "drop",
+    "returns": {
+     "type": "uint64"
+    }
+   }
+  ],
+  "name": "savings",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {
+     "best": {
+      "key": "YmVzdA==",
+      "keyType": "AVMString",
+      "valueType": "Goal"
+     }
+    },
+    "global": {
+     "owner": {
+      "key": "bw==",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "paused": {
+      "key": "cA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "total": {
+      "key": "dA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {
+     "credits": {
+      "key": "Yw==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    }
+   },
+   "maps": {
+    "box": {
+     "balances": {
+      "keyType": "address",
+      "prefix": "Yg==",
+      "valueType": "uint64"
+     },
+     "goals": {
+      "keyType": "uint64",
+      "prefix": "Zw==",
+      "valueType": "Goal"
+     }
+    },
+    "global": {
+     "levels": {
+      "keyType": "uint8",
+      "prefix": "bA==",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {
+     "marks": {
+      "keyType": "uint64",
+      "prefix": "bQ==",
+      "valueType": "AVMUint64"
+     }
+    }
+   },
+   "schema": {
+    "global": {
+     "bytes": 1,
+     "ints": 9
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 5
+    }
+   }
+  },
+  "structs": {
+   "Goal": [
+    {
+     "name": "Amount",
+     "type": "uint64"
+    },
+    {
+     "name": "Open",
+     "type": "bool"
+    },
+    {
+     "name": "Marks",
+     "type": "uint64[3]"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "message": "no such goal",
+    "name": "ErrAbsent"
+   },
+   {
+    "message": "goal is closed",
+    "name": "ErrClosed"
+   },
+   {
+    "message": "only the owner",
+    "name": "ErrOwner"
+   },
+   {
+    "message": "paused",
+    "name": "ErrPaused"
+   },
+   {
+    "message": "nothing fails with this",
+    "name": "ErrUnused"
+   },
+   {
+    "message": "amount is zero",
+    "name": "ErrZero"
+   }
+  ],
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "OptIn"
+    ],
+    "create": [],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "0a00ce67",
+    "signature": "pause(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "bbd30933",
+    "signature": "deposit(address,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "169b8e01",
+    "signature": "move(address,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "5deaf8e8",
+    "signature": "swap(address,address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "8e1c24cb",
+    "signature": "look(address,uint64)(uint64,bool,uint64,bool,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d8aee2a0",
+    "signature": "climb(uint64,uint64,uint64)(uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "87b66f1c",
+    "signature": "note(address,uint64,uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "5836f2c1",
+    "signature": "save(uint64,uint64,uint64)(uint64,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "88b0f42b",
+    "signature": "drop(uint64)uint64",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 1,
+     "uint": 3
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 9
+    }
+   },
+   "local": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 0,
+     "uint": 2
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 5
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6f",
+    "name": "owner",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "70",
+    "name": "paused",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "74",
+    "name": "total",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "6c",
+    "keyType": "uint8",
+    "name": "levels",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "63",
+    "name": "credits",
+    "scope": "local",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "6d",
+    "keyType": "uint64",
+    "name": "marks",
+    "scope": "local",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "62",
+    "keyType": "address",
+    "name": "balances",
+    "scope": "box",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "67",
+    "keyType": "uint64",
+    "name": "goals",
+    "scope": "box",
+    "type": "Goal"
+   },
+   {
+    "keyHex": "62657374",
+    "name": "best",
+    "scope": "box",
+    "type": "Goal"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "0"
+    }
+   }
+  },
+  {
+   "method": "deposit(address,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "OptIn",
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "0"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "0"
+     }
+    }
+   }
+  },
+  {
+   "method": "deposit(address,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000005"
+   ],
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "5"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "3"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005"
+    }
+   }
+  },
+  {
+   "method": "deposit(address,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "move(address,uint64)void",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "0x0000000000000002"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "5"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "2"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000003",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000002"
+    }
+   }
+  },
+  {
+   "method": "move(address,uint64)void",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "0x0000000000000004"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "move(address,uint64)void",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "0x0000000000000003"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "5"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "1"
+     }
+    },
+    "boxes": {
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000005"
+    }
+   }
+  },
+  {
+   "method": "swap(address,address)void",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "deposit(address,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000009"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000009"
+   ],
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "14"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000009",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000005"
+    }
+   }
+  },
+  {
+   "method": "swap(address,address)void",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "14"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "look(address,uint64)(uint64,bool,uint64,bool,uint64)",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "0x0000000000000001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "look(address,uint64)(uint64,bool,uint64,bool,uint64)",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000580000000000000000000000000000000000e"
+   ]
+  },
+  {
+   "method": "climb(uint64,uint64,uint64)(uint64,uint64)",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000002",
+    "0x0000000000000003"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000001",
+    "0x0000000000000001",
+    "0x0000000000000003",
+    "0x0000000000000002",
+    "0x0000000000000003",
+    "0x0000000000000001",
+    "0x0000000000000002",
+    "0x151f7c7500000000000000030000000000000004"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "climb(uint64,uint64,uint64)(uint64,uint64)",
+   "args": [
+    "0x0000000000000001",
+    "0x0000000000000002",
+    "0x8000000000000000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "climb(uint64,uint64,uint64)(uint64,uint64)",
+   "args": [
+    "0x000000000000012c",
+    "0x0000000000000002",
+    "0x0000000000000003"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "note(address,uint64,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000007",
+    "0x0000000000000015"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000007",
+    "0x151f7c75000000000000002a"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4",
+      "0x6d0000000000000007": "42"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "look(address,uint64)(uint64,bool,uint64,bool,uint64)",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000580000000000000002a800000000000000010"
+   ]
+  },
+  {
+   "method": "note(address,uint64,uint64)uint64",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "0x0000000000000007",
+    "0x0000000000000015"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "note(address,uint64,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000007",
+    "0x0000000000000000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "save(uint64,uint64,uint64)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000001",
+    "0x000000000000003c"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000003c80"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009",
+     "0x62657374": "0x000000000000003c800000000000000000000000000000003c0000000000000000",
+     "0x670000000000000004": "0x000000000000003c800000000000000000000000000000003c0000000000000000"
+    }
+   }
+  },
+  {
+   "method": "save(uint64,uint64,uint64)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000003",
+    "0x0000000000000001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "save(uint64,uint64,uint64)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000002",
+    "0x0000000000000032"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000003200"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009",
+     "0x62657374": "0x000000000000006e000000000000000000000000000000003c0000000000000032",
+     "0x670000000000000004": "0x000000000000006e000000000000000000000000000000003c0000000000000032"
+    }
+   }
+  },
+  {
+   "method": "save(uint64,uint64,uint64)(uint64,bool)",
+   "args": [
+    "0x0000000000000004",
+    "0x0000000000000002",
+    "0x0000000000000001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "drop(uint64)uint64",
+   "args": [
+    "0x0000000000000004"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000006e"
+   ],
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "0",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "drop(uint64)uint64",
+   "args": [
+    "0x0000000000000004"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "pause(uint64)void",
+   "args": [
+    "0x0000000000000001"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail"
+  },
+  {
+   "method": "pause(uint64)void",
+   "args": [
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "1",
+     "0x74": "16"
+    },
+    "local": {
+     "0x1111111111111111111111111111111111111111111111111111111111111111": {
+      "0x63": "4"
+     }
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  },
+  {
+   "method": "deposit(address,uint64)uint64",
+   "args": [
+    "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "0x0000000000000001"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "ClearState",
+   "outcome": "refuse",
+   "state": {
+    "global": {
+     "0x6c01": "3",
+     "0x6c02": "4",
+     "0x6f": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x70": "1",
+     "0x74": "16"
+    },
+    "boxes": {
+     "0x621111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000005",
+     "0x623333333333333333333333333333333333333333333333333333333333333333": "0x0000000000000009"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Project file of tealgokit and AlgoKit.
+[algokit]
+min_version = "v2.0.0"
+
+[project]
+type = "frontend"
+name = {{ project_name | tojson }}
+artifacts = "src/clients"
+
+[package_manager]
+javascript = "bun"
+
+[project.run]
+build = { commands = ["tealgokit project link --all --language typescript", "bun run build"], description = "Generate the clients from the builds of the contracts, then build the page" }
+vet = { commands = ["bun run check"], description = "Check format, style and types" }
+test = { commands = ["bun test"], description = "Test the client on LocalNet, or on the node that ALGOD_SERVER names" }
+dev = { commands = ["bun run dev"], description = "Serve the page on this computer" }

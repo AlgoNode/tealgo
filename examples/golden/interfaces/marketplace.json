@@ -1,0 +1,115 @@
+{
+  "bareActions": {
+    "call": [],
+    "create": []
+  },
+  "events": [],
+  "extraPages": 0,
+  "methods": [
+    {
+      "actions": {
+        "call": [],
+        "create": [
+          "NoOp"
+        ]
+      },
+      "args": [
+        {
+          "name": "id",
+          "type": "uint64"
+        },
+        {
+          "name": "amount",
+          "type": "uint64"
+        }
+      ],
+      "name": "create",
+      "returns": {
+        "type": "void"
+      }
+    },
+    {
+      "actions": {
+        "call": [
+          "NoOp"
+        ],
+        "create": []
+      },
+      "args": [
+        {
+          "name": "p",
+          "type": "pay"
+        },
+        {
+          "name": "delivery",
+          "type": "axfer"
+        }
+      ],
+      "name": "buy",
+      "returns": {
+        "type": "uint64"
+      }
+    }
+  ],
+  "name": "marketplace",
+  "slots": [
+    {
+      "keyHex": "6974656d",
+      "name": "item",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "7072696365",
+      "name": "price",
+      "scope": "global",
+      "type": "uint64"
+    },
+    {
+      "keyHex": "736f6c64",
+      "name": "sold",
+      "scope": "global",
+      "type": "uint64"
+    }
+  ],
+  "sourceSHA256": "8f7df04fa67baffa45a837a84e33896c0c3b34105a51a1a7d5d5a93e963bd5e9",
+  "state": {
+    "keys": {
+      "box": {},
+      "global": {
+        "item": {
+          "key": "aXRlbQ==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "price": {
+          "key": "cHJpY2U=",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        },
+        "sold": {
+          "key": "c29sZA==",
+          "keyType": "AVMString",
+          "valueType": "AVMUint64"
+        }
+      },
+      "local": {}
+    },
+    "maps": {
+      "box": {},
+      "global": {},
+      "local": {}
+    },
+    "schema": {
+      "global": {
+        "bytes": 0,
+        "ints": 3
+      },
+      "local": {
+        "bytes": 0,
+        "ints": 0
+      }
+    }
+  },
+  "structs": {}
+}

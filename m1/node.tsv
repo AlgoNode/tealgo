@@ -1,0 +1,4 @@
+# The reference node of the ledger tests: repository, commit, digest of the tree.
+# The digest is that of the sorted list of "sha256sum" lines for every file, without
+# .git and the two directories in which "make libsodium" builds.
+https://github.com/algorand/go-algorand	ea4fb39a870de590de6a06064944d6fdb0a04f05	19745ca8f3edd69f670c35a0992563946b9a2ab0f7cd6e5b77f5ee2339e6f2fd

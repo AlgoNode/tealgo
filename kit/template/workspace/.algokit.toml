@@ -1,0 +1,13 @@
+# Project file of tealgokit and AlgoKit. Each directory in projects with a file
+# of this name is a project.
+[algokit]
+min_version = "v2.0.0"
+
+[project]
+type = "workspace"
+projects_root_path = "projects"
+
+# These come first and one after the other, then all others. The clients of
+# other projects need the builds of the contracts. tealgokit init adds new ones.
+[project.run]
+build = []

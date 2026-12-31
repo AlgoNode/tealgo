@@ -1,0 +1,570 @@
+{
+ "interface": {
+  "arcs": [
+   22,
+   28
+  ],
+  "bareActions": {
+   "call": [],
+   "create": []
+  },
+  "desc": "Package vault keeps Algos for others and takes a fee from each deposit. It\nshares its owner, its switch and the fee with another contract.",
+  "events": [
+   {
+    "args": [
+     {
+      "name": "Old",
+      "type": "address"
+     },
+     {
+      "name": "New",
+      "type": "address"
+     }
+    ],
+    "desc": "OwnerMoved tells who is in control now.",
+    "name": "OwnerMoved"
+   }
+  ],
+  "methods": [
+   {
+    "actions": {
+     "call": [],
+     "create": [
+      "NoOp"
+     ]
+    },
+    "args": [
+     {
+      "name": "bps",
+      "type": "uint64"
+     }
+    ],
+    "name": "create",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "Old",
+        "type": "address"
+       },
+       {
+        "name": "New",
+        "type": "address"
+       }
+      ],
+      "desc": "OwnerMoved tells who is in control now.",
+      "name": "OwnerMoved"
+     }
+    ],
+    "name": "transfer_ownership",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "name": "stop",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "name": "quote",
+    "readonly": true,
+    "returns": {
+     "struct": "Split",
+     "type": "(uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "payment",
+      "type": "pay"
+     }
+    ],
+    "name": "deposit",
+    "returns": {
+     "struct": "Split",
+     "type": "(uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "name": "withdraw",
+    "returns": {
+     "type": "uint64"
+    }
+   }
+  ],
+  "name": "vault",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "current": {
+      "desc": "Current is the account in control.",
+      "key": "b3duZXI=",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "rate": {
+      "key": "cmF0ZQ==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     },
+     "stopped": {
+      "desc": "Stopped is one while the contract is stopped. The key is absent before the\nfirst call of Set.",
+      "key": "c3RvcHBlZA==",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {
+     "credits": {
+      "keyType": "address",
+      "prefix": "Yw==",
+      "valueType": "uint64"
+     }
+    },
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 1,
+     "ints": 2
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Split": [
+    {
+     "name": "Net",
+     "type": "uint64"
+    },
+    {
+     "name": "Fee",
+     "type": "uint64"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "events": [
+   {
+    "selector": "75066f36",
+    "signature": "OwnerMoved(address,address)"
+   }
+  ],
+  "extraPages": 0,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "selector": "240d2f67",
+    "signature": "create(uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "85264d7e",
+    "signature": "transfer_ownership(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "9158366d",
+    "signature": "stop(bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "4260b66b",
+    "signature": "quote(uint64)(uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "f5fbda8c",
+    "signature": "deposit(pay)(uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "31214176",
+    "signature": "withdraw(uint64)uint64",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 1,
+     "uint": 2
+    },
+    "reserved": {
+     "bytes": 1,
+     "uint": 2
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6f776e6572",
+    "name": "Current",
+    "package": "github.com/AlgoNode/tealgo/compiler/testdata/promise/0.9/shared/owner",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "73746f70706564",
+    "name": "Stopped",
+    "package": "github.com/AlgoNode/tealgo/compiler/testdata/promise/0.9/shared/pause",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "72617465",
+    "name": "rate",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "63",
+    "keyType": "address",
+    "name": "credits",
+    "scope": "box",
+    "type": "uint64"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "method": "create(uint64)void",
+   "args": [
+    "0x0000000000002711"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "create",
+   "method": "create(uint64)void",
+   "args": [
+    "0x00000000000000fa"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x72617465": "250"
+    }
+   }
+  },
+  {
+   "method": "quote(uint64)(uint64,uint64)",
+   "args": [
+    "0x00000000000003e8"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003cf0000000000000019"
+   ]
+  },
+  {
+   "method": "deposit(pay)(uint64,uint64)",
+   "group": [
+    {
+     "Amount": "1000",
+     "Receiver": "0x2222222222222222222222222222222222222222222222222222222222222222",
+     "Sender": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000003cf0000000000000019"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x72617465": "250"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x00000000000003cf"
+    }
+   }
+  },
+  {
+   "method": "deposit(pay)(uint64,uint64)",
+   "group": [
+    {
+     "Amount": "1000",
+     "Receiver": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "Sender": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "TypeEnum": "1"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "deposit(pay)(uint64,uint64)",
+   "group": [
+    {
+     "Amount": "1000",
+     "Receiver": "0x2222222222222222222222222222222222222222222222222222222222222222",
+     "Sender": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "TypeEnum": "4"
+    }
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "deposit(pay)(uint64,uint64)",
+   "outcome": "fail"
+  },
+  {
+   "method": "withdraw(uint64)uint64",
+   "args": [
+    "0x000000000000004b"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000384"
+   ],
+   "sent": [
+    "Amount=75 Fee=0 Receiver=0x1111111111111111111111111111111111111111111111111111111111111111 TypeEnum=1"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x72617465": "250"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000384"
+    }
+   }
+  },
+  {
+   "method": "withdraw(uint64)uint64",
+   "args": [
+    "0x0000000000001388"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "stop(bool)void",
+   "args": [
+    "0x80"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x72617465": "250",
+     "0x73746f70706564": "1"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000384"
+    }
+   }
+  },
+  {
+   "method": "withdraw(uint64)uint64",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "stop(bool)void",
+   "args": [
+    "0x00"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail"
+  },
+  {
+   "method": "stop(bool)void",
+   "args": [
+    "0x00"
+   ],
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x72617465": "250",
+     "0x73746f70706564": "0"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000384"
+    }
+   }
+  },
+  {
+   "method": "transfer_ownership(address)void",
+   "args": [
+    "0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x75066f3611111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x72617465": "250",
+     "0x73746f70706564": "0"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000384"
+    }
+   }
+  },
+  {
+   "method": "stop(bool)void",
+   "args": [
+    "0x80"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "stop(bool)void",
+   "args": [
+    "0x80"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x72617465": "250",
+     "0x73746f70706564": "1"
+    },
+    "boxes": {
+     "0x631111111111111111111111111111111111111111111111111111111111111111": "0x0000000000000384"
+    }
+   }
+  },
+  {
+   "action": "create",
+   "outcome": "fail"
+  }
+ ]
+}

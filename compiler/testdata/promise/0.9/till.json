@@ -1,0 +1,1440 @@
+{
+ "node": "it needs a second account that calls",
+ "interface": {
+  "arcs": [
+   22,
+   28
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package till holds Algos: cashiers pay out while it is open, and only the\nowner can close it. It has the package access.",
+  "events": [
+   {
+    "args": [
+     {
+      "name": "previous",
+      "type": "address"
+     },
+     {
+      "name": "owner",
+      "type": "address"
+     }
+    ],
+    "name": "OwnerChanged"
+   },
+   {
+    "args": [
+     {
+      "name": "owner",
+      "type": "address"
+     },
+     {
+      "name": "next",
+      "type": "address"
+     }
+    ],
+    "name": "OwnerOffered"
+   },
+   {
+    "args": [
+     {
+      "name": "paused",
+      "type": "bool"
+     },
+     {
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "name": "PauseChanged"
+   },
+   {
+    "args": [
+     {
+      "name": "role",
+      "type": "uint64"
+     },
+     {
+      "name": "account",
+      "type": "address"
+     }
+    ],
+    "name": "RoleGranted"
+   },
+   {
+    "args": [
+     {
+      "name": "role",
+      "type": "uint64"
+     },
+     {
+      "name": "account",
+      "type": "address"
+     },
+     {
+      "name": "sender",
+      "type": "address"
+     }
+    ],
+    "name": "RoleRevoked"
+   }
+  ],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "previous",
+        "type": "address"
+       },
+       {
+        "name": "owner",
+        "type": "address"
+       }
+      ],
+      "name": "OwnerChanged"
+     }
+    ],
+    "name": "again",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     },
+     {
+      "name": "amount",
+      "type": "uint64"
+     }
+    ],
+    "name": "payOut",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "DeleteApplication"
+     ],
+     "create": []
+    },
+    "args": [],
+    "name": "closeTill",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "to",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "owner",
+        "type": "address"
+       },
+       {
+        "name": "next",
+        "type": "address"
+       }
+      ],
+      "name": "OwnerOffered"
+     }
+    ],
+    "name": "offer",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "previous",
+        "type": "address"
+       },
+       {
+        "name": "owner",
+        "type": "address"
+       }
+      ],
+      "name": "OwnerChanged"
+     }
+    ],
+    "name": "accept",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       }
+      ],
+      "name": "RoleGranted"
+     }
+    ],
+    "name": "grant",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "role",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       }
+      ],
+      "name": "RoleGranted"
+     },
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       }
+      ],
+      "name": "RoleRevoked"
+     }
+    ],
+    "name": "rank",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       }
+      ],
+      "name": "RoleRevoked"
+     }
+    ],
+    "name": "revoke",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       }
+      ],
+      "name": "RoleRevoked"
+     }
+    ],
+    "name": "giveUp",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     },
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "desc": "trust lets an account pause the till. The number of that role is not here.",
+    "events": [
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       }
+      ],
+      "name": "RoleGranted"
+     },
+     {
+      "args": [
+       {
+        "name": "role",
+        "type": "uint64"
+       },
+       {
+        "name": "account",
+        "type": "address"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       }
+      ],
+      "name": "RoleRevoked"
+     }
+    ],
+    "name": "trust",
+    "returns": {
+     "type": "bool"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "on",
+      "type": "bool"
+     }
+    ],
+    "events": [
+     {
+      "args": [
+       {
+        "name": "paused",
+        "type": "bool"
+       },
+       {
+        "name": "sender",
+        "type": "address"
+       }
+      ],
+      "name": "PauseChanged"
+     }
+    ],
+    "name": "pause",
+    "returns": {
+     "type": "void"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "state",
+    "readonly": true,
+    "returns": {
+     "type": "(address,address,bool,bool)"
+    }
+   }
+  ],
+  "name": "till",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {
+     "next": {
+      "key": "bmV4dF9vd25lcg==",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "owner": {
+      "key": "b3duZXI=",
+      "keyType": "AVMString",
+      "valueType": "address"
+     },
+     "paused": {
+      "key": "cGF1c2Vk",
+      "keyType": "AVMString",
+      "valueType": "AVMUint64"
+     }
+    },
+    "local": {}
+   },
+   "maps": {
+    "box": {
+     "holders": {
+      "desc": "Only true is ever stored. The application pays 0.0209 Algos for a box.",
+      "keyType": "holder",
+      "prefix": "cm9sZV8=",
+      "valueType": "bool"
+     }
+    },
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 2,
+     "ints": 1
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "holder": [
+    {
+     "name": "Role",
+     "type": "uint64"
+    },
+    {
+     "name": "Account",
+     "type": "address"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "errors": [
+   {
+    "log": "ERR:Next",
+    "message": "only the next owner",
+    "name": "ErrNext",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:NoRole",
+    "message": "a role is a number from 1 on",
+    "name": "ErrNoRole",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:Owner",
+    "message": "only the owner",
+    "name": "ErrOwner",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:Paused",
+    "message": "the application is paused",
+    "name": "ErrPaused",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:Role",
+    "message": "the caller does not have the role",
+    "name": "ErrRole",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:Started",
+    "message": "there is an owner already",
+    "name": "ErrStarted",
+    "package": "tealgo/access"
+   },
+   {
+    "log": "ERR:Zero",
+    "message": "the zero address",
+    "name": "ErrZero",
+    "package": "tealgo/access"
+   }
+  ],
+  "events": [
+   {
+    "selector": "d2ccf290",
+    "signature": "OwnerChanged(address,address)"
+   },
+   {
+    "selector": "0118058c",
+    "signature": "OwnerOffered(address,address)"
+   },
+   {
+    "selector": "62c8beb5",
+    "signature": "PauseChanged(bool,address)"
+   },
+   {
+    "selector": "ebdf03ed",
+    "signature": "RoleGranted(uint64,address)"
+   },
+   {
+    "selector": "8cce4e63",
+    "signature": "RoleRevoked(uint64,address,address)"
+   }
+  ],
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e750394b",
+    "signature": "again(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b8b29fc9",
+    "signature": "payOut(address,uint64)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "DeleteApplication"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "02efadd1",
+    "signature": "closeTill()void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "69463a04",
+    "signature": "offer(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "0503b3a1",
+    "signature": "accept()void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "79f5b08d",
+    "signature": "grant(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "e970aa03",
+    "signature": "rank(uint64,address)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "23831597",
+    "signature": "revoke(address)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d6f3fc65",
+    "signature": "giveUp()void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "545ebc4a",
+    "signature": "trust(address,bool)bool",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "6efa1e94",
+    "signature": "pause(bool)void",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "9a06d7ca",
+    "signature": "state(address)(address,address,bool,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": true,
+    "minimum": {
+     "bytes": 2,
+     "uint": 1
+    },
+    "reserved": {
+     "bytes": 2,
+     "uint": 1
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "6f776e6572",
+    "name": "owner",
+    "package": "tealgo/access",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "6e6578745f6f776e6572",
+    "name": "next",
+    "package": "tealgo/access",
+    "scope": "global",
+    "type": "address"
+   },
+   {
+    "keyHex": "706175736564",
+    "name": "paused",
+    "package": "tealgo/access",
+    "scope": "global",
+    "type": "uint64"
+   },
+   {
+    "keyHex": "726f6c655f",
+    "keyType": "access.holder",
+    "name": "holders",
+    "package": "tealgo/access",
+    "scope": "box",
+    "type": "bool"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve",
+   "logs": [
+    "0xd2ccf29000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "again(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "fail",
+   "said": "ERR:Started"
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "5"
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Role"
+  },
+  {
+   "method": "rank(uint64,address)bool",
+   "args": [
+    "0",
+    "\"$user\""
+   ],
+   "outcome": "fail",
+   "said": "ERR:NoRole"
+  },
+  {
+   "method": "rank(uint64,address)bool",
+   "args": [
+    "2",
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000021111111111111111111111111111111111111111111111111111111111111111",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xebdf03ed00000000000000021111111111111111111111111111111111111111111111111111111111111111",
+    "0x8cce4e63000000000000000211111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+    "0x151f7c7580"
+   ]
+  },
+  {
+   "method": "rank(uint64,address)bool",
+   "args": [
+    "2",
+    "\"$user\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xebdf03ed00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80"
+    }
+   }
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000040"
+   ]
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "5"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Amount=5 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ]
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "outcome": "fail",
+   "said": "ERR:Zero"
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xebdf03ed00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "6"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Amount=6 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ]
+  },
+  {
+   "method": "giveUp()void",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x8cce4e63000000000000000133333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80"
+    }
+   }
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "6"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Role"
+  },
+  {
+   "method": "revoke(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x8cce4e63000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   }
+  },
+  {
+   "method": "revoke(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "revoke(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "method": "pause(bool)void",
+   "args": [
+    "true"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x62c8beb5801111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x706175736564": "1"
+    }
+   }
+  },
+  {
+   "method": "pause(bool)void",
+   "args": [
+    "true"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "grant(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xebdf03ed00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x706175736564": "1"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80"
+    }
+   }
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "5"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Paused"
+  },
+  {
+   "method": "pause(bool)void",
+   "args": [
+    "false"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail",
+   "said": "ERR:Role"
+  },
+  {
+   "method": "trust(address,bool)bool",
+   "args": [
+    "\"$other\"",
+    "true"
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0xebdf03edffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333",
+    "0x151f7c7580"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "0x706175736564": "1"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000080"
+   ]
+  },
+  {
+   "method": "pause(bool)void",
+   "args": [
+    "false"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x62c8beb5003333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "payOut(address,uint64)void",
+   "args": [
+    "\"$other\"",
+    "5"
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "sent": [
+    "Amount=5 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ]
+  },
+  {
+   "method": "accept()void",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Next"
+  },
+  {
+   "method": "offer(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "method": "offer(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0118058c11111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6e6578745f6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333",
+     "0x6f776e6572": "0x1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111333333333333333333333333333333333333333333333333333333333333333300"
+   ]
+  },
+  {
+   "method": "accept()void",
+   "outcome": "fail",
+   "said": "ERR:Next"
+  },
+  {
+   "method": "accept()void",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0xd2ccf29011111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c753333333333333333333333333333333333333333333333333333333333333333000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "method": "offer(address)void",
+   "args": [
+    "\"$other\""
+   ],
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "method": "offer(address)void",
+   "args": [
+    "\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "logs": [
+    "0x0118058c33333333333333333333333333333333333333333333333333333333333333330000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "state": {
+    "global": {
+     "0x6e6578745f6f776e6572": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80",
+     "0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333": "0x80"
+    }
+   }
+  },
+  {
+   "method": "state(address)(address,address,bool,bool)",
+   "args": [
+    "\"$other\""
+   ],
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000013333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c753333333333333333333333333333333333333333333333333333333333333333000000000000000000000000000000000000000000000000000000000000000000"
+   ]
+  },
+  {
+   "action": "DeleteApplication",
+   "method": "closeTill()void",
+   "outcome": "fail",
+   "said": "ERR:Owner"
+  },
+  {
+   "action": "DeleteApplication",
+   "method": "closeTill()void",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "fail"
+  },
+  {
+   "method": "trust(address,bool)bool",
+   "args": [
+    "\"$other\"",
+    "false"
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655fffffffffffffffff3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x8cce4e63ffffffffffffffff33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+    "0x151f7c7500"
+   ],
+   "state": {
+    "global": {
+     "0x6e6578745f6f776e6572": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "boxes": {
+     "0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111": "0x80"
+    }
+   }
+  },
+  {
+   "method": "revoke(address)void",
+   "args": [
+    "\"$user\""
+   ],
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "refs": [
+    "box 177799168 name=0x726f6c655f00000000000000011111111111111111111111111111111111111111111111111111111111111111"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x8cce4e63000000000000000111111111111111111111111111111111111111111111111111111111111111113333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "state": {
+    "global": {
+     "0x6e6578745f6f776e6572": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "0x6f776e6572": "0x3333333333333333333333333333333333333333333333333333333333333333"
+    }
+   }
+  },
+  {
+   "action": "DeleteApplication",
+   "method": "closeTill()void",
+   "fields": {
+    "Sender": "0x3333333333333333333333333333333333333333333333333333333333333333"
+   },
+   "outcome": "approve",
+   "sent": [
+    "CloseRemainderTo=0x3333333333333333333333333333333333333333333333333333333333333333 Fee=0 Receiver=0x3333333333333333333333333333333333333333333333333333333333333333 TypeEnum=1"
+   ],
+   "state": {}
+  }
+ ]
+}

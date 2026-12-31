@@ -1,0 +1,874 @@
+{
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package forms has types with methods, functions for several types, constants\nof every kind and the loops that count from elsewhere.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "p",
+      "struct": "Purse",
+      "type": "((uint64,uint64[2],bool)[2],uint64,string)"
+     },
+     {
+      "name": "from",
+      "type": "uint64"
+     },
+     {
+      "name": "to",
+      "type": "uint64"
+     },
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "play",
+    "returns": {
+     "type": "(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "a",
+      "type": "uint64"
+     },
+     {
+      "name": "b",
+      "type": "uint64"
+     },
+     {
+      "name": "x",
+      "type": "uint64"
+     },
+     {
+      "name": "y",
+      "type": "uint64"
+     },
+     {
+      "name": "list",
+      "type": "byte[4][]"
+     },
+     {
+      "name": "k",
+      "type": "byte[4]"
+     }
+    ],
+    "name": "several",
+    "returns": {
+     "type": "(uint64,uint64,uint64,bool,string,uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "r",
+      "type": "uint16[5]"
+     },
+     {
+      "name": "k",
+      "type": "uint8"
+     },
+     {
+      "name": "t",
+      "type": "string"
+     }
+    ],
+    "name": "constants",
+    "readonly": true,
+    "returns": {
+     "type": "(uint16[5],uint8,uint8,string,uint64,uint8[3])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "desc": "grow changes what its loops count to, and uses the name of a constant again\nbehind the block that has it.",
+    "name": "grow",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "first",
+      "type": "uint64"
+     },
+     {
+      "name": "end",
+      "type": "uint64"
+     },
+     {
+      "name": "step",
+      "type": "uint64"
+     }
+    ],
+    "name": "count",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,uint64,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "b",
+      "type": "byte[]"
+     }
+    ],
+    "name": "digits",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "words",
+      "type": "string[]"
+     },
+     {
+      "name": "more",
+      "type": "string"
+     }
+    ],
+    "desc": "stack grows and shrinks a list, whose text elements have their own lengths.",
+    "name": "stack",
+    "readonly": true,
+    "returns": {
+     "type": "(string[],string,uint64)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [],
+    "desc": "zeros declares variables without a value.",
+    "name": "zeros",
+    "readonly": true,
+    "returns": {
+     "type": "(((uint64,uint64[2],bool)[2],uint64,string),uint64[],address,string,uint256,uint32[4])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "p",
+      "struct": "Pocket",
+      "type": "(uint64,uint64[2],bool)"
+     },
+     {
+      "name": "q",
+      "struct": "Pocket",
+      "type": "(uint64,uint64[2],bool)"
+     },
+     {
+      "name": "x",
+      "type": "byte[4]"
+     },
+     {
+      "name": "y",
+      "type": "byte[4]"
+     },
+     {
+      "name": "s",
+      "type": "string"
+     },
+     {
+      "name": "t",
+      "type": "string"
+     }
+    ],
+    "name": "equal",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "n",
+      "type": "uint64"
+     }
+    ],
+    "name": "leave",
+    "readonly": true,
+    "returns": {
+     "type": "uint64"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "n",
+      "type": "uint64"
+     },
+     {
+      "name": "small",
+      "type": "uint8"
+     },
+     {
+      "name": "text",
+      "type": "string"
+     }
+    ],
+    "name": "typed",
+    "readonly": true,
+    "returns": {
+     "type": "(uint8,uint64,string,uint64)"
+    }
+   }
+  ],
+  "name": "forms",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Pocket": [
+    {
+     "name": "Coins",
+     "type": "uint64"
+    },
+    {
+     "name": "Marks",
+     "type": "uint64[2]"
+    },
+    {
+     "name": "Open",
+     "type": "bool"
+    }
+   ],
+   "Purse": [
+    {
+     "name": "Pockets",
+     "type": "(uint64,uint64[2],bool)[2]"
+    },
+    {
+     "name": "Moves",
+     "type": "uint64"
+    },
+    {
+     "name": "Note",
+     "type": "string"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "arc56": {
+   "partial": []
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 3,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "a14dddb9",
+    "signature": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "92e477ab",
+    "signature": "several(uint64,uint64,uint64,uint64,byte[4][],byte[4])(uint64,uint64,uint64,bool,string,uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "cf9fdaa0",
+    "signature": "constants(uint16[5],uint8,string)(uint16[5],uint8,uint8,string,uint64,uint8[3])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "275d37ce",
+    "signature": "grow(uint64)(uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "b0590c3c",
+    "signature": "count(uint64,uint64,uint64)(uint64,uint64,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "3f7864d3",
+    "signature": "digits(byte[])uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "722ec3d5",
+    "signature": "stack(string[],string)(string[],string,uint64)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "63a89184",
+    "signature": "zeros()(((uint64,uint64[2],bool)[2],uint64,string),uint64[],address,string,uint256,uint32[4])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "f9ff5017",
+    "signature": "equal((uint64,uint64[2],bool),(uint64,uint64[2],bool),byte[4],byte[4],string,string)(bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "5457a001",
+    "signature": "leave(uint64)uint64",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "2b55a186",
+    "signature": "typed(uint64,uint8,string)(uint8,uint64,string,uint64)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+   "args": [
+    "0x000000000000000a0000000000000001000000000000000280000000000000000500000000000000010000000000000002800000000000000003003c000178",
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x0000000000000004"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x0000000000000004",
+    "0x0000000000000001",
+    "0x151f7c75000b00000000000000001f00000000000000060000000000000001000000000000000280000000000000000900000000000000010000000000000002800000000000000007003c0002786d"
+   ]
+  },
+  {
+   "method": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+   "args": [
+    "0x000000000000000a0000000000000001000000000000000280000000000000000500000000000000010000000000000002800000000000000003003c000178",
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x0000000000000032"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x000000000000000a",
+    "0x0000000000000001",
+    "0x151f7c75000b8000000000000000310000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d003c00046e6f6e65"
+   ]
+  },
+  {
+   "method": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+   "args": [
+    "0x000000000000000a0000000000000001000000000000000200000000000000000500000000000000010000000000000002800000000000000003003c000178",
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x0000000000000004"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x0000000000000000",
+    "0x0000000000000001",
+    "0x151f7c75000b000000000000000013000000000000000a0000000000000001000000000000000200000000000000000500000000000000010000000000000002800000000000000003003c0002786d"
+   ]
+  },
+  {
+   "method": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+   "args": [
+    "0x000000000000000a0000000000000001000000000000000280000000000000000500000000000000010000000000000002800000000000000003003c000178",
+    "0x0000000000000001",
+    "0x0000000000000001",
+    "0x0000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x0000000000000001",
+    "0x0000000000000001",
+    "0x0000000000000005",
+    "0x0000000000000001",
+    "0x151f7c75000b80000000000000001300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008003c00046e6f6e65"
+   ]
+  },
+  {
+   "method": "play(((uint64,uint64[2],bool)[2],uint64,string),uint64,uint64,uint64)(((uint64,uint64[2],bool)[2],uint64,string),bool,uint64)",
+   "args": [
+    "0x000000000000000a0000000000000001000000000000000280000000000000000500000000000000010000000000000002800000000000000003003c000178",
+    "0x0000000000000002",
+    "0x0000000000000001",
+    "0x0000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "several(uint64,uint64,uint64,uint64,byte[4][],byte[4])(uint64,uint64,uint64,bool,string,uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000028",
+    "0x0000000000000009",
+    "0x0000000000000008",
+    "0x00020102030405060708",
+    "0x05060708"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000028000000000000000900000000000000018000330000000000000009000000000000002500000000000000260005666f726d73"
+   ]
+  },
+  {
+   "method": "several(uint64,uint64,uint64,uint64,byte[4][],byte[4])(uint64,uint64,uint64,bool,string,uint64,uint64,uint64)",
+   "args": [
+    "0x000000000000001e",
+    "0x0000000000000004",
+    "0x0000000000000008",
+    "0x0000000000000009",
+    "0x000101020304",
+    "0x05060708"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000001e000000000000000900000000000000000000330000000000000009000000000000001a00000000000000260005666f726d73"
+   ]
+  },
+  {
+   "method": "constants(uint16[5],uint8,string)(uint16[5],uint8,uint8,string,uint64,uint8[3])",
+   "args": [
+    "0x00010002000300040005",
+    "0x01",
+    "0x00046c6f7564"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750005000200030004000102040019000000000001518061000600056c6f756421"
+   ]
+  },
+  {
+   "method": "constants(uint16[5],uint8,string)(uint16[5],uint8,uint8,string,uint64,uint8[3])",
+   "args": [
+    "0x00010002000300040005",
+    "0xff",
+    "0x00046c6f7564"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "count(uint64,uint64,uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000014",
+    "0x0000000000000008"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000001200000000000000070000000000000324"
+   ]
+  },
+  {
+   "method": "count(uint64,uint64,uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000003",
+    "0x0000000000000006",
+    "0x0000000000000000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000c00000000000000060000000000000001"
+   ]
+  },
+  {
+   "method": "count(uint64,uint64,uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000009",
+    "0x0000000000000006",
+    "0x0000000000000001"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000090000000000000066"
+   ]
+  },
+  {
+   "method": "count(uint64,uint64,uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000000",
+    "0x0000000000000003",
+    "0x0000000000000100"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "grow(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000000000000000000000000000000000001"
+   ]
+  },
+  {
+   "method": "grow(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000002"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000300000000000000020000000000000003"
+   ]
+  },
+  {
+   "method": "grow(uint64)(uint64,uint64,uint64)",
+   "args": [
+    "0x0000000000000007"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000001600000000000000070000000000000008"
+   ]
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x000431323034"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500000000000004b4"
+   ]
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x000130"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x0003303132"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x00023178"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x00143138343436373434303733373039353531363136"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "digits(byte[])uint64",
+   "args": [
+    "0x0000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000000"
+   ]
+  },
+  {
+   "method": "stack(string[],string)(string[],string,uint64)",
+   "args": [
+    "0x00020004000700016100026263",
+    "0x0002c3a9"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c0022000000000000000300030006000c0010000461656e64000262630002c3a90003656e64"
+   ]
+  },
+  {
+   "method": "stack(string[],string)(string[],string,uint64)",
+   "args": [
+    "0x0000",
+    "0x0000"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000c00150000000000000001000100020003656e640003656e64"
+   ]
+  },
+  {
+   "method": "typed(uint64,uint8,string)(uint8,uint64,string,uint64)",
+   "args": [
+    "0x0000000000000009",
+    "0x07",
+    "0x00026869"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750700000000000000010013000000000000000400026869"
+   ]
+  },
+  {
+   "method": "zeros()(((uint64,uint64[2],bool)[2],uint64,string),uint64[],address,string,uint256,uint32[4])",
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75005600940000000000000000000000000000000000000000000000000000000000000000009600000000000000000000000000000000000000000000000000000000000000000000000700000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003c000000000000"
+   ]
+  },
+  {
+   "method": "equal((uint64,uint64[2],bool),(uint64,uint64[2],bool),byte[4],byte[4],string,string)(bool,bool,bool)",
+   "args": [
+    "0x00000000000000010000000000000001000000000000000280",
+    "0x00000000000000010000000000000001000000000000000280",
+    "0x01020304",
+    "0x01020305",
+    "0x0005666f726d73",
+    "0x000178"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75e0"
+   ]
+  },
+  {
+   "method": "equal((uint64,uint64[2],bool),(uint64,uint64[2],bool),byte[4],byte[4],string,string)(bool,bool,bool)",
+   "args": [
+    "0x00000000000000010000000000000001000000000000000280",
+    "0x00000000000000020000000000000001000000000000000280",
+    "0x01020304",
+    "0x01020304",
+    "0x000179",
+    "0x000178"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7500"
+   ]
+  },
+  {
+   "method": "leave(uint64)uint64",
+   "args": [
+    "0x0000000000000000"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "leave(uint64)uint64",
+   "args": [
+    "0x0000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c750000000000000010"
+   ]
+  },
+  {
+   "method": "leave(uint64)uint64",
+   "args": [
+    "0x0000000000000004"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000c"
+   ]
+  }
+ ]
+}

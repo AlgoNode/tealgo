@@ -1,0 +1,753 @@
+{
+ "node": "it reads and writes what another application has",
+ "peers": [
+  "embedded/peer.go"
+ ],
+ "interface": {
+  "arcs": [
+   22
+  ],
+  "bareActions": {
+   "call": [],
+   "create": [
+    "NoOp"
+   ]
+  },
+  "desc": "Package others uses the state and the boxes of another application, which is\nembedded/peer.go here.",
+  "events": [],
+  "methods": [
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "shared",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,bool,bool,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "values",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,bool,byte[],address,uint64,byte[],bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "who",
+      "type": "address"
+     }
+    ],
+    "name": "cells",
+    "readonly": true,
+    "returns": {
+     "type": "(uint64,byte[],bool[4])"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vault",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "read",
+    "readonly": true,
+    "returns": {
+     "type": "(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vault",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     }
+    ],
+    "name": "must",
+    "readonly": true,
+    "returns": {
+     "struct": "Row",
+     "type": "(address,uint64,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vault",
+      "type": "uint64"
+     },
+     {
+      "name": "id",
+      "type": "uint64"
+     },
+     {
+      "name": "row",
+      "struct": "Row",
+      "type": "(address,uint64,bool,bool)"
+     },
+     {
+      "name": "text",
+      "type": "string"
+     }
+    ],
+    "name": "write",
+    "returns": {
+     "type": "(bool,uint64,string,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vault",
+      "type": "uint64"
+     },
+     {
+      "name": "at",
+      "type": "uint64"
+     },
+     {
+      "name": "row",
+      "struct": "Row",
+      "type": "(address,uint64,bool,bool)"
+     }
+    ],
+    "name": "large",
+    "returns": {
+     "struct": "Row",
+     "type": "(address,uint64,bool,bool)"
+    }
+   },
+   {
+    "actions": {
+     "call": [
+      "NoOp"
+     ],
+     "create": []
+    },
+    "args": [
+     {
+      "name": "vault",
+      "type": "uint64"
+     },
+     {
+      "name": "name",
+      "type": "byte[]"
+     }
+    ],
+    "name": "plain",
+    "returns": {
+     "type": "(bool,byte[],uint64,byte[],bool,bool)"
+    }
+   }
+  ],
+  "name": "others",
+  "networks": {},
+  "state": {
+   "keys": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "maps": {
+    "box": {},
+    "global": {},
+    "local": {}
+   },
+   "schema": {
+    "global": {
+     "bytes": 0,
+     "ints": 0
+    },
+    "local": {
+     "bytes": 0,
+     "ints": 0
+    }
+   }
+  },
+  "structs": {
+   "Row": [
+    {
+     "name": "Owner",
+     "type": "address"
+    },
+    {
+     "name": "Amount",
+     "type": "uint64"
+    },
+    {
+     "name": "Open",
+     "type": "bool"
+    },
+    {
+     "name": "Paid",
+     "type": "bool"
+    }
+   ]
+  }
+ },
+ "manifest": {
+  "access": {
+   "reads": [
+    "app_box_extract",
+    "app_box_get",
+    "app_box_len"
+   ],
+   "settings": [
+    "AppFamilyBoxAccess",
+    "AppForeignBoxReads"
+   ],
+   "writes": [
+    "app_box_create",
+    "app_box_del",
+    "app_box_put",
+    "app_box_replace",
+    "app_box_resize",
+    "app_box_splice"
+   ]
+  },
+  "arc56": {
+   "partial": [
+    "box"
+   ]
+  },
+  "clearVersionOnly": false,
+  "dispatch": {
+   "action": "trap",
+   "miss": "trap"
+  },
+  "extraPages": 1,
+  "format": 1,
+  "interface": "generated",
+  "routes": [
+   {
+    "call": [],
+    "create": [
+     "NoOp"
+    ],
+    "readonly": false,
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "194d6826",
+    "signature": "shared(uint64)(bool,bool,bool,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "b47282fb",
+    "signature": "values(uint64,address)(uint64,bool,byte[],address,uint64,byte[],bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "34632a13",
+    "signature": "cells(uint64,address)(uint64,byte[],bool[4])",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "2bccb638",
+    "signature": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": true,
+    "selector": "dc442210",
+    "signature": "must(uint64,uint64)(address,uint64,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "8ccc49df",
+    "signature": "write(uint64,uint64,(address,uint64,bool,bool),string)(bool,uint64,string,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "d6c6f694",
+    "signature": "large(uint64,uint64,(address,uint64,bool,bool))(address,uint64,bool,bool)",
+    "trailing": false
+   },
+   {
+    "call": [
+     "NoOp"
+    ],
+    "create": [],
+    "readonly": false,
+    "selector": "b2fbccef",
+    "signature": "plain(uint64,byte[])(bool,byte[],uint64,byte[],bool,bool)",
+    "trailing": false
+   }
+  ],
+  "schema": {
+   "global": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   },
+   "local": {
+    "explicit": false,
+    "minimum": {
+     "bytes": 0,
+     "uint": 0
+    },
+    "reserved": {
+     "bytes": 0,
+     "uint": 0
+    }
+   }
+  },
+  "slots": [
+   {
+    "keyHex": "72",
+    "keyType": "uint64",
+    "name": "rows",
+    "other": true,
+    "scope": "box",
+    "type": "Row"
+   },
+   {
+    "keyHex": "6e6f7465",
+    "name": "note",
+    "other": true,
+    "scope": "box",
+    "type": "string"
+   },
+   {
+    "keyHex": "626967",
+    "name": "big",
+    "other": true,
+    "scope": "box",
+    "type": "[300]Row"
+   }
+  ],
+  "templates": []
+ },
+ "calls": [
+  {
+   "action": "create",
+   "outcome": "approve"
+  },
+  {
+   "method": "shared(uint64)(bool,bool,bool,bool,bool)",
+   "args": [
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7590"
+   ]
+  },
+  {
+   "method": "values(uint64,address)(uint64,bool,byte[],address,uint64,byte[],bool)",
+   "args": [
+    "$app1",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "local 177799169 of="
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "cells(uint64,address)(uint64,byte[],bool[4])",
+   "args": [
+    "$app1",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "local 177799169 of="
+   ],
+   "outcome": "fail"
+  },
+  {
+   "action": "OptIn",
+   "app": "$app1",
+   "outcome": "approve"
+  },
+  {
+   "method": "values(uint64,address)(uint64,bool,byte[],address,uint64,byte[],bool)",
+   "args": [
+    "$app1",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "local 177799169 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000b8000361111111111111111111111111111111111111111111111111111111111111111000000000000000c003b8000036162630003646566"
+   ]
+  },
+  {
+   "method": "values(uint64,address)(uint64,bool,byte[],address,uint64,byte[],bool)",
+   "args": [
+    "$app1",
+    "\"$other\""
+   ],
+   "refs": [
+    "account=0x3333333333333333333333333333333333333333333333333333333333333333",
+    "app 177799169",
+    "local 177799169 of=0x3333333333333333333333333333333333333333333333333333333333333333"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "cells(uint64,address)(uint64,byte[],bool[4])",
+   "args": [
+    "$app1",
+    "\"$user\""
+   ],
+   "refs": [
+    "app 177799169",
+    "local 177799169 of="
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75000000000000000b000bd00003646566"
+   ]
+  },
+  {
+   "app": "$app1",
+   "method": "keep(uint64,(address,uint64,bool,bool))void",
+   "args": [
+    "4",
+    "[\"$user\",9,true,false]"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004",
+    "room 1"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+   "args": [
+    "$app1",
+    "4"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "app": "$app1",
+   "method": "share(bool,bool)void",
+   "args": [
+    "true",
+    "false"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "shared(uint64)(bool,bool,bool,bool,bool)",
+   "args": [
+    "$app1"
+   ],
+   "refs": [
+    "app 177799169"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75d0"
+   ]
+  },
+  {
+   "method": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+   "args": [
+    "$app1",
+    "4"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004",
+    "box 177799169 name=0x720000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75801111111111111111111111111111111111111111111111111111111111111111000000000000000980000000000000000000000000000000000000000000000000000000000000000000000000000000050000000000000000000980"
+   ]
+  },
+  {
+   "method": "must(uint64,uint64)(address,uint64,bool,bool)",
+   "args": [
+    "$app1",
+    "4"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000000000980"
+   ]
+  },
+  {
+   "method": "must(uint64,uint64)(address,uint64,bool,bool)",
+   "args": [
+    "$app1",
+    "5"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+   "args": [
+    "$app1",
+    "5"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000005"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "write(uint64,uint64,(address,uint64,bool,bool),string)(bool,uint64,string,bool)",
+   "args": [
+    "$app1",
+    "6",
+    "[\"$user\",9,true,false]",
+    "\"noted\""
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000006"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "app": "$app1",
+   "method": "share(bool,bool)void",
+   "args": [
+    "false",
+    "true"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "write(uint64,uint64,(address,uint64,bool,bool),string)(bool,uint64,string,bool)",
+   "args": [
+    "$app1",
+    "6",
+    "[\"$user\",9,true,false]",
+    "\"noted\""
+   ],
+   "refs": [
+    "box 177799169 name=0x6e6f7465",
+    "box 177799169 name=0x720000000000000006",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75800000000000000010000c8000056e6f746564"
+   ]
+  },
+  {
+   "method": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+   "args": [
+    "$app1",
+    "4"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004",
+    "box 177799169 name=0x720000000000000005"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c75801111111111111111111111111111111111111111111111111111111111111111000000000000000980000000000000000000000000000000000000000000000000000000000000000000000000000000050000000000000000000980"
+   ]
+  },
+  {
+   "method": "large(uint64,uint64,(address,uint64,bool,bool))(address,uint64,bool,bool)",
+   "args": [
+    "$app1",
+    "7",
+    "[\"$user\",9,true,false]"
+   ],
+   "refs": [
+    "box 177799169 name=0x626967",
+    "room 1",
+    "room 2",
+    "room 3",
+    "room 4",
+    "room 5",
+    "room 6",
+    "room 7"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c751111111111111111111111111111111111111111111111111111111111111111000000000000000980"
+   ]
+  },
+  {
+   "method": "plain(uint64,byte[])(bool,byte[],uint64,byte[],bool,bool)",
+   "args": [
+    "$app1",
+    "hex:726177"
+   ],
+   "refs": [
+    "box 177799169 name=0x726177",
+    "room 1"
+   ],
+   "outcome": "approve",
+   "logs": [
+    "0x151f7c7580000e000000000000000900138000033059640009305964656600000000"
+   ]
+  },
+  {
+   "method": "plain(uint64,byte[])(bool,byte[],uint64,byte[],bool,bool)",
+   "args": [
+    "$app1",
+    "hex:6e6f7465"
+   ],
+   "refs": [
+    "box 177799169 name=0x6e6f7465"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "app": "$app1",
+   "method": "share(bool,bool)void",
+   "args": [
+    "false",
+    "false"
+   ],
+   "outcome": "approve"
+  },
+  {
+   "method": "read(uint64,uint64)(bool,(address,uint64,bool,bool),(address,uint64,bool,bool),bool,uint64,bool)",
+   "args": [
+    "$app1",
+    "4"
+   ],
+   "refs": [
+    "box 177799169 name=0x720000000000000004"
+   ],
+   "outcome": "fail"
+  },
+  {
+   "method": "plain(uint64,byte[])(bool,byte[],uint64,byte[],bool,bool)",
+   "args": [
+    "$app1",
+    "hex:726177"
+   ],
+   "refs": [
+    "box 177799169 name=0x726177"
+   ],
+   "outcome": "fail"
+  }
+ ]
+}
