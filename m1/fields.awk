@@ -42,11 +42,13 @@ function method(called, sig, body) {
 END {
 	for (i = 1; i in ops; i++) {
 		op = ops[i]
-		method(named[op], head[op], rows[op])
+		# gawk 5.2.1 can crash when a missing array element is passed to method.
+		title = op in named ? named[op] : ""
+		method(title, head[op], rows[op])
 		if (op in raws) {
 			sig = head[op]
 			sub(/_?\(/, "Raw(word bool, ", sig)
-			method(named[op] ? named[op] "Raw" : "", sig, raws[op])
+			method(title ? title "Raw" : "", sig, raws[op])
 		}
 	}
 }
